@@ -1,0 +1,1227 @@
+---
+id: atlas.maps.knowledge_review
+title: "知识库专题阅读与评审地图"
+kind: track
+status: evolving
+domains:
+  - navigation
+  - repository
+mindmap-plugin: basic
+---
+
+# 第1章\_知识库专题阅读与评审地图
+
+## 1.1\_先看这里
+- 这是一份可直接点击跳转的 **阅读地图**，也是专题、章节及支撑材料人工评审状态的 **唯一管理台账**。
+- 在 Obsidian 中使用 MarkMind 打开本文件，可以折叠、缩放和沿分支跳转；在普通 Markdown 阅读器中仍显示为层级大纲。
+- 评审状态提示内容经过了什么程度的人工确认，不等同于 Front Matter 的 `draft`、`evolving`、`maintained`、`archived`。
+- 状态图例
+    - 🔴 **未校正**（默认）
+        - 内容可能来自个人笔记、资料摘录和实验记录，也可能包含部分 AI 生成或辅助整理；红色不表示整篇内容都是 AI 生成。
+        - 内容入库前至少经过一次基础人工筛选，但尚未完成系统性的阅读、核对和校正，准确性、观察视角、组织方式及已有批注都可能存在偏差。
+        - 这些材料仍可用于了解专题范围、建立初步观察视角和发现后续线索；关键结论应结合官方文档、源码或实验继续复核。
+    - 🟡 **人工评审中**
+        - 当前正在阅读和更新的章节。由于我很多时候会遇到一些新信息而为了了解这些信息做跳跃阅读，保证做到系统化阅读和理解，而非跳过这些旁支理解问题。所以可能会有各种评审记录。
+    - 🟢 **评审完成**
+        - 这是我阅读完，完整体系之后觉得问题不大的专题，可放心阅读。在标记该专题的时候，我会需要做到2-3次人工阅读专题，确定阅读方式，源码追踪，知识点标记等完善之后才会标记。如你所见，哪怕我已经看过很多专题，但是都还在处于 🔴 阶段。
+
+## 1.2\_状态管理规则
+- 现有节点的人工记录不因 AI 重构自动升级。旧专题扩展时，原已确认章节保留历史记录，新增章节另列为未校正；没有新的人工确认，不把原专题完成结论覆盖到新范围。
+- 新专题、新章节和新支撑材料默认使用 🔴 **未校正**，不得根据篇幅、目录完整度或 AI 自检自动升级。
+- 博主明确开始评审某章时，把该章改为 🟡；完成阅读、修正和整理后，才改为 🟢。
+- 专题状态由其真实章节人工汇总
+    - 全部真实章节都是 🔴：专题为 🔴。
+    - 存在 🟡，或章节处于 🟢 与 🔴 混合状态：专题为 🟡。
+    - 全部真实章节都是 🟢：专题为 🟢。
+- 尚未形成 `PXX` 章节的专题，直接维护专题节点状态；非专题材料按文件节点独立维护。
+- 章节内部正在评审时，可以在章节节点下增加 🟡 **当前评审点**，并链接到具体小节；问题关闭后删除评审点，再按整章结果更新章节状态。
+- 正文专题与源码研究分别维护状态；正文进入评审中，不会自动把关联的源码导读或实现讲解升级为 🟡。
+- 变更状态时只修改本文件；根 `README.md`、专题 Front Matter 和维护状态不复制这套评审台账。
+
+## 1.3\_按阅读目标进入
+- 工程基础组件与启动
+    - [基础组件](../../knowledge/linux_basics/大纲.md)：先理解配置、链接与系统构建。
+    - [U-Boot](../../knowledge/uboot/大纲.md)：先理解架构与芯片启动，再追踪 U-Boot 接收现场、建立运行环境并交出控制权。
+- 系统学习 Linux 内核
+    - [Linux 内核机制学习路线](../tracks/linux_kernel_track.md)
+    - [Linux 系统与驱动知识地图](linux_system_map.md)
+- 开发 Linux 驱动
+    - [Linux 驱动开发学习路线](../tracks/linux_driver_track.md)
+    - [Linux I/O 与驱动子系统建设路线](../roadmaps/linux_io_driver_subsystems.md)
+- 核对源码与实践证据
+    - [Linux 源码阅读基线](../../research/source_reading/linux/SOURCE_BASELINE.md#1.1_当前来源)
+    - [仓库内容索引](../indexes/content_index.md#1.5_平台_实验_研究与参考)
+- 从 RK3588 开始学习中断控制器
+    - [GICv3 物理中断专题大纲](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)，章节评审节点见下方“工程方法与平台实现 → Arm 平台”。
+    - 🔴 [GIC 专题建设与阅读路线](../roadmaps/gic_learning_plan.md#1.2_从零开始的阅读地图)
+- 了解知识库建设范围
+    - [知识库建设路线图](../roadmaps/content_roadmap.md)
+
+## 1.4\_全量覆盖基线
+- 以下为原盘点快照，保留当时范围和人工记录；它不代表当前全仓统计。本轮重构的逐篇核对与验证另见[工作记录](../../governance/migration/repository_textbook_refactor.md)，不能替代这里的人工状态。
+- 原盘点覆盖 308 篇 `knowledge/` Markdown：28 个正式专题入口、240 个正式 `PXX` 章节及 40 篇尚未统一成正式大纲的知识材料。
+- 原盘点另纳入 68 篇支撑材料：工程方法 1 篇、平台实现 16 篇（包括 GIC 大纲、10 篇主线正文、1 篇 UART 综合复盘与 1 篇 RK3588 集成记录）、实验 16 篇、研究 25 篇、参考 3 篇、出版物 7 篇。2026-09-21 新增内核模块构建与部署大纲及 4 篇工程正文，均从 🔴 开始；本行保留原盘点边界，不把历史计数冒充当前全仓实时统计。
+- 原盘点时的正式章节人工进度
+    - 🟢 30 章：Kref P01～P15、红黑树 P01～P15。
+    - 🟡 9 章：Lockdep P01～P09，已完成人工通读和批注，重构后待复核。
+    - 🔴 201 章：其余正式 `PXX` 章节。
+- 原盘点时的其他材料状态
+    - 🟢 1 篇：GNU C 扩展材料。
+    - 🟢 2 篇：U-Boot 个人实验材料。
+    - 🟢 1 篇：`engineering/` 下的工程方法材料。
+    - 🟢 3 篇：`platforms/` 下的平台实现材料。
+    - 🟢 14 篇：`labs/` 下的个人实验及其观测结果。
+    - 🔴 1 篇：Lockdep 锁顺序反转与报告解读实验。
+    - 🔴 1 篇：Sparse 地址空间与上下文记账实验。
+    - 🟢 1 篇：`reference/` 下的参考资料。
+    - 🔴 2 篇：`reference/` 下的参考资料导航与外部资料索引。
+    - 🟢 6 篇：`publications/` 下的出版物材料。
+    - 🔴 1 篇：`markbook/` 下的 RCU 专题月刊入口。
+- `projects/` 当前没有正式内容，因此不创建占位节点。
+
+## 1.5\_知识正文
+- 🔴 [知识正文阅读入口](../../knowledge/README.md)
+- 1 Linux 工程基础组件
+    - 🔴 [基础组件阅读大纲](../../knowledge/linux_basics/大纲.md)
+    - 🔴 [从配置到镜像的工程协作](../../knowledge/linux_basics/P01_从配置到镜像的工程协作.md)
+    - 🔴 [Buildroot](../../knowledge/linux_basics/buildroot/大纲.md)
+        - 章节评审：13 章未评审
+        - 🔴 [P01 从手工拼系统到可重复的构建输入](../../knowledge/linux_basics/buildroot/P01_从手工拼系统到可重复的构建输入.md)
+        - 🔴 [P02 从最小编译器到完整目标工具链](../../knowledge/linux_basics/buildroot/P02_从最小编译器到完整目标工具链.md)
+        - 🔴 [P03 把现成工具链接入受控构建](../../knowledge/linux_basics/buildroot/P03_把现成工具链接入受控构建.md)
+        - 🔴 [P04 沿编译链接与运行边界定位失败](../../knowledge/linux_basics/buildroot/P04_沿编译链接与运行边界定位失败.md)
+        - 🔴 [P05 文件系统构建与定制](../../knowledge/linux_basics/buildroot/P05_从安装目录到可验证的根文件系统.md)
+        - 🔴 [P06 包集成与系统服务](../../knowledge/linux_basics/buildroot/P06_把应用接入构建并交给初始化系统.md)
+        - 🔴 [P07 镜像生成与部署](../../knowledge/linux_basics/buildroot/P07_把构建产物整理为可核对的交付包.md)
+        - 🔴 [P08 把项目输入迁到外部树并隔离构建](../../knowledge/linux_basics/buildroot/P08_把项目输入迁到外部树并隔离构建.md)
+        - 🔴 [P09 把源码身份依赖和补丁接成包维护闭环](../../knowledge/linux_basics/buildroot/P09_把源码身份依赖和补丁接成包维护闭环.md)
+        - 🔴 [P10 从文件系统镜像到存储布局与部署验证](../../knowledge/linux_basics/buildroot/P10_从文件系统镜像到存储布局与部署验证.md)
+        - 🔴 [P11 沿失败交接点定位构建与运行问题](../../knowledge/linux_basics/buildroot/P11_沿失败交接点定位构建与运行问题.md)
+        - 🔴 [P12 让多套配置和版本升级保持可追溯](../../knowledge/linux_basics/buildroot/P12_让多套配置和版本升级保持可追溯.md)
+        - 🔴 [P13 命令边界与资料查询](../../knowledge/linux_basics/buildroot/P13_命令边界与资料查询.md)
+        - 🔴 [固定资料与验证边界](../../research/source_reading/buildroot/SOURCE_BASELINE.md)
+    - 🔴 [Kconfig 专题](../../knowledge/linux_basics/kconfig/大纲.md)
+        - 🔴 [从配置请求到有效结果](../../knowledge/linux_basics/kconfig/P01_从配置请求到有效结果.md)
+        - 🔴 [默认值与依赖怎样限制配置取值](../../knowledge/linux_basics/kconfig/P02_默认值与依赖怎样限制配置取值.md)
+        - 🔴 [反向选择与菜单怎样组织配置](../../knowledge/linux_basics/kconfig/P03_反向选择与菜单怎样组织配置.md)
+        - 🔴 [运行配置工具观察请求如何求值](../../knowledge/linux_basics/kconfig/P04_运行配置工具观察请求如何求值.md)
+        - 🔴 [把配置交给构建并保存可复现输入](../../knowledge/linux_basics/kconfig/P05_把配置交给构建并保存可复现输入.md)
+    - 🔴 [Linker 专题](../../knowledge/linux_basics/linker/大纲.md)
+        - 🔴 [目标文件怎样变成一个程序](../../knowledge/linux_basics/linker/P01_目标文件怎样变成一个程序.md)
+        - 🔴 [用最小脚本安置代码与数据](../../knowledge/linux_basics/linker/P02_用最小脚本安置代码与数据.md)
+        - 🔴 [从ELF与map区分三个地址](../../knowledge/linux_basics/linker/P03_从ELF与map区分三个地址.md)
+        - 🔴 [布局边界怎样交给启动代码](../../knowledge/linux_basics/linker/P04_布局边界怎样交给启动代码.md)
+        - 🔴 [注册表怎样经过编译归档与回收](../../knowledge/linux_basics/linker/P05_注册表怎样经过编译归档与回收.md)
+        - 🔴 [从布局冲突追到工程修复](../../knowledge/linux_basics/linker/P06_从布局冲突追到工程修复.md)
+- 2 U-Boot
+    - 🟢 原 2 篇材料的人工完成记录保留；新增正文与源码导读按下面各节点记录，不表示完整专题已评审
+    - 🟢 [U-Boot从芯片启动到构建与系统交接](../../knowledge/uboot/大纲.md)：保留原入口的人工记录，扩展范围按各章单列
+    - 🔴 [U-Boot源码阅读索引](../../research/source_reading/uboot/navigation/README.md)
+    - 🔴 [上电以后谁让第一条指令运行](../../knowledge/uboot/P01_上电以后谁让第一条指令运行.md)
+    - 🔴 [Armv7-A复位与i.MX6ULL的ROM装载](../../knowledge/uboot/P02_Armv7-A复位与i.MX6ULL的ROM装载.md)
+    - 🔴 [Armv8-A与RK3566的多阶段交接](../../knowledge/uboot/P03_Armv8-A与RK3566的多阶段交接.md)
+        - 🔴 [厂商镜像与启动交接导读：P02与P03的平台证据](../../research/source_reading/uboot/navigation/P12_厂商镜像与启动交接导读.md)
+    - 🔴 [从复位入口到异常向量与主核交接](../../knowledge/uboot/P04_从复位入口到异常向量与主核交接.md)
+        - 🔴 [ARM入口与异常向量导读](../../research/source_reading/uboot/navigation/P06_ARM入口与异常向量导读.md)
+        - 🔴 [ARM入口与异常向量实现](../../research/source_reading/uboot/source_explanations/P06_ARM入口与异常向量实现.md)
+    - 🟢 [从构建上下文找到实际进入镜像的函数](../../knowledge/uboot/P05_从构建上下文找到实际进入镜像的函数.md)
+        - 🔴 [构建上下文与入口选择导读](../../research/source_reading/uboot/navigation/P02_构建上下文与入口选择导读.md)
+        - 🔴 [构建上下文与入口选择实现](../../research/source_reading/uboot/source_explanations/P02_构建上下文与入口选择实现.md)
+    - 🔴 [从板配置到可核对的构建产物](../../knowledge/uboot/P06_从板配置到可核对的构建产物.md)
+        - 🔴 [配置工具与镜像产物导读](../../research/source_reading/uboot/navigation/P03_配置工具与镜像产物导读.md)
+        - 🔴 [配置求值与构建产物实现](../../research/source_reading/uboot/source_explanations/P03_配置求值与构建产物实现.md)
+    - 🔴 [先建立栈与GD再进入可用的C环境](../../knowledge/uboot/P07_先建立栈与GD再进入可用的C环境.md)
+        - 🔴 [栈与GD及分配器交接导读](../../research/source_reading/uboot/navigation/P04_栈与GD及分配器交接导读.md)
+        - 🔴 [早期运行环境与GD交接实现](../../research/source_reading/uboot/source_explanations/P04_早期运行环境与GD交接实现.md)
+    - 🔴 [从链接布局到启动阶段的交接](../../knowledge/uboot/P08_从链接布局到启动阶段的交接.md)
+        - 🔴 [ARM32链接布局与启动交接阅读索引](../../research/source_reading/uboot/navigation/P01_ARM32链接布局与启动交接阅读索引.md)
+        - 🔴 [ARM32链接布局与启动实现](../../research/source_reading/uboot/source_explanations/P01_ARM32链接布局与启动实现.md)
+    - 🔴 [为什么需要SPL以及它怎样交出下一阶段](../../knowledge/uboot/P09_为什么需要SPL以及它怎样交出下一阶段.md)
+        - 🔴 [SPL装载与下一阶段交接导读](../../research/source_reading/uboot/navigation/P05_SPL装载与下一阶段交接导读.md)
+        - 🔴 [SPL装载与下一阶段交接实现](../../research/source_reading/uboot/source_explanations/P05_SPL装载与下一阶段交接实现.md)
+    - 🔴 [镜像搬迁为什么不等于改变内存映射](../../knowledge/uboot/P10_镜像搬迁为什么不等于改变内存映射.md)
+        - 🔴 [地址视图与AArch64重定位导读](../../research/source_reading/uboot/navigation/P07_地址视图与AArch64重定位导读.md)
+        - 🔴 [AArch64相对重定位与地址交接实现](../../research/source_reading/uboot/source_explanations/P07_AArch64相对重定位与地址交接实现.md)
+    - 🔴 [外设初始化怎样嵌入启动时序](../../knowledge/uboot/P11_外设初始化怎样嵌入启动时序.md)
+        - 🔴 [外设初始化时序导读](../../research/source_reading/uboot/navigation/P13_外设初始化时序导读.md)
+        - 🔴 [外设初始化时序实现](../../research/source_reading/uboot/source_explanations/P13_外设初始化时序实现.md)
+    - 🔴 [驱动怎样注册绑定并进入可用状态](../../knowledge/uboot/P12_驱动怎样注册绑定并进入可用状态.md)
+        - 🔴 [驱动模型注册与探测导读](../../research/source_reading/uboot/navigation/P14_驱动模型注册与探测导读.md)
+        - 🔴 [驱动模型注册与探测实现](../../research/source_reading/uboot/source_explanations/P14_驱动模型注册与探测实现.md)
+    - 🔴 [从外设可用走到文件与网络装载](../../knowledge/uboot/P13_从外设可用走到文件与网络装载.md)
+        - 🔴 [存储与网络装载导读](../../research/source_reading/uboot/navigation/P15_存储与网络装载导读.md)
+        - 🔴 [存储与网络装载实现](../../research/source_reading/uboot/source_explanations/P15_存储与网络装载实现.md)
+    - 🔴 [从最小驱动改动走到可验证的构建产物](../../knowledge/uboot/P14_从最小驱动改动走到可验证的构建产物.md)
+        - 🔴 [驱动开发实验材料](../../labs/system_software/uboot/driver_development/README.md)
+    - 🔴 [命令名怎样找到镜像里的实现函数](../../knowledge/uboot/P15_命令名怎样找到镜像里的实现函数.md)
+        - 🔴 [命令注册与分派导读](../../research/source_reading/uboot/navigation/P08_命令注册与分派导读.md)
+        - 🔴 [命令记录与查找分派实现](../../research/source_reading/uboot/source_explanations/P08_命令记录与查找分派实现.md)
+    - 🔴 [命令字符串怎样跨过缓冲区与失败边界](../../knowledge/uboot/P16_命令字符串怎样跨过缓冲区与失败边界.md)
+        - 🔴 [命令字符串解析与失败边界导读](../../research/source_reading/uboot/navigation/P09_命令字符串解析与失败边界导读.md)
+        - 🔴 [命令解析缓冲区与失败传播实现](../../research/source_reading/uboot/source_explanations/P09_命令解析缓冲区与失败传播实现.md)
+    - 🔴 [自动引导如何选择命令与保留维护入口](../../knowledge/uboot/P17_自动引导如何选择命令与保留维护入口.md)
+        - 🔴 [自动引导选择与交互退路导读](../../research/source_reading/uboot/navigation/P10_自动引导选择与交互退路导读.md)
+        - 🔴 [自动引导选择与执行门实现](../../research/source_reading/uboot/source_explanations/P10_自动引导选择与执行门实现.md)
+    - 🔴 [内存镜像如何变成Linux入口现场](../../knowledge/uboot/P18_内存镜像如何变成Linux入口现场.md)
+        - 🔴 [镜像解析与Linux交接导读](../../research/source_reading/uboot/navigation/P11_镜像解析与Linux交接导读.md)
+        - 🔴 [镜像范围与Linux交接实现](../../research/source_reading/uboot/source_explanations/P11_镜像范围与Linux交接实现.md)
+    - 🔴 [U-Boot环境变量怎样成为Linux启动参数](../../knowledge/uboot/P19_U-Boot环境变量怎样成为Linux启动参数.md)
+        - 🔴 [Linux启动参数源码阅读索引](../../research/source_reading/boot_parameters/navigation/README.md)
+        - 🔴 [Linux启动参数接收与分派导读](../../research/source_reading/boot_parameters/navigation/P01_Linux启动参数接收与分派导读.md)
+        - 🔴 [Linux启动参数接收与分派实现](../../research/source_reading/boot_parameters/source_explanations/P01_Linux启动参数接收与分派实现.md)
+        - 🔴 [用libfdt观察启动参数的字节复制](../../labs/system_software/uboot/bootargs_transfer/README.md)
+    - 🔴 [旧U-Boot材料的版本身份与平台差量](../../research/investigations/uboot_vendor_baselines.md)
+- 3 Kernel
+    - 🔴 [Kernel 阅读大纲](../../knowledge/kernel/大纲.md)
+    - Linux 通用机制
+        - 内核架构
+            - 内核组成
+                - 🔴 [Linux 内核概貌：从读取一份文件开始](../../knowledge/kernel/architecture/kernel_composition/linux内核概貌.md)
+            - 模块与设备节点
+                - 🔴 [模块与设备入口大纲](../../knowledge/kernel/architecture/modules_and_device_nodes/大纲.md)
+                - 🔴 [模块装载与设备访问入口](../../knowledge/kernel/architecture/modules_and_device_nodes/Linux_内核模块与设备节点操作入门.md)
+                - 🔴 [多实例设备的身份与组织](../../knowledge/kernel/architecture/modules_and_device_nodes/Linux_内核模块与设备节点操作基础.md)
+                - 🔴 [从模块生命周期进入构建与部署](../../knowledge/kernel/architecture/modules_and_device_nodes/Linux_驱动开发_Makefile_指南.md)
+            - 源码树
+                - 🔴 [Linux 源码树：从问题找到文件](../../knowledge/kernel/architecture/source_tree/Linux_kernel_目录结构说明.md)
+        - 数据结构
+            - 🔴 [Linux内核链表](../../knowledge/kernel/data_structures/单链表_linked_list/大纲.md)
+                - 章节评审：9 章未评审
+                - 🔴 [P01 概念、定位与底层实现](../../knowledge/kernel/data_structures/单链表_linked_list/P01_概念_定位与底层实现.md)
+                - 🔴 [P02 初始化与基本操作](../../knowledge/kernel/data_structures/单链表_linked_list/P02_初始化与基本操作.md)
+                - 🔴 [P03 并发原语与原子性](../../knowledge/kernel/data_structures/单链表_linked_list/P03_并发原语与原子性.md)
+                - 🔴 [P04 一次性初始化](../../knowledge/kernel/data_structures/单链表_linked_list/P04_一次性初始化.md)
+                - 🔴 [P05 接口、示例与注意事项](../../knowledge/kernel/data_structures/单链表_linked_list/P05_接口_示例与注意事项.md)
+                - 🔴 [P06 调试与验证](../../knowledge/kernel/data_structures/单链表_linked_list/P06_调试与验证.md)
+                - 🔴 [P07 总结与学习资源](../../knowledge/kernel/data_structures/单链表_linked_list/P07_总结与学习资源.md)
+                - 🔴 [P08 高级应用](../../knowledge/kernel/data_structures/单链表_linked_list/P08_高级应用.md)
+                - 🔴 [P09 优化与总结](../../knowledge/kernel/data_structures/单链表_linked_list/P09_优化与总结.md)
+            - 哈希表
+                - 🔴 [哈希表学习路线](../../knowledge/kernel/data_structures/哈希表_Hash_Table/大纲.md)
+                - P01 数据结构理论基础
+                    - 🔴 [P01 哈希表核心原理 空间与时间的终极博弈](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P01_数据结构理论基础/P01_哈希表核心原理_空间与时间的终极博弈.md)
+                - P02 Linux 内核 5.10 核心实现
+                    - 🔴 [P02 内核基石 hlist非对称链表](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P02_Linux_内核_5.10_核心实现/P02_内核基石_hlist非对称链表.md)
+                    - 🔴 [P03 算法之魂 哈希函数与位运算优化](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P02_Linux_内核_5.10_核心实现/P03_算法之魂_哈希函数与位运算优化.md)
+                - P03 高级进阶与性能调优
+                    - 🔴 [P04 并发保护与RCU机制 多核下的读写博弈](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P03_高级进阶与性能调优/P04_并发保护与RCU机制_多核下的读写博弈.md)
+                    - 🔴 [P05 动态伸缩的rhashtable 无感扩容的艺术](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P03_高级进阶与性能调优/P05_动态伸缩的rhashtable_无感扩容的艺术.md)
+                    - 🔴 [P08 rhashtable接口与回收实验](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P03_高级进阶与性能调优/P08_rhashtable接口与回收实验.md)
+                - P04 内核实战与应用
+                    - 🔴 [P06 哈希表在内核子系统中的影子(深度拆解篇)](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P04_内核实战与应用/P06_哈希表在内核子系统中的影子(深度拆解篇).md)
+                    - 🔴 [P07 内核模块实战指南](../../knowledge/kernel/data_structures/哈希表_Hash_Table/P04_内核实战与应用/P07_内核模块实战指南.md)
+            - 🟢 原 15 章评审记录：[红黑树学习路线](../../knowledge/kernel/data_structures/红黑树_rb-tree/大纲.md)
+                - 章节评审：原 P01～P15 共 15 章的人工完成记录保留；P16～P54 共 39 章未校正，不能将旧专题标记推广到扩展章
+                - 🟢 [P01 树的基本概念](../../knowledge/kernel/data_structures/红黑树_rb-tree/P01_树的基本概念.md)
+                - 🔴 [P16 普通树的表示与构建实验](../../knowledge/kernel/data_structures/红黑树_rb-tree/P16_普通树的表示与构建实验.md)
+                - 🟢 [P02 二叉树](../../knowledge/kernel/data_structures/红黑树_rb-tree/P02_二叉树.md)
+                - 🔴 [P17 前序遍历与先根处理](../../knowledge/kernel/data_structures/红黑树_rb-tree/P17_前序遍历与先根处理.md)
+                - 🔴 [P18 中序遍历与有序性前提](../../knowledge/kernel/data_structures/红黑树_rb-tree/P18_中序遍历与有序性前提.md)
+                - 🔴 [P19 后序遍历与子树完成](../../knowledge/kernel/data_structures/红黑树_rb-tree/P19_后序遍历与子树完成.md)
+                - 🔴 [P20 层序遍历与队列边界](../../knowledge/kernel/data_structures/红黑树_rb-tree/P20_层序遍历与队列边界.md)
+                - 🔴 [P21 递归状态与二叉树基本查询](../../knowledge/kernel/data_structures/红黑树_rb-tree/P21_递归状态与二叉树基本查询.md)
+                - 🟢 [P03 二叉搜索树 BST](../../knowledge/kernel/data_structures/红黑树_rb-tree/P03_二叉搜索树_BST.md)
+                - 🔴 [P22 BST 删除与子树回接](../../knowledge/kernel/data_structures/红黑树_rb-tree/P22_BST删除与子树回接.md)
+                - 🔴 [P23 BST 验证与高度边界](../../knowledge/kernel/data_structures/红黑树_rb-tree/P23_BST验证与高度边界.md)
+                - 🟢 [P04 为什么 BST 会退化](../../knowledge/kernel/data_structures/红黑树_rb-tree/P04_为什么_BST_会退化.md)
+                - 🟢 [P05 旋转的作用与局部重排](../../knowledge/kernel/data_structures/红黑树_rb-tree/P05_旋转的作用与局部重排.md)
+                - 🔴 **未校正** [P24 组合旋转与形状判断](../../knowledge/kernel/data_structures/红黑树_rb-tree/P24_组合旋转与形状判断.md)
+                - 🔴 **未校正** [P25 AVL 高度诊断与更新传播](../../knowledge/kernel/data_structures/红黑树_rb-tree/P25_AVL高度诊断与更新传播.md)
+                - 🟢 [P06 2-3-4 树 从多路平衡到红黑树的结构桥梁](../../knowledge/kernel/data_structures/红黑树_rb-tree/P06_2-3-4_树_从多路平衡到红黑树的结构桥梁.md)
+                - 🔴 **未校正** [P30 2-3-4 树插入与分裂时机](../../knowledge/kernel/data_structures/红黑树_rb-tree/P30_2-3-4树插入与分裂时机.md)
+                - 🔴 **未校正** [P31 2-3-4 树预修复删除](../../knowledge/kernel/data_structures/红黑树_rb-tree/P31_2-3-4树预修复删除.md)
+                - 🔴 **未校正** [P32 2-3-4 树下溢回溯与根收缩](../../knowledge/kernel/data_structures/红黑树_rb-tree/P32_2-3-4树下溢回溯与根收缩.md)
+                - 🟢 [P07 红黑树 把 2-3-4 树映射成二叉表示](../../knowledge/kernel/data_structures/红黑树_rb-tree/P07_红黑树_把_2-3-4_树映射成二叉表示.md)
+                - 🔴 **未校正** [P35 红黑插入与红红冲突上推](../../knowledge/kernel/data_structures/红黑树_rb-tree/P35_红黑插入与红红冲突上推.md)
+                - 🔴 **未校正** [P36 红黑删除与缺黑位置传播](../../knowledge/kernel/data_structures/红黑树_rb-tree/P36_红黑删除与缺黑位置传播.md)
+                - 🔴 **未校正** [P33 从多路删除到红黑缺口](../../knowledge/kernel/data_structures/红黑树_rb-tree/P33_从多路删除到红黑缺口.md)
+                - 🟢 [P08 Linux 6.12 内核 rbtree 基础结构与工程模型](../../knowledge/kernel/data_structures/红黑树_rb-tree/P08_Linux_6.12_内核_rbtree_基础结构与工程模型.md)
+                - 🟢 [P09 Linux 6.12 内核 rbtree 嵌入式节点与使用者接口](../../knowledge/kernel/data_structures/红黑树_rb-tree/P09_Linux_6.12_内核_rbtree_嵌入式节点与使用者接口.md)
+                - 🔴 [P37 构建 rbtree 调用者接口](../../knowledge/kernel/data_structures/红黑树_rb-tree/P37_构建rbtree调用者接口.md)
+                - 🟢 [P10 Linux 6.12 内核 rbtree 查找与返回边界](../../knowledge/kernel/data_structures/红黑树_rb-tree/P10_Linux_6.12_内核_rbtree_查找与返回边界.md)
+                - 🔴 **未校正** [P26 Linux 红叶接入与插入修复](../../knowledge/kernel/data_structures/红黑树_rb-tree/P26_Linux红叶接入与插入修复.md)
+                - 🟢 [P11 Linux 6.12 内核 rbtree 删除与缺黑修复](../../knowledge/kernel/data_structures/红黑树_rb-tree/P11_Linux_6.12_内核_rbtree_删除与缺黑修复.md)
+                - 🔴 **未校正** [P27 Linux 有序遍历与整树销毁](../../knowledge/kernel/data_structures/红黑树_rb-tree/P27_Linux有序遍历与整树销毁.md)
+                - 🔴 **未校正** [P28 Linux 同键替换与旧对象退出](../../knowledge/kernel/data_structures/红黑树_rb-tree/P28_Linux同键替换与旧对象退出.md)
+                - 🔴 **未校正** [P29 普通旋转与 Linux 修复的完成边界](../../knowledge/kernel/data_structures/红黑树_rb-tree/P29_普通旋转与Linux修复的完成边界.md)
+                - 🟢 [P12 Linux rbtree 工程扩展的阅读路线](../../knowledge/kernel/data_structures/红黑树_rb-tree/P12_Linux_rbtree_工程扩展的阅读路线.md)
+                - 🔴 **未校正** [P43 反复取首与最左缓存](../../knowledge/kernel/data_structures/红黑树_rb-tree/P43_反复取首与最左缓存.md)
+                - 🔴 **未校正** [P44 区间查询与子树摘要](../../knowledge/kernel/data_structures/红黑树_rb-tree/P44_区间查询与子树摘要.md)
+                - 🔴 **未校正** [P45 完整操作与返回对象的并发保护](../../knowledge/kernel/data_structures/红黑树_rb-tree/P45_完整操作与返回对象的并发保护.md)
+                - 🔴 **未校正** [P46 独立验证树形与派生状态](../../knowledge/kernel/data_structures/红黑树_rb-tree/P46_独立验证树形与派生状态.md)
+                - 🔴 **未校正** [P47 从内核使用场景选择索引](../../knowledge/kernel/data_structures/红黑树_rb-tree/P47_从内核使用场景选择索引.md)
+                - 🔴 **未校正** [P34 从多路节点到页级索引](../../knowledge/kernel/data_structures/红黑树_rb-tree/P34_从多路节点到页级索引.md)
+                - 🟢 [P13 再扩展到 B 树与 B+ 树](../../knowledge/kernel/data_structures/红黑树_rb-tree/P13_再扩展到_B_树与_B+_树.md)
+                - 🟢 [P14 从地址查询到 VMA 范围修改](../../knowledge/kernel/data_structures/红黑树_rb-tree/P14_从地址查询到VMA范围修改.md)
+                - 🔴 **未校正** [P48 从VMA辅助索引到Maple范围节点](../../knowledge/kernel/data_structures/红黑树_rb-tree/P48_从VMA辅助索引到Maple范围节点.md)
+                - 🔴 **未校正** [P49 范围查询返回后怎样保护VMA](../../knowledge/kernel/data_structures/红黑树_rb-tree/P49_范围查询返回后怎样保护VMA.md)
+                - 🔴 **未校正** [P50 区分范围索引与其他内核变化](../../knowledge/kernel/data_structures/红黑树_rb-tree/P50_区分范围索引与其他内核变化.md)
+                - 🔴 **未校正** [P38 Maple 节点中的范围与空洞](../../knowledge/kernel/data_structures/红黑树_rb-tree/P38_Maple节点中的范围与空洞.md)
+                - 🔴 **未校正** [P39 Maple 操作游标的暂停与继续](../../knowledge/kernel/data_structures/红黑树_rb-tree/P39_Maple操作游标的暂停与继续.md)
+                - 🔴 **未校正** [P40 Maple 普通接口中的范围与查询](../../knowledge/kernel/data_structures/红黑树_rb-tree/P40_Maple普通接口中的范围与查询.md)
+                - 🔴 **未校正** [P41 Maple 写入准备与锁边界](../../knowledge/kernel/data_structures/红黑树_rb-tree/P41_Maple写入准备与锁边界.md)
+                - 🔴 **未校正** [P42 撤销映射中的两棵 Maple 树](../../knowledge/kernel/data_structures/红黑树_rb-tree/P42_撤销映射中的两棵Maple树.md)
+                - 🟢 [P15 Maple 固定实现的阅读路线](../../knowledge/kernel/data_structures/红黑树_rb-tree/P15_Maple固定实现的阅读路线.md)
+                - 🔴 **未校正** [P51 共享树根怎样确定表示与保护模式](../../knowledge/kernel/data_structures/红黑树_rb-tree/P51_共享树根怎样确定表示与保护模式.md)
+                - 🔴 **未校正** [P52 按字段区分Maple编码与错误状态](../../knowledge/kernel/data_structures/红黑树_rb-tree/P52_按字段区分Maple编码与错误状态.md)
+                - 🔴 **未校正** [P53 VMA游标怎样翻译范围请求](../../knowledge/kernel/data_structures/红黑树_rb-tree/P53_VMA游标怎样翻译范围请求.md)
+                - 🔴 **未校正** [P54 同一地址的四种VMA查询结果](../../knowledge/kernel/data_structures/红黑树_rb-tree/P54_同一地址的四种VMA查询结果.md)
+        - 🔴 [Linux 设备模型专题](../../knowledge/kernel/device_model/大纲.md)
+            - 章节评审：16 章未评审
+            - 🔴 [P01 为什么需要 Linux 设备模型](../../knowledge/kernel/device_model/P01_为什么需要设备模型.md)
+            - 🔴 [P02 设备模型抽象机制推演](../../knowledge/kernel/device_model/P02_设备模型抽象机制推演.md)
+            - 🔴 [P03 设备模型机制完善：生命周期、并发与失败](../../knowledge/kernel/device_model/P03_机制完善_生命周期并发与失败.md)
+            - 🔴 [P04 Driver Core 状态拓扑](../../knowledge/kernel/device_model/P04_Driver_Core状态拓扑.md)
+            - 🔴 [P05 kobject、kset 与 sysfs 对象树](../../knowledge/kernel/device_model/P05_kobject_kset与sysfs对象树.md)
+            - 🔴 [P06 device 注册与生命周期](../../knowledge/kernel/device_model/P06_device注册与生命周期.md)
+            - 🔴 [P07 bus 与 driver 注册](../../knowledge/kernel/device_model/P07_bus与driver注册.md)
+            - 🔴 [P08 匹配、绑定与 probe 状态机](../../knowledge/kernel/device_model/P08_匹配绑定与probe状态机.md)
+            - 🔴 [P09 Deferred Probe、解绑与 remove](../../knowledge/kernel/device_model/P09_deferred_probe解绑与remove.md)
+            - 🔴 [P10 fwnode、OF 与 Platform 适配](../../knowledge/kernel/device_model/P10_fwnode_OF与Platform适配.md)
+            - 🔴 [P11 class、sysfs、uevent 与 modalias](../../knowledge/kernel/device_model/P11_class_sysfs_uevent与modalias.md)
+                - 🔴 [class 与 sysfs 学习路线](../../knowledge/kernel/device_model/class_sysfs/大纲.md)
+                    - 🔴 [P01 两个没有设备节点的分类实例](../../knowledge/kernel/device_model/class_sysfs/P01_两个没有设备节点的分类实例.md)
+                    - 🔴 [P02 让属性控制字符读取](../../knowledge/kernel/device_model/class_sysfs/P02_让属性控制字符读取.md)
+                    - 🔴 [P03 从发布到设备节点](../../knowledge/kernel/device_model/class_sysfs/P03_从发布到设备节点.md)
+                    - 🔴 [P04 并发访问与撤销](../../knowledge/kernel/device_model/class_sysfs/P04_并发访问与撤销.md)
+                    - 🔴 [P05 系统属性与接口选择参考](../../knowledge/kernel/device_model/class_sysfs/P05_系统属性与接口选择参考.md)
+            - 🔴 [P12 devres 资源事务](../../knowledge/kernel/device_model/P12_devres资源事务.md)
+            - 🔴 [P13 device link 与电源管理](../../knowledge/kernel/device_model/P13_device_link与电源管理.md)
+            - 🔴 [P14 热插拔与模块生命周期](../../knowledge/kernel/device_model/P14_热插拔与模块生命周期.md)
+            - 🔴 [P15 复合设备、MFD 与 Component](../../knowledge/kernel/device_model/P15_复合设备_MFD与Component.md)
+            - 🔴 [P16 设备模型 API、调试与选择边界](../../knowledge/kernel/device_model/P16_API调试与选择边界.md)
+        - 错误处理
+            - 🔴 [错误指针专题](../../knowledge/kernel/error_handling/error_pointer/大纲.md)
+                - 🔴 [取得对象以后，先判断返回了什么](../../knowledge/kernel/error_handling/error_pointer/错误指针机制简介.md)
+                - 🔴 [P02 错误值的编码与判定](../../knowledge/kernel/error_handling/error_pointer/P02_错误值的编码与判定.md)
+                - 🔴 [P03 资源失败与驱动回滚](../../knowledge/kernel/error_handling/error_pointer/P03_资源失败与驱动回滚.md)
+                - 🔴 [P04 观察返回值与释放顺序](../../knowledge/kernel/error_handling/error_pointer/P04_观察返回值与释放顺序.md)
+                - 🔴 [错误指针接口与排错速查](../../knowledge/kernel/error_handling/error_pointer/readme.md)
+        - I/O 模型
+            - 阻塞 I/O
+                - 🔴 [poll与epoll阅读路线](../../knowledge/kernel/io_model/blocking_io/大纲.md)
+                    - 🔴 [poll登记与就绪复查](../../knowledge/kernel/io_model/blocking_io/P01_poll登记与就绪复查.md)
+                    - 🔴 [epoll持久登记与交付](../../knowledge/kernel/io_model/blocking_io/P02_epoll持久登记与交付.md)
+                    - 🔴 [从负载选择poll与epoll](../../knowledge/kernel/io_model/blocking_io/P03_poll与epoll的选择.md)
+                    - 🔴 [poll与epoll源码阅读索引](../../research/source_reading/io_polling/navigation/P01_poll与epoll源码阅读索引.md)
+            - 🔴 [Linux DMA 一致性专题](../../knowledge/kernel/io_model/dma/大纲.md)
+                - 章节评审：1 章未评审
+                - 🔴 [P01 DMA 映射同步与门铃顺序](../../knowledge/kernel/io_model/dma/P01_DMA_映射同步与门铃顺序.md)
+            - 🔴 [Linux MMIO 顺序专题](../../knowledge/kernel/io_model/mmio/大纲.md)
+                - 章节评审：1 章未评审
+                - 🔴 [P01 MMIO 访问顺序与屏障](../../knowledge/kernel/io_model/mmio/P01_MMIO_访问顺序与屏障.md)
+        - 对象生命周期
+            - devres
+                - 🔴 [devres资源管理阅读大纲](../../knowledge/kernel/object_lifetime/devres/大纲.md)
+                - 🔴 [P01从失败回滚到设备资源账本](../../knowledge/kernel/object_lifetime/devres/P01_从失败回滚到设备资源账本.md)
+                - 🔴 [devm API接口文档说明](../../knowledge/kernel/object_lifetime/devres/devres_API说明.md)
+                - 🔴 [P02 托管资源与使用者退出](../../knowledge/kernel/object_lifetime/devres/P02_托管资源与使用者退出.md)
+                - 🔴 [P03 驱动资源与用户态访问的协作](../../knowledge/kernel/object_lifetime/devres/P03_驱动资源与用户态访问的协作.md)
+            - 🔴 [Linux 对象生命周期集成专题](../../knowledge/kernel/object_lifetime/integration/大纲.md)
+                - 章节评审：1 章未评审
+                - 🔴 [P01 kobject device devres kref 生命周期集成](../../knowledge/kernel/object_lifetime/integration/P01_kobject_device_devres_kref_生命周期集成.md)
+            - 🟢 原 15 章评审记录：[kref 引用计数机制](../../knowledge/kernel/object_lifetime/kref/大纲.md)
+                - 章节评审：原15章评审完成；新增25章未校正
+                - 🟢 [P01 kref 要解决什么问题](../../knowledge/kernel/object_lifetime/kref/P01_kref_要解决什么问题.md)
+                - 🟢 [P02 源码入口与结构定义](../../knowledge/kernel/object_lifetime/kref/P02_源码入口与结构定义.md)
+                - 🟢 [P03 kref 生命周期状态机](../../knowledge/kernel/object_lifetime/kref/P03_kref_生命周期状态机.md)
+                - 🟢 [P04 kref 三条核心规则](../../knowledge/kernel/object_lifetime/kref/P04_kref_三条核心规则.md)
+                - 🟢 [P05 基础 API 调用前提与状态转换](../../knowledge/kernel/object_lifetime/kref/P05_基础_API_调用前提与状态转换.md)
+                - 🟢 [P06 release 回调与复杂销毁模式](../../knowledge/kernel/object_lifetime/kref/P06_release_回调与复杂销毁模式.md)
+                - 🟢 [P07 handoff 所有权转移模型](../../knowledge/kernel/object_lifetime/kref/P07_handoff_所有权转移模型.md)
+                - 🟢 [P08 lookup 场景与 kref get unless zero()](../../knowledge/kernel/object_lifetime/kref/P08_lookup_场景与_kref_get_unless_zero().md)
+                - 🟢 [P09 kref 与锁的组合](../../knowledge/kernel/object_lifetime/kref/P09_kref_与锁的组合.md)
+                - 🟢 [P10 kref 与 RCU](../../knowledge/kernel/object_lifetime/kref/P10_kref_与_RCU.md)
+                - 🟢 [P11 kref refcount t kobject 的边界](../../knowledge/kernel/object_lifetime/kref/P11_kref_refcount_t_kobject_的边界.md)
+                - 🟢 [P12 典型错误模式与调试线索](../../knowledge/kernel/object_lifetime/kref/P12_典型错误模式与调试线索.md)
+                - 🟢 [P13 工程模板](../../knowledge/kernel/object_lifetime/kref/P13_工程模板.md)
+                - 🔴 **未校正** [P16 对象创建与失败清理模板](../../knowledge/kernel/object_lifetime/kref/P16_对象创建与失败清理模板.md)
+                - 🔴 **未校正** [P17 拥有型链表工程模板](../../knowledge/kernel/object_lifetime/kref/P17_拥有型链表工程模板.md)
+                - 🔴 **未校正** [P18 拥有型哈希与IRQ工程模板](../../knowledge/kernel/object_lifetime/kref/P18_拥有型哈希与IRQ工程模板.md)
+                - 🔴 **未校正** [P19 XArray身份与删除工程模板](../../knowledge/kernel/object_lifetime/kref/P19_XArray身份与删除工程模板.md)
+                - 🔴 **未校正** [P20 工作交付与关闭工程模板](../../knowledge/kernel/object_lifetime/kref/P20_工作交付与关闭工程模板.md)
+                - 🔴 **未校正** [P21 定时器交付与同步关闭模板](../../knowledge/kernel/object_lifetime/kref/P21_定时器交付与同步关闭模板.md)
+                - 🔴 **未校正** [P22 完成事件与等待者工程模板](../../knowledge/kernel/object_lifetime/kref/P22_完成事件与等待者工程模板.md)
+                - 🔴 **未校正** [P23 分阶段失败与资源回滚模板](../../knowledge/kernel/object_lifetime/kref/P23_分阶段失败与资源回滚模板.md)
+                - 🔴 **未校正** [P24 删除入口与活动排空工程模板](../../knowledge/kernel/object_lifetime/kref/P24_删除入口与活动排空工程模板.md)
+                - 🔴 **未校正** [P25 RCU查找与业务关闭工程模板](../../knowledge/kernel/object_lifetime/kref/P25_RCU查找与业务关闭工程模板.md)
+                - 🔴 **未校正** [P26 弱缓存撤销与RCU回收模板](../../knowledge/kernel/object_lifetime/kref/P26_弱缓存撤销与RCU回收模板.md)
+                - 🔴 **未校正** [P27 父子桥接与非拥有链表模板](../../knowledge/kernel/object_lifetime/kref/P27_父子桥接与非拥有链表模板.md)
+                - 🔴 **未校正** [P28 文件实例与私有对象持有模板](../../knowledge/kernel/object_lifetime/kref/P28_文件实例与私有对象持有模板.md)
+                - 🔴 **未校正** [P29 引用封装与调试责任模板](../../knowledge/kernel/object_lifetime/kref/P29_引用封装与调试责任模板.md)
+                - 🔴 **未校正** [P30 状态观察与活动接纳模板](../../knowledge/kernel/object_lifetime/kref/P30_状态观察与活动接纳模板.md)
+                - 🔴 **未校正** [P31 接口契约与退出审查模板](../../knowledge/kernel/object_lifetime/kref/P31_接口契约与退出审查模板.md)
+                - 🟢 [P14 源码阅读实验](../../knowledge/kernel/object_lifetime/kref/P14_源码阅读实验.md)
+                - 🔴 **未校正** [P32 基础引用与源码对照实验](../../knowledge/kernel/object_lifetime/kref/P32_基础引用与源码对照实验.md)
+                - 🔴 **未校正** [P33 缺失引用与未归还责任实验](../../knowledge/kernel/object_lifetime/kref/P33_缺失引用与未归还责任实验.md)
+                - 🔴 **未校正** [P34 查找窗口与条件取得实验](../../knowledge/kernel/object_lifetime/kref/P34_查找窗口与条件取得实验.md)
+                - 🔴 **未校正** [P35 工作交付与关闭窗口实验](../../knowledge/kernel/object_lifetime/kref/P35_工作交付与关闭窗口实验.md)
+                - 🔴 **未校正** [P36 RCU查找与退休顺序实验](../../knowledge/kernel/object_lifetime/kref/P36_RCU查找与退休顺序实验.md)
+                - 🔴 **未校正** [P37 KASAN释放后访问实验](../../knowledge/kernel/object_lifetime/kref/P37_KASAN释放后访问实验.md)
+                - 🔴 **未校正** [P38 字段更新与KCSAN实验](../../knowledge/kernel/object_lifetime/kref/P38_字段更新与KCSAN实验.md)
+                - 🔴 **未校正** [P39 最后归还与Lockdep实验](../../knowledge/kernel/object_lifetime/kref/P39_最后归还与Lockdep实验.md)
+                - 🔴 **未校正** [P40 多归还与失效窗口实验](../../knowledge/kernel/object_lifetime/kref/P40_多归还与失效窗口实验.md)
+                - 🟢 [P15 最终验收标准](../../knowledge/kernel/object_lifetime/kref/P15_最终验收标准.md)
+        - 🔴 [Linux 同步和异步机制](../../knowledge/kernel/synchronization_and_asynchrony/大纲.md)
+            - 🔴 **未校正** [P01 同一对象的多条执行路径](../../knowledge/kernel/synchronization_and_asynchrony/P01_同一对象的多条执行路径.md)
+            - 🔴 [同步机制](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/大纲.md)
+                - 🔴 [Linux 内存顺序专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/大纲.md)
+                    - 章节评审：10 章未评审
+                    - 🔴 [P01 READ WRITE ONCE 与 SMP 内存顺序原语](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P01_READ_WRITE_ONCE_与_SMP_内存顺序原语.md)
+                    - 🔴 [P02 编译器共享访问与 READ WRITE ONCE](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P02_编译器共享访问与READ_WRITE_ONCE.md)
+                    - 🔴 [P03 Linux SMP 屏障与顺序域](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P03_Linux_SMP屏障与顺序域.md)
+                    - 🔴 [P04 release acquire 发布协议](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P04_release_acquire_发布协议.md)
+                    - 🔴 [P05 数据依赖、控制依赖与 RCU 取得](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P05_数据依赖_控制依赖与RCU取得.md)
+                    - 🔴 [P06 原子 RMW、顺序后缀与条件成功](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P06_原子RMW_顺序后缀与条件成功.md)
+                    - 🔴 [P07 锁、调度、中断与隐式顺序](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P07_锁_调度_中断与隐式顺序.md)
+                    - 🔴 [P08 LKMM 事件、关系与一致性判定](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P08_LKMM事件_关系与一致性判定.md)
+                    - 🔴 [P09 Litmus、形式验证与硬件实验](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P09_Litmus_形式验证与硬件实验.md)
+                    - 🔴 [P10 子系统边界、误用诊断与选型](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/memory_ordering/P10_子系统边界_误用诊断与选型.md)
+                - 🟡 [Linux Lockdep 专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/大纲.md#1.1_专题定位)
+                    - 章节评审：9 章已完成人工通读和批注，重构后待复核
+                    - 🟡 [P01 为什么需要 Lockdep](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P01_为什么需要_Lockdep.md)
+                        - 🟡 当前评审点
+                            - [1.1 从两条局部正确路径得到全局矛盾](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P01_为什么需要_Lockdep.md#1.1_从两条局部正确路径得到全局矛盾)
+                            - [1.4 IRQ 抢占把执行上下文加入同一条证明链](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P01_为什么需要_Lockdep.md#1.4_IRQ抢占把执行上下文加入同一条证明链)
+                    - 🟡 [P02 Lockdep 抽象模型与证明边界](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P02_Lockdep_抽象模型与证明边界.md)
+                        - 🟡 当前评审点
+                            - [2.1 先从要证明的问题反推状态](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P02_Lockdep_抽象模型与证明边界.md#2.1_先从要证明的问题反推状态)
+                            - [2.4 S0 到 S6 的端到端周期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P02_Lockdep_抽象模型与证明边界.md#2.4_S0到S6的端到端周期)
+                    - 🟡 [P03 锁实例、锁类、key 与 subclass](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P03_锁实例_锁类_key与subclass.md)
+                        - 🟡 当前评审点
+                            - [3.3 dep_map 由什么配置提供](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P03_锁实例_锁类_key与subclass.md#3.3_dep_map由什么配置提供)
+                            - [3.7 完整层级示例为何需要 subclass](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P03_锁实例_锁类_key与subclass.md#3.7_完整层级示例为何需要subclass)
+                    - 🟡 [P04 持锁账本、依赖图与状态闭环](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P04_持锁账本_依赖图与状态闭环.md)
+                    - 🟡 [P05 递归、依赖环、IRQ 与读写规则](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P05_递归_依赖环_IRQ与读写规则.md)
+                        - 🟡 重构后复核点
+                            - [5.1 先明确闭环搜索要回答什么](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P05_递归_依赖环_IRQ与读写规则.md#5.1_先明确闭环搜索要回答什么)
+                            - [5.4 hardirq 场景不是在中断里等 mutex](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P05_递归_依赖环_IRQ与读写规则.md#5.4_hardirq场景不是在中断里等mutex)
+                    - 🟡 [P06 查询、断言、pin 与自定义原语接入](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P06_查询_断言_pin与自定义原语接入.md)
+                        - 🟡 重构后复核点
+                            - [6.4 断言把隐含前置条件放到被调函数](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P06_查询_断言_pin与自定义原语接入.md#6.4_断言把隐含前置条件放到被调函数)
+                    - 🟡 [P07 RCU 与子系统检查适配](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P07_RCU与子系统检查适配.md)
+                    - 🟡 [P08 配置、亲手实验与报告解读](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P08_配置_亲手实验与报告解读.md)
+                    - 🟡 [P09 成本、覆盖边界与工程选择](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/lockdep/P09_成本_覆盖边界与工程选择.md)
+                - 🔴 [Linux 锁机制专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/大纲.md)
+                    - 章节评审：7 章未评审
+                    - 🔴 [P01 自旋锁](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P01_自旋锁.md)
+                    - 🔴 [P02 互斥锁与读写信号量](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P02_互斥锁与读写信号量.md)
+                    - 🔴 [P03 锁的统一状态与通信周期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P03_锁的统一状态与通信周期.md)
+                    - 🔴 [P04 spinlock 实现与上下文边界](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P04_spinlock实现与上下文边界.md)
+                    - 🔴 [P05 mutex 慢路径与所有权交接](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P05_mutex慢路径与所有权交接.md)
+                    - 🔴 [P06 rwsem 读写汇聚与唤醒](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P06_rwsem读写汇聚与唤醒.md)
+                    - 🔴 [P07 PREEMPT RT 生命周期与选型](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/locks/P07_PREEMPT_RT生命周期与选型.md)
+                - 🔴 [RCU 专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/大纲.md)
+                    - 章节评审：25 章未评审
+                    - 🔴 [P01 为什么需要 RCU](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P01_为什么需要_RCU.md)
+                    - 🔴 [P02 RCU 抽象机制推演](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P02_RCU_抽象机制推演.md)
+                    - 🔴 [P03 RCU 通用 API 与最小使用闭环](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P03_RCU_通用API与最小使用闭环.md)
+                    - 🔴 [P04 RCU 分类坐标与内核配置](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P04_RCU_分类坐标与内核配置.md)
+                    - 🔴 [P05 Tree RCU 公共骨架与完整周期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P05_Tree_RCU_公共骨架与完整周期.md)
+                    - 🔴 [P06 Tree RCU 读侧执行模型与配置差异](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P06_Tree_RCU_读侧执行模型与配置差异.md)
+                    - 🔴 [P07 Tree RCU 初始化、拓扑与执行上下文](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P07_Tree_RCU_初始化_拓扑与执行上下文.md)
+                    - 🔴 [P08 Tree RCU GP 请求与全局生命周期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P08_Tree_RCU_GP请求与全局生命周期.md)
+                    - 🔴 [P09 Tree RCU QS、EQS 与 Context Tracking](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P09_Tree_RCU_QS_EQS与Context_Tracking.md)
+                    - 🔴 [P10 Tree RCU rcu_node 树与分层汇聚](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P10_Tree_RCU_rcu_node树与分层汇聚.md)
+                    - 🔴 [P11 Tree RCU rcu_segcblist 回调状态机](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P11_Tree_RCU_rcu_segcblist回调状态机.md)
+                    - 🔴 [P12 Tree RCU 回调执行、批处理与限流](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P12_Tree_RCU_回调执行_批处理与限流.md)
+                    - 🔴 [P13 Tree RCU 同步等待与 rcu_barrier](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P13_Tree_RCU_同步等待与rcu_barrier.md)
+                    - 🔴 [P14 Tree RCU force-QS、迟延与 Stall](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P14_Tree_RCU_force_QS迟延与Stall.md)
+                    - 🔴 [P15 Tree RCU Expedited GP](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P15_Tree_RCU_Expedited_GP.md)
+                    - 🔴 [P16 Tree RCU NOCB 回调卸载](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P16_Tree_RCU_NOCB回调卸载.md)
+                    - 🔴 [P17 Tree RCU CPU 热插拔与回调迁移](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P17_Tree_RCU_CPU热插拔与回调迁移.md)
+                    - 🔴 [P18 SRCU 私有域与双 index 状态机](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P18_SRCU_私有域与双_index_状态机.md)
+                    - 🔴 [P19 Tasks RCU 任务轨迹宽限期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P19_Tasks_RCU_任务轨迹宽限期.md)
+                    - 🔴 [P20 Tiny RCU 单 CPU 实现](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P20_Tiny_RCU_单CPU实现.md)
+                    - 🔴 [P21 RCU、kref 与复合对象生命周期](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P21_RCU_kref与复合对象生命周期.md)
+                    - 🔴 [P22 RCU 驱动与子系统应用模式](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P22_RCU_驱动与子系统应用模式.md)
+                    - 🔴 [P23 RCU 类型语义、Sparse 与 Lockdep](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P23_RCU_类型语义_Sparse与Lockdep.md)
+                    - 🔴 [P24 RCU 调试、验证与集成误用](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P24_RCU_调试验证与集成误用.md)
+                    - 🔴 [P25 RCU 内存序、误用与选择边界](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P25_RCU_内存序_误用与选择边界.md)
+                - 🔴 [序列计数器专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/大纲.md)
+                    - 章节评审：6 章未评审
+                    - 🔴 [P01 seqcount seqlock 读重试快照机制](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P01_seqcount_seqlock_读重试快照机制.md)
+                    - 🔴 [P02 一致快照的证明模型](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P02_一致快照的证明模型.md)
+                    - 🔴 [P03 seqcount 读写路径与内存顺序](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P03_seqcount读写路径与内存顺序.md)
+                    - 🔴 [P04 seqcount latch 双副本状态机](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P04_seqcount_latch双副本状态机.md)
+                    - 🔴 [P05 关联锁变体与实时性边界](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P05_关联锁变体与实时性边界.md)
+                    - 🔴 [P06 生命周期误用诊断与选型](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/sequence_counters/P06_生命周期误用诊断与选型.md)
+                - 🔴 [等待队列与完成量专题](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/大纲.md)
+                    - 章节评审：7 章未评审
+                    - 🔴 [P01 等待队列](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P01_等待队列.md)
+                    - 🔴 [P02 完成量 completion](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P02_completion_完成量.md)
+                    - 🔴 [P03 条件等待的统一状态机](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P03_条件等待的统一状态机.md)
+                    - 🔴 [P04 wait event 入队与唤醒调用链](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P04_wait_event入队与唤醒调用链.md)
+                    - 🔴 [P05 独占等待、批量唤醒与公平性](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P05_独占等待批量唤醒与公平性.md)
+                    - 🔴 [P06 completion 令牌状态与调用链](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P06_completion令牌状态与调用链.md)
+                    - 🔴 [P07 swait 生命周期、调试与选型](../../knowledge/kernel/synchronization_and_asynchrony/synchronization/waiting_notification/P07_swait生命周期调试与选型.md)
+            - 🔴 [异步机制](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/大纲.md)
+                - 🔴 [中断机制](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/大纲.md)
+                    - 章节评审：14 章未评审
+                    - 🔴 [P01 中断的定位与演化](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P01_中断的定位与演化.md)
+                    - 🔴 [P02 SoC 视角下的中断体系](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P02_SoC_视角下的中断体系.md)
+                    - 🔴 [P03 Linux 的中断抽象 irq chip irq domain 与 irq desc](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P03_Linux_的中断抽象_irq_chip_irq_domain_与_irq_desc.md)
+                    - 🔴 [P04 Linux 驱动中的中断注册与接口](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P04_Linux_驱动中的中断注册与接口.md)
+                    - 🔴 [P05 GPIO 与触发语义 电平 边沿 DTS 与 只来一次一直来 为何出现](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P05_GPIO_与触发语义_电平_边沿_DTS_与_只来一次一直来_为何出现.md)
+                    - 🔴 [P06 Linux 中断的调试与诊断](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P06_Linux_中断的调试与诊断.md)
+                    - 🔴 [P07 中断下半部机制与驱动中的选择](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P07_中断下半部机制与驱动中的选择.md)
+                    - 🔴 [P08 中断 x 高精度定时器(hrtimer) 去抖 延时确认与一次性中断再使能](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P08_中断_x_高精度定时器(hrtimer)_去抖_延时确认与一次性中断再使能.md)
+                    - 🔴 [P09 层级中断控制器与 ARM GIC 在 Linux 中的实现](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P09_层级中断控制器与_ARM_GIC_在_Linux_中的实现.md)
+                    - 🔴 [P10 SMP 与中断亲和性 IPI 机制](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P10_SMP_与中断亲和性_IPI_机制.md)
+                    - 🔴 [P11 电源管理中的中断 suspendresume 与唤醒源](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P11_电源管理中的中断_suspendresume_与唤醒源.md)
+                    - 🔴 [P12 MSI MSI-X 与 PCIe 设备的中断框架](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P12_MSI_MSI-X_与_PCIe_设备的中断框架.md)
+                    - 🔴 [P13 特殊与高优先级中断 NMI 定时器 性能中断](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P13_特殊与高优先级中断_NMI_定时器_性能中断.md)
+                    - 🔴 [P14 中断风暴 抖动与防御机制](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/P14_中断风暴_抖动与防御机制.md)
+                - 🔴 [Linux 工作队列专题](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/大纲.md)
+                    - 章节评审：8 章未评审
+                    - 🔴 [P01 工作队列](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P01_工作队列.md)
+                    - 🔴 [P02 异步执行的抽象状态机](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P02_异步执行的抽象状态机.md)
+                    - 🔴 [P03 cmwq 对象层次与状态所有权](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P03_cmwq对象层次与状态所有权.md)
+                    - 🔴 [P04 work 投递、激活与 pending 合并](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P04_work投递激活与pending合并.md)
+                    - 🔴 [P05 worker 并发管理与执行循环](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P05_worker并发管理与执行循环.md)
+                    - 🔴 [P06 flush、cancel 与颜色代际](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P06_flush_cancel与颜色代际.md)
+                    - 🔴 [P07 unbound、rescuer 与回收前进性](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P07_unbound_rescuer与回收前进性.md)
+                    - 🔴 [P08 CPU 热插拔、电源管理与生命周期](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/workqueue/P08_CPU热插拔电源管理与生命周期.md)
+                - 🔴 [定时与延迟执行阅读路线](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/大纲.md)
+                    - 章节评审：14 章未评审
+                    - 🔴 [P01 驱动中的 时间问题 概述](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P01_驱动中的_时间问题_概述.md)
+                    - 🔴 [P02 Linux 时间基础与 timekeeping 框架速览](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P02_Linux_时间基础与_timekeeping_框架速览.md)
+                    - 🔴 [P03 时间表示与转换接口详解](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P03_时间表示与转换接口详解.md)
+                    - 🔴 [P04 基础定时器机制 struct timer list](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P04_基础定时器机制_struct_timer_list.md)
+                    - 🔴 [P05 高精度定时器 hrtimer 的驱动用法](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P05_高精度定时器_hrtimer_的驱动用法.md)
+                    - 🔴 [P06 基于工作队列的延迟执行 delayed work](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P06_基于工作队列的延迟执行_delayed_work.md)
+                    - 🔴 [P07 睡眠与超时调度接口](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P07_睡眠与超时调度接口.md)
+                    - 🔴 [P08 忙等待与短延时 udelay() ndelay() 的边界](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P08_忙等待与短延时_udelay()_ndelay()_的边界.md)
+                    - 🔴 [P09 时间与设备树平台数据的对接](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P09_时间与设备树平台数据的对接.md)
+                    - 🔴 [P10 与 devres 驱动生命周期和 PM 的关系](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P10_与_devres_驱动生命周期和_PM_的关系.md)
+                    - 🔴 [P11 电源管理 系统挂起与定时唤醒](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P11_电源管理_系统挂起与定时唤醒.md)
+                    - 🔴 [P12 常用模式与代码模板](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P12_常用模式与代码模板.md)
+                    - 🔴 [P13 调试 验证与常见陷阱](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P13_调试_验证与常见陷阱.md)
+                    - 🔴 [P14 按键窗口合并与按下释放确认](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/timers/P14_按键窗口合并与按下释放确认.md)
+                - 🔴 [异步通知全景与知识地图](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/大纲.md#1.1_先看到数据与提示的区别_再进入实现)
+                    - 章节评审：13 章未评审
+                    - 🔴 [P01 异步通知全景与知识地图](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P01_异步通知全景与知识地图.md)
+                    - 🔴 [P02 Linux IO 与信号机制基础](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P02_Linux_IO_与信号机制基础.md)
+                    - 🔴 [P03 fasync 机制的历史与设计动机](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P03_fasync_机制的历史与设计动机.md)
+                    - 🔴 [P04 内核视角 核心数据结构与控制路径](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P04_内核视角_核心数据结构与控制路径.md)
+                    - 🔴 [P05 VFS 与文件系统中的异步通知支持](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P05_VFS_与文件系统中的异步通知支持.md)
+                    - 🔴 [P06 字符设备中实现异步通知的基础模式](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P06_字符设备中实现异步通知的基础模式.md)
+                    - 🔴 [P07 中断驱动设备的异步通知实践](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P07_中断驱动设备的异步通知实践.md)
+                    - 🔴 [P08 流式设备与高级场景中的异步通知](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P08_流式设备与高级场景中的异步通知.md)
+                    - 🔴 [P09 用户态编程 从 SIGIO 到 signalfdepoll](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P09_用户态编程_从_SIGIO_到_signalfdepoll.md)
+                    - 🔴 [P10 并发 竞态与内存可见性问题](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P10_并发_竞态与内存可见性问题.md)
+                    - 🔴 [P11 调试 排错与性能分析](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P11_调试_排错与性能分析.md)
+                    - 🔴 [P12 fasync 与其他通知机制的对比与整合](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P12_fasync_与其他通知机制的对比与整合.md)
+                    - 🔴 [P13 工程实践案例与编码核对表](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/async_notification/P13_工程实践案例与编码核对表.md)
+    - 驱动模型
+        - 🔴 [字符设备专题](../../knowledge/kernel/drivers/character_device/大纲.md)
+            - 章节评审：13 章未评审
+            - 🔴 [P01 字符设备最小模型](../../knowledge/kernel/drivers/character_device/P01_字符设备最小模型.md)
+            - 🔴 [P02 设备号登记、cdev 映射与设备节点](../../knowledge/kernel/drivers/character_device/P02_设备号_注册与设备节点.md)
+            - 🔴 [P03 VFS 打开路径与字符设备分派](../../knowledge/kernel/drivers/character_device/P03_打开路径与文件操作.md)
+            - 🔴 [P04 字符设备文件操作并发与生命周期](../../knowledge/kernel/drivers/character_device/P04_文件操作并发与生命周期.md)
+            - 🔴 [P05 文件操作契约与数据路径](../../knowledge/kernel/drivers/character_device/P05_文件操作契约与数据路径.md)
+            - 🔴 [P06 阻塞、poll 与异步通知](../../knowledge/kernel/drivers/character_device/P06_阻塞_poll与异步通知.md)
+            - 🔴 [P07 mmap 与跨文件生命周期](../../knowledge/kernel/drivers/character_device/P07_mmap与跨文件生命周期.md)
+            - 🔴 [P08 设备模型与硬件子系统交接](../../knowledge/kernel/drivers/character_device/P08_设备模型与硬件子系统交接.md)
+            - 🔴 [P09 安全移除、旧 fd 与模块卸载](../../knowledge/kernel/drivers/character_device/P09_安全移除_旧fd与模块卸载.md)
+            - 🔴 [P10 字符设备驱动模板](../../knowledge/kernel/drivers/character_device/P10_字符设备驱动模板.md)
+            - 🔴 [P11 字符设备构建运行与验证](../../knowledge/kernel/drivers/character_device/P11_构建运行与验证.md)
+            - 🔴 [P12 字符设备常见故障与排查](../../knowledge/kernel/drivers/character_device/P12_常见故障与排查.md)
+            - 🔴 [P13 流式字符设备与等待通知模板](../../knowledge/kernel/drivers/character_device/P13_流式字符设备与等待通知模板.md)
+        - 🔴 [设备树与 Platform](../../knowledge/kernel/drivers/device_tree/readme.md)
+            - 🔴 [设备树与平台资源学习大纲](../../knowledge/kernel/drivers/device_tree/大纲.md#1.1_沿描述怎样成为可用资源逐步阅读)
+            - 🔴 [GPIO连接命名占用与按键事件](../../knowledge/kernel/drivers/device_tree/P01_GPIO连接命名占用与按键事件.md)
+            - 🔴 [引脚配置怎样连接外设与焊盘](../../knowledge/kernel/drivers/device_tree/P02_引脚配置怎样连接外设与焊盘.md)
+            - 🔴 [引脚状态切换与GPIO占用交接](../../knowledge/kernel/drivers/device_tree/P03_引脚状态切换与GPIO占用交接.md)
+            - 🔴 [沿状态与寄存器定位引脚问题](../../knowledge/kernel/drivers/device_tree/P04_沿状态与寄存器定位引脚问题.md)
+            - 🔴 [GPIO输入怎样成为中断与按键事件](../../knowledge/kernel/drivers/device_tree/P05_GPIO输入怎样成为中断与按键事件.md)
+            - 🔴 [从供电复位到SDIO无线设备枚举](../../knowledge/kernel/drivers/device_tree/P06_从供电复位到SDIO无线设备枚举.md)
+            - 🔴 [摄像头控制连接怎样成为图像数据流](../../knowledge/kernel/drivers/device_tree/P07_摄像头控制连接怎样成为图像数据流.md)
+            - 🔴 [扩展GPIO与共享中断怎样找到事件来源](../../knowledge/kernel/drivers/device_tree/P08_扩展GPIO与共享中断怎样找到事件来源.md)
+            - 🔴 [RS485方向控制为什么必须等待发送完成](../../knowledge/kernel/drivers/device_tree/P09_RS485方向控制为什么必须等待发送完成.md)
+            - 🔴 [组合外设怎样换板并逐层定位故障](../../knowledge/kernel/drivers/device_tree/P10_组合外设怎样换板并逐层定位故障.md)
+            - 🔴 [组合外设源码阅读大纲](../../research/source_reading/peripheral_integration/大纲.md#1.1_从应用阶段进入执行者和状态落点)
+                - 🔴 [组合外设源码阅读索引](../../research/source_reading/peripheral_integration/navigation/P01_组合外设源码阅读索引.md)
+                - 🔴 [资源准备与事件完成怎样交接](../../research/source_reading/peripheral_integration/navigation/P02_资源准备与事件完成怎样交接.md)
+                - 🔴 [MMC简单时序怎样跨过枚举前准备](../../research/source_reading/peripheral_integration/source_explanations/P01_MMC简单时序怎样跨过枚举前准备.md)
+                - 🔴 [OV5640怎样建立时钟供电与复位时序](../../research/source_reading/peripheral_integration/source_explanations/P02_OV5640怎样建立时钟供电与复位时序.md)
+                - 🔴 [PCA953x怎样比较输入并分派嵌套中断](../../research/source_reading/peripheral_integration/source_explanations/P03_PCA953x怎样比较输入并分派嵌套中断.md)
+                - 🔴 [iMX串口怎样在发送完成后释放方向](../../research/source_reading/peripheral_integration/source_explanations/P04_iMX串口怎样在发送完成后释放方向.md)
+            - 🔴 [从设备描述到驱动服务怎样逐层确认](../../knowledge/kernel/drivers/device_tree/P11_从设备描述到驱动服务怎样逐层确认.md)
+            - 🔴 [设备别名怎样参与多实例识别](../../knowledge/kernel/drivers/device_tree/P12_设备别名怎样参与多实例识别.md)
+            - 🔴 [OF绑定与别名源码大纲](../../research/source_reading/of_binding/大纲.md#1.1_从两种身份问题进入实际读写路径)
+                - 🔴 [OF绑定与别名源码阅读索引](../../research/source_reading/of_binding/navigation/P01_OF绑定与别名源码阅读索引.md)
+                - 🔴 [描述身份怎样交给匹配与编号消费者](../../research/source_reading/of_binding/navigation/P02_描述身份怎样交给匹配与编号消费者.md)
+                - 🔴 [OF节点怎样选出驱动能力条目](../../research/source_reading/of_binding/source_explanations/P01_OF节点怎样选出驱动能力条目.md)
+                - 🔴 [别名路径怎样成为编号查询记录](../../research/source_reading/of_binding/source_explanations/P02_别名路径怎样成为编号查询记录.md)
+            - 设备树与 Platform 开发
+                - 🔴 [P01 旧式平台设备与资源机制](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P01_旧式平台设备与资源机制.md)
+                - 🔴 [P02 设备树驱动开发方式](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P02_设备树驱动开发方式.md)
+                - 🔴 [P03 设备树语法与标准示例](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P03_设备树语法与标准示例.md)
+                - 🔴 [P04 地址单元与总线窗口转换](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P04_地址单元与总线窗口转换.md)
+                - 🔴 [P05 中断连接怎样成为驱动可用的IRQ](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P05_中断连接怎样成为驱动可用的IRQ.md)
+                - 🔴 [P06 GPIO连接引脚复用与编号空间](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P06_GPIO连接引脚复用与编号空间.md)
+                - 🔴 [P07 供电关系电压约束与启停责任](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P07_供电关系电压约束与启停责任.md)
+                - 🔴 [P08 时钟连接频率请求与使能计数](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P08_时钟连接频率请求与使能计数.md)
+                - 🔴 [P09 OF属性读取与节点引用生命周期](../../knowledge/kernel/drivers/device_tree/设备树+platform开发/P09_OF属性读取与节点引用生命周期.md)
+        - 驱动基础
+            - 🔴 [驱动框架学习地图](../../knowledge/kernel/drivers/fundamentals/framework_model/大纲.md)
+                - 🔴 [从一个驱动到多个设备](../../knowledge/kernel/drivers/fundamentals/framework_model/前言.md)
+                - 🔴 [P01 驱动框架模型](../../knowledge/kernel/drivers/fundamentals/framework_model/P01_驱动框架模型.md)
+                - 🔴 [kobject 与一个只读属性](../../knowledge/kernel/drivers/fundamentals/framework_model/kobject讲解.md)
+            - 内核驱动机制
+                - 基础数据结构说明
+                    - 🔴 [class 成员与接口参考](../../knowledge/kernel/drivers/fundamentals/kernel_driver_mechanisms/data_strcuture_说明/struct_class.md)
+                    - 🔴 [file_operations 成员与版本边界](../../knowledge/kernel/drivers/fundamentals/kernel_driver_mechanisms/data_strcuture_说明/struct_file_operations.md)
+        - 🔴 [GPIO 专题](../../knowledge/kernel/drivers/gpio/大纲.md)
+            - 章节评审：8 章未评审
+            - 🔴 [P01 从寄存器位到 GPIO 连接抽象](../../knowledge/kernel/drivers/gpio/P01_从寄存器位到_GPIO_连接抽象.md)
+            - 🔴 [P02 GPIO 角色、状态与完整操作周期](../../knowledge/kernel/drivers/gpio/P02_GPIO_角色_状态与完整操作周期.md)
+            - 🔴 [P03 从朴素模型到可用 GPIO 机制](../../knowledge/kernel/drivers/gpio/P03_从朴素模型到可用_GPIO_机制.md)
+            - 🔴 [P04 Linux gpiolib的对象与状态交接](../../knowledge/kernel/drivers/gpio/P04_Linux_gpiolib的对象与状态交接.md)
+            - 🔴 [P05 GPIO Consumer 请求与使用](../../knowledge/kernel/drivers/gpio/P05_GPIO_Consumer_请求与使用.md)
+            - 🔴 [P06 GPIO Provider 控制器实现](../../knowledge/kernel/drivers/gpio/P06_GPIO_Provider_控制器实现.md)
+            - 🔴 [P07 GPIO 中断桥接与事件传播](../../knowledge/kernel/drivers/gpio/P07_GPIO_中断桥接与事件传播.md)
+            - 🔴 [P08 用户空间 ABI、迁移与方案选择](../../knowledge/kernel/drivers/gpio/P08_用户空间_ABI_迁移与方案选择.md)
+        - 🔴 [标准 GPIO Consumer 专题](../../knowledge/kernel/drivers/gpio_consumers/大纲.md)
+            - 章节评审：7 章未评审
+            - 🔴 [P01 为什么优先使用标准 GPIO Consumer](../../knowledge/kernel/drivers/gpio_consumers/P01_为什么优先使用标准_GPIO_Consumer.md)
+            - 🔴 [P02 按设备功能选择GPIO实现](../../knowledge/kernel/drivers/gpio_consumers/P02_按设备功能选择GPIO实现.md)
+            - 🔴 [P03 GPIO按键怎样接入输入事件](../../knowledge/kernel/drivers/gpio_consumers/P03_GPIO按键怎样接入输入事件.md)
+            - 🔴 [P04 GPIO指示与背光怎样接入亮度接口](../../knowledge/kernel/drivers/gpio_consumers/P04_GPIO指示与背光怎样接入亮度接口.md)
+            - 🔴 [P05 GPIO供电怎样进入电源依赖](../../knowledge/kernel/drivers/gpio_consumers/P05_GPIO供电怎样进入电源依赖.md)
+            - 🔴 [P06 GPIO选择线怎样保护一段事务](../../knowledge/kernel/drivers/gpio_consumers/P06_GPIO选择线怎样保护一段事务.md)
+            - 🔴 [P07 GPIO关机与重启为何要核对最后阶段](../../knowledge/kernel/drivers/gpio_consumers/P07_GPIO关机与重启为何要核对最后阶段.md)
+        - 🔴 [Linux Input 子系统专题](../../knowledge/kernel/drivers/input/大纲.md)
+            - 章节评审：6 章未评审
+            - 🔴 [P01 从硬件样本到统一输入事件](../../knowledge/kernel/drivers/input/P01_从硬件样本到统一输入事件.md)
+            - 🔴 [P02 Input 体系结构与事件传递](../../knowledge/kernel/drivers/input/P02_体系结构与事件传递.md)
+            - 🔴 [P03 Input 设备注册、能力与生命周期](../../knowledge/kernel/drivers/input/P03_设备注册能力与生命周期.md)
+            - 🔴 [P04 Input 事件帧与多点触控](../../knowledge/kernel/drivers/input/P04_事件帧与多点触控.md)
+            - 🔴 [P05 Input 并发、丢帧与电源管理](../../knowledge/kernel/drivers/input/P05_并发丢帧与电源管理.md)
+            - 🔴 [P06 Input 触摸驱动设计与验证](../../knowledge/kernel/drivers/input/P06_触摸驱动设计与验证.md)
+        - 🔴 [用 misc 发布一个小型字符设备](../../knowledge/kernel/drivers/misc/readme.md)
+        - 🔴 [文件操作学习路线](../../knowledge/kernel/drivers/file_operations/大纲.md)
+            - 🔴 [P01 一次打开与最后一次释放](../../knowledge/kernel/drivers/file_operations/P01_一次打开与最后一次释放.md)
+            - 🔴 [P02 迭代读取与请求位置](../../knowledge/kernel/drivers/file_operations/P02_迭代读取与请求位置.md)
+            - 🔴 [P03 只读映射与后备页寿命](../../knowledge/kernel/drivers/file_operations/P03_只读映射与后备页寿命.md)
+            - 🔴 [P04 扩展接口的契约与选择](../../knowledge/kernel/drivers/file_operations/P04_扩展接口的契约与选择.md)
+        - 🔴 [Platform Bus](../../knowledge/kernel/drivers/platform_bus/readme.md)
+    - 内核子系统
+        - 跟踪与观测
+            - Linux 内核日志
+                - 🔴 [Linux 内核日志](../../knowledge/kernel/subsystems/tracing/logging/Linux_内核日志.md)
+        - 🔴 [VFS 子系统](../../knowledge/kernel/subsystems/vfs/大纲.md)
+            - 章节评审：25 章未评审
+            - 🔴 [P01 为什么需要 VFS](../../knowledge/kernel/subsystems/vfs/P01_为什么需要_VFS.md)
+            - 🔴 [P02 VFS 抽象机制推演](../../knowledge/kernel/subsystems/vfs/P02_VFS抽象机制推演.md)
+            - 🔴 [P03 VFS 状态与对象拓扑](../../knowledge/kernel/subsystems/vfs/P03_VFS_状态与对象拓扑.md)
+            - 🔴 [P04 文件系统类型注册](../../knowledge/kernel/subsystems/vfs/P04_文件系统类型注册.md)
+            - 🔴 [P05 fs_context 挂载事务](../../knowledge/kernel/subsystems/vfs/P05_fs_context挂载事务.md)
+            - 🔴 [P06 superblock 实例状态与生命周期](../../knowledge/kernel/subsystems/vfs/P06_superblock实例状态与生命周期.md)
+            - 🔴 [P07 mount 与 mount namespace](../../knowledge/kernel/subsystems/vfs/P07_mount与mount_namespace.md)
+            - 🔴 [P08 dcache 与名称状态](../../knowledge/kernel/subsystems/vfs/P08_dcache与名称状态.md)
+            - 🔴 [P09 路径查找状态机](../../knowledge/kernel/subsystems/vfs/P09_路径查找状态机.md)
+            - 🔴 [P10 RCU-walk 与 ref-walk](../../knowledge/kernel/subsystems/vfs/P10_RCU-walk与ref-walk.md)
+            - 🔴 [P11 创建、删除、链接与重命名](../../knowledge/kernel/subsystems/vfs/P11_创建删除链接与重命名.md)
+            - 🔴 [P12 open 状态机](../../knowledge/kernel/subsystems/vfs/P12_open状态机.md)
+            - 🔴 [P13 fd table 与 open file description](../../knowledge/kernel/subsystems/vfs/P13_fd_table与file生命周期.md)
+            - 🔴 [P14 VFS read/write 分派](../../knowledge/kernel/subsystems/vfs/P14_VFS_read_write分派.md)
+            - 🔴 [P15 address_space、folio 与页缓存](../../knowledge/kernel/subsystems/vfs/P15_address_space_folio与页缓存.md)
+            - 🔴 [P16 writeback、fsync 与错误传播](../../knowledge/kernel/subsystems/vfs/P16_writeback_fsync与错误传播.md)
+            - 🔴 [P17 Direct I/O 与异步完成](../../knowledge/kernel/subsystems/vfs/P17_Direct_IO与异步完成.md)
+            - 🔴 [P18 文件 mmap 与 page fault](../../knowledge/kernel/subsystems/vfs/P18_文件mmap与page_fault.md)
+            - 🔴 [P19 权限、凭据与安全钩子](../../knowledge/kernel/subsystems/vfs/P19_权限凭据与安全钩子.md)
+            - 🔴 [P20 fsnotify、inotify 与 fanotify](../../knowledge/kernel/subsystems/vfs/P20_fsnotify_inotify与fanotify.md)
+            - 🔴 [P21 file、dentry、inode 与 superblock 回收](../../knowledge/kernel/subsystems/vfs/P21_file_dentry_inode与superblock回收.md)
+            - 🔴 [P22 freeze、unmount 与故障退出](../../knowledge/kernel/subsystems/vfs/P22_freeze_unmount与故障退出.md)
+            - 🔴 [P23 具体文件系统接入 VFS](../../knowledge/kernel/subsystems/vfs/P23_具体文件系统接入VFS.md)
+            - 🔴 [P24 特殊文件与伪文件系统接入](../../knowledge/kernel/subsystems/vfs/P24_特殊文件与伪文件系统接入.md)
+            - 🔴 [P25 VFS 调试与源码追踪](../../knowledge/kernel/subsystems/vfs/P25_VFS调试与源码追踪.md)
+- 基础理论
+    - C 语言
+        - 🟢 GNU C 扩展
+            - 🟢 [Linux 内核开发中的 GNU C 扩展与内核特有语法](../../knowledge/foundations/c_language/gnu_extensions/C_language_extension.md)
+        - 🔴 [Linux 内核编译器与静态分析注解专题](../../knowledge/foundations/c_language/kernel_static_annotations/大纲.md#1.1_专题定位)
+            - 章节评审：6 章未评审
+            - 🔴 [P01 同一份源码怎样面对多个消费者](../../knowledge/foundations/c_language/kernel_static_annotations/P01_同一份源码怎样面对多个消费者.md)
+            - 🔴 [P02 预处理器、GNU 属性与表达式扩展](../../knowledge/foundations/c_language/kernel_static_annotations/P02_预处理器_GNU属性与表达式扩展.md)
+            - 🔴 [P03 Sparse 地址空间与指针类型契约](../../knowledge/foundations/c_language/kernel_static_annotations/P03_Sparse地址空间与指针类型契约.md)
+            - 🔴 [P04 Sparse 上下文与控制流记账](../../knowledge/foundations/c_language/kernel_static_annotations/P04_Sparse上下文与控制流记账.md)
+            - 🔴 [P05 普通编译、BTF 与运行时边界](../../knowledge/foundations/c_language/kernel_static_annotations/P05_普通编译_BTF与运行时边界.md)
+            - 🔴 [P06 在 Linux 内核中使用 Sparse 与设计注解](../../knowledge/foundations/c_language/kernel_static_annotations/P06_在Linux内核中使用Sparse与设计注解.md)
+    - 计算机体系结构
+        - 🔴 [存着程序的芯片为什么不一定能直接取指](../../knowledge/foundations/computer_architecture/boot_storage_paths.md)
+        - 🔴 [地址空间有限为什么仍能处理更大的数据集](../../knowledge/foundations/computer_architecture/address_space_and_capacity.md)
+        - 🔴 [缓存一致性专题](../../knowledge/foundations/computer_architecture/cache_coherence/大纲.md)
+            - 章节评审：10 章未评审
+            - 🔴 [P01 缓存一致性问题与缓存行](../../knowledge/foundations/computer_architecture/cache_coherence/P01_缓存一致性问题与缓存行.md)
+            - 🔴 [P02 MESI 状态机与一致性事务](../../knowledge/foundations/computer_architecture/cache_coherence/P02_MESI_状态机与一致性事务.md)
+            - 🔴 [P03 缓存行所有权竞争与伪共享](../../knowledge/foundations/computer_architecture/cache_coherence/P03_缓存行所有权竞争与伪共享.md)
+            - 🔴 [P04 Arm ACE CHI 与一致性域](../../knowledge/foundations/computer_architecture/cache_coherence/P04_ARM_ACE_CHI_与一致性域.md)
+            - 🔴 [P05 Snooping 与 Directory 一致性](../../knowledge/foundations/computer_architecture/cache_coherence/P05_Snooping_与_Directory_一致性.md)
+            - 🔴 [P06 MESIF MOESI 与协议扩展](../../knowledge/foundations/computer_architecture/cache_coherence/P06_MESIF_MOESI_与协议扩展.md)
+            - 🔴 [P07 LLC 包含策略与缓存写策略](../../knowledge/foundations/computer_architecture/cache_coherence/P07_LLC_包含策略与缓存写策略.md)
+            - 🔴 [P08 ccNUMA 与多 Socket 一致性](../../knowledge/foundations/computer_architecture/cache_coherence/P08_ccNUMA_与多_Socket_一致性.md)
+            - 🔴 [P09 CXL.cache 与设备一致性](../../knowledge/foundations/computer_architecture/cache_coherence/P09_CXL.cache_与设备一致性.md)
+            - 🔴 [P10 缓存一致性协议边界与学习核对](../../knowledge/foundations/computer_architecture/cache_coherence/P10_缓存一致性协议边界与学习核对.md)
+        - 🔴 [体系结构内存顺序专题](../../knowledge/foundations/computer_architecture/memory_ordering/大纲.md)
+            - 章节评审：7 章未评审
+            - 🔴 [P01 为什么需要体系结构内存模型](../../knowledge/foundations/computer_architecture/memory_ordering/P01_为什么需要体系结构内存模型.md)
+            - 🔴 [P02 访问粒度、对齐与撕裂](../../knowledge/foundations/computer_architecture/memory_ordering/P02_访问粒度_对齐与撕裂.md)
+            - 🔴 [P03 乱序执行、Store Buffer 与观察时机](../../knowledge/foundations/computer_architecture/memory_ordering/P03_乱序执行_Store_Buffer与观察时机.md)
+            - 🔴 [P04 一致性序、传播与多副本原子性](../../knowledge/foundations/computer_architecture/memory_ordering/P04_一致性序_传播与多副本原子性.md)
+            - 🔴 [P05 屏障、Acquire Release 与依赖顺序](../../knowledge/foundations/computer_architecture/memory_ordering/P05_屏障_Acquire_Release与依赖顺序.md)
+            - 🔴 [P06 Litmus Test 并发交错推演](../../knowledge/foundations/computer_architecture/memory_ordering/P06_Litmus_Test_并发交错推演.md)
+            - 🔴 [P07 反汇编、压力测试与形式化验证边界](../../knowledge/foundations/computer_architecture/memory_ordering/P07_反汇编_压力测试与形式化验证边界.md)
+    - 操作系统
+        - 基本概念
+            - 🔴 [宏内核和微内核](../../knowledge/foundations/operating_systems/concepts/宏内核和微内核.md)
+- 运行期系统软件
+    - 🔴 [设备事件与用户态策略](../../knowledge/system_software/P01_设备事件与用户态策略.md)
+
+## 1.6\_工程方法与平台实现
+
+历史分组评审记录：🟢，仅对应原盘点已确认的工程方法与平台材料；新增材料逐项看下方节点，不继承旧结论。
+- 工程方法
+    - 🔴 [Tiny RCU 配置与构建证据核对](../../engineering/build/P01_Tiny_RCU配置与构建证据核对.md#1.1_源码能跳转不代表镜像用了这条路径)
+    - 🔴 内核模块构建与部署
+        - 🔴 [专题大纲](../../engineering/build/kernel_modules/大纲.md#1.1_四章怎样连起来)
+        - 🔴 [P01 从 C 文件到匹配目标内核的模块](../../engineering/build/kernel_modules/P01_从C文件到匹配目标内核的模块.md)
+        - 🔴 [P02 让多个源文件形成清楚的模块边界](../../engineering/build/kernel_modules/P02_让多个源文件形成清楚的模块边界.md)
+        - 🔴 [P03 把模块接入 Kconfig 与内核构建](../../engineering/build/kernel_modules/P03_把模块接入Kconfig与内核构建.md)
+        - 🔴 [P04 部署模块并沿错误定位构建问题](../../engineering/build/kernel_modules/P04_部署模块并沿错误定位构建问题.md)
+    - 驱动开发方法
+        - GPIO
+            - 🟢 [GPIO 调试、迁移与工程模板](../../engineering/driver_development/gpio/GPIO_调试迁移与工程模板.md)
+- 平台实现
+    - Arm 平台
+        - GICv3 物理中断
+            - 🔴 [专题大纲](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)
+            - 🔴 [P01 从外设事件到中断请求](../../platforms/arm/architecture/gic/P01_从外设事件到中断请求.md#1.1_数据已经到了_程序为什么还不知道)
+            - 🔴 [P02 从控制器规则到芯片与软件身份](../../platforms/arm/architecture/gic/P02_从控制器规则到芯片与软件身份.md#2.1_已经知道职责_为什么还要分清名称)
+            - 🔴 [P03 多核角色与架构编程接口](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.1_增加第二个处理器后_什么必须拆开)
+                - 🔴 [逻辑组件、输入输出与分类型请求路径](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3_三种接口怎样分工)
+                - 🔴 [SPI、SGI、PPI 的共同优先级与实例配置](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3.3_SPI_SGI_PPI怎样按共同优先级汇合)
+                - 🔴 [SGI 生成目标与接收侧状态归属](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3.4_SGI的发送侧和接收侧都要画出来)
+                - 🔴 [寄存器原位布局、原访问表与中文字段对照](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.4_软件怎样访问GIC_地址访问与系统寄存器)
+            - 🔴 [P04 GIC600的物理实现_从逻辑映射到输入输出](../../platforms/arm/architecture/gic/P04_GIC600的物理实现_从逻辑映射到输入输出.md#4.1_从GICv3到GIC600_逻辑角色怎样落到物理块)
+                - 🔴 [规范角色、实际状态与 PPI 物理块的逐项映射](../../platforms/arm/architecture/gic/P04_GIC600的物理实现_从逻辑映射到输入输出.md#4.1.1_规范角色与产品物理块怎样逐项对应)
+            - 🔴 [P05 寄存器位图与编号索引](../../platforms/arm/architecture/gic/P05_寄存器位图与编号索引.md#5.1_一个编号怎样找到对应状态位)
+            - 🔴 [P06 一次中断的状态转换与完成协议](../../platforms/arm/architecture/gic/P06_一次中断的状态转换与完成协议.md#6.1_处理入口已经运行_为什么还没有完成)
+            - 🔴 [P07 优先级数值_门槛与分组](../../platforms/arm/architecture/gic/P07_优先级数值_门槛与分组.md#7.1_三类来源怎样共用一套优先级规则)
+            - 🔴 [P08 中断候选的传递与拥挤仲裁](../../platforms/arm/architecture/gic/P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)
+            - 🔴 [P09 处理器屏蔽与嵌套恢复](../../platforms/arm/architecture/gic/P09_处理器屏蔽与嵌套恢复.md#9.1_控制器屏蔽与处理器屏蔽不能互相替代)
+            - 🔴 [P10 权限_安全分组与异常路由](../../platforms/arm/architecture/gic/P10_权限_安全分组与异常路由.md#10.1_为什么照着寄存器名写值还不够)
+                - 🔴 [硬件请求路径与配置作用范围](../../platforms/arm/architecture/gic/P10_权限_安全分组与异常路由.md#10.4_硬件结构与配置归属先对齐)
+            - 🔴 [P11 初始化顺序与硬件完成握手](../../platforms/arm/architecture/gic/P11_初始化顺序与硬件完成握手.md#11.1_全局_每核与每个来源分别准备什么)
+            - 🔴 [P12 SPI目标选择与每PE状态](../../platforms/arm/architecture/gic/P12_SPI目标选择与每PE状态.md#12.1_把请求交给另一个处理器_改变了什么)
+            - 🔴 [P13 SGI核间通知与电源交接](../../platforms/arm/architecture/gic/P13_SGI核间通知与电源交接.md#13.1_一次SGI生成怎样接到目标确认)
+                - 🔴 [目标确认与软件工作回执](../../platforms/arm/architecture/gic/P13_SGI核间通知与电源交接.md#13.1.2_目标确认与发送者工作回执)
+                - 🔴 [SPI 候选选择与 SGI 多目标发送](../../platforms/arm/architecture/gic/P13_SGI核间通知与电源交接.md#13.2_目标列表与广播_同名IRM为什么有不同含义)
+            - 🔴 [P14 从消息请求到内存中的中断状态](../../platforms/arm/architecture/gic/P14_从消息请求到内存中的中断状态.md#14.1_来源越来越多_为什么让设备发送一条消息)
+            - 🔴 [P15 设备事件身份与ITS实现映射](../../platforms/arm/architecture/gic/P15_设备事件身份与ITS实现映射.md#15.1_两个设备都发事件0_怎样区分)
+                - 🔴 [含 ITS 的逻辑关系与 RK3588 硬件集成图](../../platforms/arm/architecture/gic/P15_设备事件身份与ITS实现映射.md#15.2.1_把消息翻译放回完整硬件关系)
+            - 🔴 [P16 ITS翻译表_命令队列与完成](../../platforms/arm/architecture/gic/P16_ITS翻译表_命令队列与完成.md#16.1_三个查找层次怎样闭合一次翻译)
+            - 🔴 [P17 软件交接_部署与分层排障](../../platforms/arm/architecture/gic/P17_软件交接_部署与分层排障.md#17.1_硬件模型闭合后_软件该接管哪一段)
+            - 🔴 [P18 UART中断的端到端流程复盘](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)
+        - NXP
+            - i.MX6ULL
+                - 移植与构建
+                    - 🔴 [i.MX6ULL 移植阅读路线](../../platforms/arm/nxp/imx6ull/porting/大纲.md)
+                        - 🔴 [P01_移植基线与交叉编译环境](../../platforms/arm/nxp/imx6ull/porting/P01_移植基线与交叉编译环境.md)
+                        - 🔴 [P02_从参考板派生U-Boot配置](../../platforms/arm/nxp/imx6ull/porting/P02_从参考板派生U-Boot配置.md)
+                        - 🔴 [P03_DDR初始化与镜像封装](../../platforms/arm/nxp/imx6ull/porting/P03_DDR初始化与镜像封装.md)
+                        - 🔴 [P04_LCD与双网口的板级适配](../../platforms/arm/nxp/imx6ull/porting/P04_LCD与双网口的板级适配.md)
+                        - 🔴 [P05_Linux配置与板级设备树](../../platforms/arm/nxp/imx6ull/porting/P05_Linux配置与板级设备树.md)
+                        - 🔴 [P06_BusyBox根文件系统与网络启动](../../platforms/arm/nxp/imx6ull/porting/P06_BusyBox根文件系统与网络启动.md)
+                        - 🔴 [P07_Buildroot工具与运行时依赖](../../platforms/arm/nxp/imx6ull/porting/P07_Buildroot工具与运行时依赖.md)
+            - i.MX8
+                - 🟢 [imx_v8配置与ARM64内核构建](../../platforms/arm/nxp/imx8/P01_imx_v8配置与ARM64内核构建.md)
+        - Rockchip
+            - RK3588
+                - 🔴 [GIC-600 集成与手册核对](../../platforms/arm/rockchip/rk3588/P01_RK3588的GIC-600集成与手册核对.md#1.1_通用规则没有告诉我们这颗芯片接了什么)
+            - RK3566
+                - 构建环境
+                    - 🟢 [从SDK归档到可追溯构建环境](../../platforms/arm/rockchip/rk3566/environment/P01_从SDK归档到可追溯构建环境.md)
+                    - 🔴 **未校正** [从板级配置到系统镜像](../../platforms/arm/rockchip/rk3566/environment/P02_从板级配置到系统镜像.md)
+                    - 🔴 **未校正** [从构建首错定位宿主工具与输出状态](../../platforms/arm/rockchip/rk3566/environment/P03_从构建首错定位宿主工具与输出状态.md)
+                    - 🔴 **未校正** [旧版SDK构建路线](../../platforms/arm/rockchip/rk3566/environment/大纲.md)
+
+## 1.7\_最小验证实验
+- 🟢 原盘点的 14 篇个人实验材料及观测结果已完成评审；新增实验和补充观测按各节点记录，不包含在这项历史结论中。
+- 基础理论
+    - C 语言
+        - 🔴 [Sparse 地址空间与上下文记账实验](../../labs/foundations/c_language/P01_Sparse地址空间与上下文记账/README.md#1.1_实验目标)
+    - 计算机体系结构
+        - 内存顺序
+            - 🟢 [访问宽度、对齐与 ARM 反汇编实验](../../labs/foundations/computer_architecture/memory_ordering/P01_访问宽度_对齐与ARM反汇编/README.md)
+                - 观测结果
+                    - 🟢 [2026-08-02 访问宽度与 ARM 编译器观察](../../labs/foundations/computer_architecture/memory_ordering/P01_访问宽度_对齐与ARM反汇编/expected/2026-08-02_compiler_observation.md)
+- Linux 内核实验
+    - 哈希表
+        - 🔴 [哈希桶与位宽实验材料](../../labs/kernel/hash_table/materials/README.md)
+    - 普通树
+        - 🔴 **未校正** [对象生命周期实验材料](../../labs/kernel/object_lifetime/materials/README.md)
+        - 🔴 [树结构实验材料](../../labs/kernel/tree_basics/materials/README.md)
+    - 链表
+        - 🔴 [链表教材实验材料](../../labs/kernel/linked_list/materials/README.md)
+    - 驱动入口
+        - 🔴 [sysfs 与 misc 教材实验材料](../../labs/kernel/driver_entries/materials/README.md)
+        - 🔴 [文件操作教材实验材料](../../labs/kernel/file_operations/materials/README.md)
+        - 🔴 [class 与 sysfs 实验材料](../../labs/kernel/class_sysfs/materials/README.md)
+    - 错误指针
+        - 🔴 [错误指针教材实验材料](../../labs/kernel/error_pointer/materials/README.md)
+    - 字符设备
+        - 🔴 [字符设备教材实验材料](../../labs/kernel/character_device/materials/README.md)
+    - 内存顺序
+        - 🟢 [READ ONCE 编译器访问实验](../../labs/kernel/memory_ordering/P01_READ_ONCE_编译器访问实验/README.md)
+            - 观测结果
+                - 🟢 [2026-08-02 Windows x86-64 READ ONCE 编译器实验结果](../../labs/kernel/memory_ordering/P01_READ_ONCE_编译器访问实验/expected/2026-08-02_windows_x86_64.md)
+                - 🔴 **未校正** [2026-09-24 编译器访问与屏障观察](../../labs/kernel/memory_ordering/P01_READ_ONCE_编译器访问实验/expected/2026-09-24_compiler_access.md)
+        - 🟢 [LKMM Litmus 消息传递与屏障实验](../../labs/kernel/memory_ordering/P02_LKMM_Litmus_消息传递与屏障/README.md)
+    - RCU
+        - 🟢 [晚到读者与抢占读者的对象回收实验](../../labs/kernel/rcu/P01_晚到读者与抢占读者/README.md)
+    - Lockdep
+        - 🔴 [锁顺序反转与 Lockdep 报告解读实验](../../labs/kernel/lockdep/P01_锁顺序反转与报告解读/README.md)
+- platforms
+    - NXP
+        - i.MX6ULL
+            - 驱动实验
+                - P01 LED点灯
+                    - 🔴 [LED实验阅读路线](../../labs/platforms/nxp/imx6ull/drivers/P01_LED点灯/大纲.md)
+                    - 🟢 [P01 LED点灯+ioremap](../../labs/platforms/nxp/imx6ull/drivers/P01_LED点灯/P01_LED点灯+ioremap.md)
+                    - 🟢 [P02 LED点灯+dts](../../labs/platforms/nxp/imx6ull/drivers/P01_LED点灯/P02_LED点灯+dts.md)
+                    - 🟢 [P03 i.MX6ULL字符设备LED与设备树完整实验](../../labs/platforms/nxp/imx6ull/drivers/P01_LED点灯/P03_字符设备_LED与设备树完整实验.md)
+                - P02 BEEP
+                    - 🟢 [P01 beep+dts](../../labs/platforms/nxp/imx6ull/drivers/P02_BEEP/P01_beep+dts.md)
+                - P03 KEY LED interrupt
+                    - 🔴 [按键中断与唤醒实验路线](../../labs/platforms/nxp/imx6ull/drivers/P03_KEY_LED_interrupt/大纲.md)
+                    - 🟢 [P01 从按键电平变化到GPIO中断](../../labs/platforms/nxp/imx6ull/drivers/P03_KEY_LED_interrupt/P01_从按键电平变化到GPIO中断.md)
+                    - 🟢 [P02 确认稳定按键状态再翻转LED](../../labs/platforms/nxp/imx6ull/drivers/P03_KEY_LED_interrupt/P02_确认稳定按键状态再翻转LED.md)
+                    - 🟢 [P03 从运行中断到按键唤醒](../../labs/platforms/nxp/imx6ull/drivers/P03_KEY_LED_interrupt/P03_从运行中断到按键唤醒.md)
+                - P04 Input子系统
+                    - 🔴 [Input实验路线](../../labs/platforms/nxp/imx6ull/drivers/P04_Input子系统/大纲.md)
+                    - 🟢 [P01 从稳定按键到Input事件](../../labs/platforms/nxp/imx6ull/drivers/P04_Input子系统/P01_从稳定按键到Input事件.md)
+                    - 🔴 [P02 读取Input事件并恢复丢失状态](../../labs/platforms/nxp/imx6ull/drivers/P04_Input子系统/P02_读取Input事件并恢复丢失状态.md)
+
+## 1.8\_源码研究与问题调查
+
+- 🔴 [pinctrl源码阅读](../../research/source_reading/pinctrl/大纲.md#1.1_沿描述选择与硬件结果阅读)
+    - 🔴 [Linux_6.12_pinctrl源码阅读索引](../../research/source_reading/pinctrl/navigation/P01_Linux_6.12_pinctrl源码阅读索引.md)
+    - 🔴 [从描述到选择与硬件落点导读](../../research/source_reading/pinctrl/navigation/P02_从描述到选择与硬件落点导读.md)
+    - 🔴 [状态映射选择与探测交接](../../research/source_reading/pinctrl/source_explanations/P01_状态映射选择与探测交接.md)
+    - 🔴 [iMX6UL配置解析与寄存器落点](../../research/source_reading/pinctrl/source_explanations/P02_iMX6UL配置解析与寄存器落点.md)
+- 研究材料的状态独立于知识正文；特定版本源码结论还必须受其源码基线约束。
+- 🔴 [问题调查入口](../../research/investigations/README.md)
+    - 字符设备
+        - 🔴 [字符设备扩展接口历史草稿核对](../../research/investigations/character_device/字符设备扩展接口历史草稿.md)
+    - Linux 设备模型
+        - 🔴 [设备模型34章历史总稿核对](../../research/investigations/device_model/legacy_设备模型34章原始总稿.md)
+- 源码阅读
+    - 🔴 **未校正** kref 普通引用
+        - 🔴 **未校正** [types.h原子成员初始化](../../research/source_reading/kref/source_explanations/include/linux/types.h.md)
+        - 🔴 **未校正** [kref引用与组合协议源码阅读大纲](../../research/source_reading/kref/大纲.md)
+        - 🔴 **未校正** [Linux_6.12_kref源码阅读索引](../../research/source_reading/kref/navigation/P01_Linux_6.12_kref源码阅读索引.md)
+        - 🔴 **未校正** [普通引用与归零回调导读](../../research/source_reading/kref/navigation/P02_普通引用与归零回调导读.md)
+        - 🔴 **未校正** [条件取得与查找窗口导读](../../research/source_reading/kref/navigation/P03_条件取得与查找窗口导读.md)
+        - 🔴 **未校正** [最后归还与锁交接导读](../../research/source_reading/kref/navigation/P04_最后归还与锁交接导读.md)
+        - 🔴 **未校正** [定时器重启与退出导读](../../research/source_reading/kref/navigation/P05_定时器重启与退出导读.md)
+        - 🔴 **未校正** [timer.h状态观察与旧名包装](../../research/source_reading/kref/source_explanations/include/linux/timer.h.md)
+        - 🔴 **未校正** [timer.c重启与同步退出实现](../../research/source_reading/kref/source_explanations/kernel/time/timer.c.md)
+        - 🔴 **未校正** [xarray.h插入锁包装](../../research/source_reading/kref/source_explanations/include/linux/xarray.h.md)
+        - 🔴 **未校正** [xarray.c查询与删除锁边界](../../research/source_reading/kref/source_explanations/lib/xarray.c.md)
+        - 🔴 **未校正** [class.c分类描述与内部引用](../../research/source_reading/kref/source_explanations/drivers/base/class.c.md)
+        - 🔴 **未校正** [bus.c注册描述与内部退出](../../research/source_reading/kref/source_explanations/drivers/base/bus.c.md)
+        - 🔴 **未校正** [device引用与资源退出导读](../../research/source_reading/kref/navigation/P08_device引用与资源退出导读.md)
+        - 🔴 **未校正** [core.c设备引用与最终清理](../../research/source_reading/kref/source_explanations/drivers/base/core.c.md)
+        - 🔴 **未校正** [dd.c解绑资源与设备存储边界](../../research/source_reading/kref/source_explanations/drivers/base/dd.c.md)
+        - 🔴 **未校正** [kobject身份与类型清理导读](../../research/source_reading/kref/navigation/P07_kobject身份与类型清理导读.md)
+        - 🔴 **未校正** [kobject.h身份状态与类型描述](../../research/source_reading/kref/source_explanations/include/linux/kobject.h.md)
+        - 🔴 **未校正** [kobject.c初始化撤下与类型清理](../../research/source_reading/kref/source_explanations/lib/kobject.c.md)
+        - 🔴 **未校正** [rculist.h摘链与旧路径保留](../../research/source_reading/kref/source_explanations/include/linux/rculist.h.md)
+        - 🔴 **未校正** [idr.c编号发布与查找边界](../../research/source_reading/kref/source_explanations/lib/idr.c.md)
+        - 🔴 **未校正** [整数索引与拥有型查找导读](../../research/source_reading/kref/navigation/P06_整数索引与拥有型查找导读.md)
+        - 🔴 **未校正** [引用错误的动态诊断导读](../../research/source_reading/kref/navigation/P07_引用错误的动态诊断导读.md)
+        - 🔴 **未校正** [Makefile有符号运算构建边界](../../research/source_reading/kref/source_explanations/Makefile.md)
+        - 🔴 **未校正** [refcount.c异常与归零锁实现](../../research/source_reading/kref/source_explanations/lib/refcount.c.md)
+        - 🔴 **未校正** [compiler_attributes.h返回值检查属性](../../research/source_reading/kref/source_explanations/include/linux/compiler_attributes.h.md)
+        - 🔴 **未校正** [compiler_types.h有符号回绕插桩属性](../../research/source_reading/kref/source_explanations/include/linux/compiler_types.h.md)
+        - 🔴 **未校正** [kref.h引用与回调实现](../../research/source_reading/kref/source_explanations/include/linux/kref.h.md)
+        - 🔴 **未校正** [refcount.h引用增减实现](../../research/source_reading/kref/source_explanations/include/linux/refcount.h.md)
+        - 🔴 **未校正** [refcount_types.h引用存储定义](../../research/source_reading/kref/source_explanations/include/linux/refcount_types.h.md)
+    - 🔴 Maple 范围查询
+        - 🔴 [Maple 查询源码路线](../../research/source_reading/maple_tree/大纲.md)
+        - 🔴 [Linux 6.12 Maple 范围源码阅读索引](../../research/source_reading/maple_tree/navigation/P01_Linux_6.12_Maple范围源码阅读索引.md)
+        - 🔴 [范围契约与查询入口](../../research/source_reading/maple_tree/navigation/P02_范围契约与查询入口.md)
+        - 🔴 **未校正** [撤销范围与临时索引](../../research/source_reading/maple_tree/navigation/P10_撤销范围与临时索引.md)
+        - 🔴 **未校正** [mm/vma.c 撤销控制](../../research/source_reading/maple_tree/source_explanations/mm/vma.c.md)
+        - 🔴 **未校正** [mm/vma.h 初始化与恢复](../../research/source_reading/maple_tree/source_explanations/mm/vma.h.md)
+        - 🔴 **未校正** [mm/memory.c 页表清理](../../research/source_reading/maple_tree/source_explanations/mm/memory.c.md)
+        - 🔴 **未校正** [VMA 游标与边界适配](../../research/source_reading/maple_tree/navigation/P09_VMA游标与边界适配.md)
+        - 🔴 **未校正** [写入准备与资源清理](../../research/source_reading/maple_tree/navigation/P08_写入准备与资源清理.md)
+        - 🔴 **未校正** [普通接口与范围契约](../../research/source_reading/maple_tree/navigation/P07_普通接口与范围契约.md)
+        - 🔴 **未校正** [操作游标与暂停继续](../../research/source_reading/maple_tree/navigation/P06_操作游标与暂停继续.md)
+        - 🔴 **未校正** [字段编码与状态分工](../../research/source_reading/maple_tree/navigation/P05_字段编码与状态分工.md)
+        - 🔴 **未校正** [xarray.h 值标记辅助](../../research/source_reading/maple_tree/source_explanations/include/linux/xarray.h.md)
+        - 🔴 **未校正** [节点布局与范围分区](../../research/source_reading/maple_tree/navigation/P04_节点布局与范围分区.md)
+        - 🔴 **未校正** [树对象与模式选择](../../research/source_reading/maple_tree/navigation/P03_树对象与模式选择.md)
+        - 🔴 **未校正** [include/linux/maple_tree.h 共享树、节点布局与操作状态](../../research/source_reading/maple_tree/source_explanations/include/linux/maple_tree.h.md)
+        - 🔴 **未校正** [include/linux/mm_types.h VMA 树模式与游标](../../research/source_reading/maple_tree/source_explanations/include/linux/mm_types.h.md)
+        - 🔴 **未校正** [lib/maple_tree.c 节点编码、查询与写入控制](../../research/source_reading/maple_tree/source_explanations/lib/maple_tree.c.md)
+        - 🔴 [mm.h VMA 查询与写入适配](../../research/source_reading/maple_tree/source_explanations/include/linux/mm.h.md)
+        - 🔴 [mmap.c VMA 范围查询](../../research/source_reading/maple_tree/source_explanations/mm/mmap.c.md)
+    - 🔴 **未校正** rbtree 查询与插入
+        - 🔴 **未校正** [rbtree 源码阅读路线](../../research/source_reading/rbtree/大纲.md)
+        - 🔴 **未校正** [Linux 6.12 rbtree 源码阅读索引](../../research/source_reading/rbtree/navigation/P01_Linux_6.12_rbtree源码阅读索引.md)
+        - 🔴 **未校正** [内核调用场景与选择边界导读](../../research/source_reading/rbtree/navigation/P10_内核调用场景与选择边界导读.md)
+        - 🔴 **未校正** [timerqueue.c到期顺序与返回值](../../research/source_reading/rbtree/source_explanations/lib/timerqueue.c.md)
+        - 🔴 **未校正** [timerqueue.h读取最早入口](../../research/source_reading/rbtree/source_explanations/include/linux/timerqueue.h.md)
+        - 🔴 **未校正** [fair.c排序资格与候选选择](../../research/source_reading/rbtree/source_explanations/kernel/sched/fair.c.md)
+        - 🔴 **未校正** [elevator.c请求位置索引](../../research/source_reading/rbtree/source_explanations/block/elevator.c.md)
+        - 🔴 **未校正** [eventpoll.c注册对象复合键](../../research/source_reading/rbtree/source_explanations/fs/eventpoll.c.md)
+        - 🔴 **未校正** [子树摘要与增强回调导读](../../research/source_reading/rbtree/navigation/P09_子树摘要与增强回调导读.md)
+        - 🔴 **未校正** [最左缓存与结构更新导读](../../research/source_reading/rbtree/navigation/P08_最左缓存与结构更新导读.md)
+        - 🔴 **未校正** [节点布局与编码状态导读](../../research/source_reading/rbtree/navigation/P07_节点布局与编码状态导读.md)
+        - 🔴 **未校正** [container_of.h 成员地址还原实现](../../research/source_reading/rbtree/source_explanations/include/linux/container_of.h.md)
+        - 🔴 **未校正** [rbtree_types.h 节点与根的存储实现](../../research/source_reading/rbtree/source_explanations/include/linux/rbtree_types.h.md)
+        - 🔴 **未校正** [查找路径与返回边界导读](../../research/source_reading/rbtree/navigation/P02_查找路径与返回边界导读.md)
+        - 🔴 **未校正** [rbtree.h 查询接入与缓存接口实现](../../research/source_reading/rbtree/source_explanations/include/linux/rbtree.h.md)
+        - 🔴 **未校正** [红叶接入与冲突修复导读](../../research/source_reading/rbtree/navigation/P03_红叶接入与冲突修复导读.md)
+        - 🔴 **未校正** [对象摘除与缺黑修复导读](../../research/source_reading/rbtree/navigation/P04_对象摘除与缺黑修复导读.md)
+        - 🔴 **未校正** [有序推进与整树销毁导读](../../research/source_reading/rbtree/navigation/P05_有序推进与整树销毁导读.md)
+        - 🔴 **未校正** [同键替换与旧对象退出导读](../../research/source_reading/rbtree/navigation/P06_同键替换与旧对象退出导读.md)
+        - 🔴 **未校正** [rbtree.c 更新与遍历实现](../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md)
+        - 🔴 **未校正** [rbtree_augmented.h 父槽删除与增强回调实现](../../research/source_reading/rbtree/source_explanations/include/linux/rbtree_augmented.h.md)
+    - 🔴 哈希计算与节点
+        - 🔴 [哈希表源码阅读大纲](../../research/source_reading/hash_table/大纲.md)
+        - 🔴 [Linux 6.12 哈希计算源码阅读索引](../../research/source_reading/hash_table/navigation/P01_Linux_6.12_哈希计算源码阅读索引.md)
+        - 🔴 [键位宽与落桶导读](../../research/source_reading/hash_table/navigation/P02_键位宽与落桶导读.md)
+        - 🔴 [hash.h 的位宽与取高位实现](../../research/source_reading/hash_table/source_explanations/include/linux/hash.h.md)
+        - 🔴 [节点连接与并发边界导读](../../research/source_reading/hash_table/navigation/P03_节点连接与并发边界导读.md)
+        - 🔴 [list.h 的单桶连接与遍历](../../research/source_reading/hash_table/source_explanations/include/linux/list.h.md)
+        - 🔴 [hashtable.h 的固定桶数组包装](../../research/source_reading/hash_table/source_explanations/include/linux/hashtable.h.md)
+        - 🔴 [rculist.h 的单桶发布与旧路径](../../research/source_reading/hash_table/source_explanations/include/linux/rculist.h.md)
+        - 🔴 [动态表迁移与接口边界导读](../../research/source_reading/hash_table/navigation/P04_动态表迁移与接口边界导读.md)
+        - 🔴 [rhashtable 的对象布局与参数](../../research/source_reading/hash_table/source_explanations/include/linux/rhashtable-types.h.md)
+        - 🔴 [rhashtable.h 的标记查找与公开包装](../../research/source_reading/hash_table/source_explanations/include/linux/rhashtable.h.md)
+        - 🔴 [rhashtable.c 的迁移调度与销毁](../../research/source_reading/hash_table/source_explanations/lib/rhashtable.c.md)
+        - 🔴 [子系统索引身份与寿命导读](../../research/source_reading/hash_table/navigation/P05_子系统索引身份与寿命导读.md)
+        - 🔴 [dcache.c的名称候选与序列交接](../../research/source_reading/hash_table/source_explanations/fs/dcache.c.md)
+        - 🔴 [nf_conntrack_core.c的候选与身份复核](../../research/source_reading/hash_table/source_explanations/net/netfilter/nf_conntrack_core.c.md)
+        - 🔴 [neighbour.h的桶链与设备身份](../../research/source_reading/hash_table/source_explanations/include/net/neighbour.h.md)
+        - 🔴 [neighbour.c的引用与桶存储](../../research/source_reading/hash_table/source_explanations/net/core/neighbour.c.md)
+    - 🔴 链表
+        - 🔴 [链表源码阅读大纲](../../research/source_reading/linked_list/大纲.md)
+        - 🔴 [Linux 6.12 链表源码阅读索引](../../research/source_reading/linked_list/navigation/P01_Linux_6.12_链表源码阅读索引.md)
+        - 🔴 [拓扑修改与发布边界导读](../../research/source_reading/linked_list/navigation/P02_拓扑修改与发布边界导读.md)
+        - 🔴 [list.h 的连接与游标实现](../../research/source_reading/linked_list/source_explanations/include/linux/list.h.md)
+    - 🔴 驱动入口
+        - 🔴 [驱动入口源码阅读地图](../../research/source_reading/driver_entries/大纲.md)
+        - 🔴 [Linux 6.12 驱动入口源码阅读索引](../../research/source_reading/driver_entries/navigation/P01_Linux_6.12_驱动入口源码阅读索引.md)
+        - 🔴 [对象属性与字符入口导读](../../research/source_reading/driver_entries/navigation/P02_对象属性与字符入口导读.md)
+        - 🔴 [对象创建与 misc 分派](../../research/source_reading/driver_entries/source_explanations/P01_对象创建与misc分派.md)
+        - 🔴 [分类对象与属性事务导读](../../research/source_reading/driver_entries/navigation/P03_分类对象与属性事务导读.md)
+        - 🔴 [core.c 的设备创建与属性分派](../../research/source_reading/driver_entries/source_explanations/drivers/base/core.c.md)
+    - 🔴 错误指针与资源失败
+        - 🔴 [错误指针源码阅读大纲](../../research/source_reading/error_pointer/大纲.md)
+        - 🔴 [Linux 6.12 错误指针源码阅读索引](../../research/source_reading/error_pointer/navigation/P01_Linux_6.12_错误指针源码阅读索引.md)
+        - 🔴 [返回值与清理路径导读](../../research/source_reading/error_pointer/navigation/P02_返回值与清理路径导读.md)
+        - 🔴 [err.h 错误值编码与检查](../../research/source_reading/error_pointer/source_explanations/P01_err.h_错误值编码与检查.md)
+    - 🔴 字符设备 I/O 与文件操作
+        - 🔴 [版本源码阅读大纲](../../research/source_reading/character_device/大纲.md#1.1_当前可读范围)
+        - 🔴 [Linux 6.12 字符设备源码阅读索引](../../research/source_reading/character_device/navigation/P01_Linux_6.12_字符设备源码阅读索引.md#1.2_由问题进入模块导读)
+        - 🔴 [有限缓冲区 I/O 模块导读](../../research/source_reading/character_device/navigation/P02_Linux_6.12_有限缓冲区IO模块导读.md#2.2_按同一组阶段读两个函数)
+        - 🔴 [libfs 有限缓冲区复制实现](../../research/source_reading/character_device/source_explanations/fs/libfs.c.md#1.1_simple_read_from_buffer)
+        - 🔴 [普通用户复制的失败边界](../../research/source_reading/character_device/source_explanations/include/linux/uaccess.h.md#1.1_普通复制的短复制处理)
+        - 🔴 [文件操作与打开寿命导读](../../research/source_reading/character_device/navigation/P03_文件操作与打开寿命导读.md)
+        - 🔴 [文件关闭入口实现](../../research/source_reading/character_device/source_explanations/fs/open.c.md#1.1_filp_close归还文件引用)
+        - 🔴 [读取分派与同步适配](../../research/source_reading/character_device/source_explanations/fs/read_write.c.md#1.1_vfs_read选择回调)
+    - 🔴 VFS版本源码
+        - 🔴 [VFS源码阅读大纲](../../research/source_reading/vfs/大纲.md)
+        - 🔴 [Linux 6.12 VFS源码阅读索引](../../research/source_reading/vfs/navigation/P01_Linux_6.12_VFS源码阅读索引.md)
+        - 🔴 [特殊文件与匿名对象的VFS交接](../../research/source_reading/vfs/navigation/P23_特殊文件与匿名对象的VFS交接.md)
+        - 🔴 [特殊inode的类型选择与打开分派](../../research/source_reading/vfs/source_explanations/P73_特殊inode的类型选择与打开分派.md)
+        - 🔴 [伪路径file的建立与失败归还](../../research/source_reading/vfs/source_explanations/P74_伪路径file的建立与失败归还.md)
+        - 🔴 [匿名inode的共享与私有对象交接](../../research/source_reading/vfs/source_explanations/P75_匿名inode的共享与私有对象交接.md)
+        - 🔴 [ramfs把缓存对象变成文件系统](../../research/source_reading/vfs/navigation/P22_ramfs把缓存对象变成文件系统.md)
+        - 🔴 [ramfs配置根与实例生命期](../../research/source_reading/vfs/source_explanations/P70_ramfs配置根与实例生命期.md)
+        - 🔴 [ramfs名称操作与驻留责任](../../research/source_reading/vfs/source_explanations/P71_ramfs名称操作与驻留责任.md)
+        - 🔴 [ramfs页数据与文件操作表](../../research/source_reading/vfs/source_explanations/P72_ramfs页数据与文件操作表.md)
+        - 🔴 [冻结卸载与故障状态的边界](../../research/source_reading/vfs/navigation/P21_冻结卸载与故障状态的边界.md)
+        - 🔴 [冻结写入的分级准入](../../research/source_reading/vfs/source_explanations/P66_冻结写入的分级准入.md)
+        - 🔴 [冻结阶段推进与失败回退](../../research/source_reading/vfs/source_explanations/P67_冻结阶段推进与失败回退.md)
+        - 🔴 [解冻持有与后端恢复](../../research/source_reading/vfs/source_explanations/P68_解冻持有与后端恢复.md)
+        - 🔴 [设备失效与文件系统停止服务](../../research/source_reading/vfs/source_explanations/P69_设备失效与文件系统停止服务.md)
+        - 🔴 [对象退出与缓存回收的条件](../../research/source_reading/vfs/navigation/P20_对象退出与缓存回收的条件.md)
+        - 🔴 [最后inode引用与缓存保留](../../research/source_reading/vfs/source_explanations/P63_最后inode引用与缓存保留.md)
+        - 🔴 [inode驱逐与最终释放](../../research/source_reading/vfs/source_explanations/P64_inode驱逐与最终释放.md)
+        - 🔴 [空闲inode扫描与卸载驱逐](../../research/source_reading/vfs/source_explanations/P65_空闲inode扫描与卸载驱逐.md)
+        - 🔴 [事件观察与许可响应的交接](../../research/source_reading/vfs/navigation/P19_事件观察与许可响应的交接.md)
+        - 🔴 [inotify实例与观察编号的建立](../../research/source_reading/vfs/source_explanations/P56_inotify实例与观察编号的建立.md)
+        - 🔴 [观察标记的连接撤销与延后回收](../../research/source_reading/vfs/source_explanations/P57_观察标记的连接撤销与延后回收.md)
+        - 🔴 [fsnotify事件匹配与分派](../../research/source_reading/vfs/source_explanations/P58_fsnotify事件匹配与分派.md)
+        - 🔴 [事件合并排队与溢出](../../research/source_reading/vfs/source_explanations/P59_事件合并排队与溢出.md)
+        - 🔴 [通知读取与监听实例退出](../../research/source_reading/vfs/source_explanations/P60_通知读取与监听实例退出.md)
+        - 🔴 [fanotify许可等待与观察持有](../../research/source_reading/vfs/source_explanations/P61_fanotify许可等待与观察持有.md)
+        - 🔴 [fanotify响应状态与退出收尾](../../research/source_reading/vfs/source_explanations/P62_fanotify响应状态与退出收尾.md)
+        - 🔴 [访问身份与权限检查的时间边界](../../research/source_reading/vfs/navigation/P18_访问身份与权限检查的时间边界.md)
+        - 🔴 [当前身份与access临时凭据](../../research/source_reading/vfs/source_explanations/P51_当前身份与access临时凭据.md)
+        - 🔴 [inode权限的基本检查与分派](../../research/source_reading/vfs/source_explanations/P52_inode权限的基本检查与分派.md)
+        - 🔴 [挂载身份换算与ACL判断](../../research/source_reading/vfs/source_explanations/P53_挂载身份换算与ACL判断.md)
+        - 🔴 [capability的命名空间与对象边界](../../research/source_reading/vfs/source_explanations/P54_capability的命名空间与对象边界.md)
+        - 🔴 [VFS安全钩子的登记与调用](../../research/source_reading/vfs/source_explanations/P55_VFS安全钩子的登记与调用.md)
+        - 🔴 [文件映射的缺页与状态交接](../../research/source_reading/vfs/navigation/P17_文件映射的缺页与状态交接.md)
+        - 🔴 [文件映射的发布与引用归还](../../research/source_reading/vfs/source_explanations/P45_文件映射的发布与引用归还.md)
+        - 🔴 [文件缺页的缓存验证与重试](../../research/source_reading/vfs/source_explanations/P46_文件缺页的缓存验证与重试.md)
+        - 🔴 [文件页到进程页表的安装](../../research/source_reading/vfs/source_explanations/P47_文件页到进程页表的安装.md)
+        - 🔴 [私有文件映射的写时复制](../../research/source_reading/vfs/source_explanations/P48_私有文件映射的写时复制.md)
+        - 🔴 [共享映射的写入准备与脏页登记](../../research/source_reading/vfs/source_explanations/P49_共享映射的写入准备与脏页登记.md)
+        - 🔴 [映射同步与截断撤销](../../research/source_reading/vfs/source_explanations/P50_映射同步与截断撤销.md)
+        - 🔴 [直接IO请求与完成责任](../../research/source_reading/vfs/navigation/P16_直接IO请求与完成责任.md)
+        - 🔴 [直接IO的缓存交接与实现入口](../../research/source_reading/vfs/source_explanations/P41_直接IO的缓存交接与实现入口.md)
+        - 🔴 [iomap直接IO的请求建立与提交](../../research/source_reading/vfs/source_explanations/P42_iomap直接IO的请求建立与提交.md)
+        - 🔴 [iomap直接IO的数据映射与bio组装](../../research/source_reading/vfs/source_explanations/P43_iomap直接IO的数据映射与bio组装.md)
+        - 🔴 [iomap直接IO的完成汇聚与通知](../../research/source_reading/vfs/source_explanations/P44_iomap直接IO的完成汇聚与通知.md)
+        - 🔴 [写回提交完成与错误观察](../../research/source_reading/vfs/navigation/P15_写回提交完成与错误观察.md)
+        - 🔴 [脏状态登记与写回调度](../../research/source_reading/vfs/source_explanations/P37_脏状态登记与写回调度.md)
+        - 🔴 [写回标记与范围完成等待](../../research/source_reading/vfs/source_explanations/P38_写回标记与范围完成等待.md)
+        - 🔴 [同步入口与文件系统持久化](../../research/source_reading/vfs/source_explanations/P39_同步入口与文件系统持久化.md)
+        - 🔴 [写回错误序列与每file观察](../../research/source_reading/vfs/source_explanations/P40_写回错误序列与每file观察.md)
+        - 🔴 [页缓存的数据有效性与修改交接](../../research/source_reading/vfs/navigation/P14_页缓存的数据有效性与修改交接.md)
+        - 🔴 [页缓存归属索引与竞争插入](../../research/source_reading/vfs/source_explanations/P34_页缓存归属索引与竞争插入.md)
+        - 🔴 [缓存读的填充等待与有效范围](../../research/source_reading/vfs/source_explanations/P35_缓存读的填充等待与有效范围.md)
+        - 🔴 [缓冲写的准备接纳与标脏](../../research/source_reading/vfs/source_explanations/P36_缓冲写的准备接纳与标脏.md)
+        - 🔴 [读写请求的位置缓冲与结果交接](../../research/source_reading/vfs/navigation/P13_读写请求的位置缓冲与结果交接.md)
+        - 🔴 [读写入口的位置选择与结果回填](../../research/source_reading/vfs/source_explanations/P31_读写入口的位置选择与结果回填.md)
+        - 🔴 [读写资格检查与文件操作分派](../../research/source_reading/vfs/source_explanations/P32_读写资格检查与文件操作分派.md)
+        - 🔴 [同步迭代请求与向量缓冲区的交接](../../research/source_reading/vfs/source_explanations/P33_同步迭代请求与向量缓冲区的交接.md)
+        - 🔴 [描述符共享查询与关闭的交接](../../research/source_reading/vfs/navigation/P12_描述符共享查询与关闭的交接.md)
+        - 🔴 [描述符预留扩容与发布协议](../../research/source_reading/vfs/source_explanations/P27_描述符预留扩容与发布协议.md)
+        - 🔴 [描述符查询的引用验证与轻量借用](../../research/source_reading/vfs/source_explanations/P28_描述符查询的引用验证与轻量借用.md)
+        - 🔴 [描述符复制与表共享的两层引用](../../research/source_reading/vfs/source_explanations/P29_描述符复制与表共享的两层引用.md)
+        - 🔴 [描述符脱离与最后file引用的释放](../../research/source_reading/vfs/source_explanations/P30_描述符脱离与最后file引用的释放.md)
+        - 🔴 [打开请求怎样变成可发布的file](../../research/source_reading/vfs/navigation/P11_打开请求怎样变成可发布的file.md)
+        - 🔴 [打开参数与描述符发布的外层事务](../../research/source_reading/vfs/source_explanations/P23_打开参数与描述符发布的外层事务.md)
+        - 🔴 [打开末项的查询创建与再检查](../../research/source_reading/vfs/source_explanations/P24_打开末项的查询创建与再检查.md)
+        - 🔴 [组合打开与特殊路径的交接契约](../../research/source_reading/vfs/source_explanations/P25_组合打开与特殊路径的交接契约.md)
+        - 🔴 [file初始化与打开后失败清理](../../research/source_reading/vfs/source_explanations/P26_file初始化与打开后失败清理.md)
+        - 🔴 [名称修改怎样锁定检查与交付](../../research/source_reading/vfs/navigation/P10_名称修改怎样锁定检查与交付.md)
+        - 🔴 [末项创建的检查与资源交接](../../research/source_reading/vfs/source_explanations/P19_末项创建的检查与资源交接.md)
+        - 🔴 [名称链接的增加撤销与通知](../../research/source_reading/vfs/source_explanations/P20_名称链接的增加撤销与通知.md)
+        - 🔴 [重命名的拓扑检查与锁顺序](../../research/source_reading/vfs/source_explanations/P21_重命名的拓扑检查与锁顺序.md)
+        - 🔴 [缓存名称移动与读侧序列交接](../../research/source_reading/vfs/source_explanations/P22_缓存名称移动与读侧序列交接.md)
+        - 🔴 [快速观察怎样转为引用并协调慢查询](../../research/source_reading/vfs/navigation/P09_快速观察怎样转为引用并协调慢查询.md)
+        - 🔴 [候选读取与快速路径验证](../../research/source_reading/vfs/source_explanations/P16_候选读取与快速路径验证.md)
+        - 🔴 [从RCU观察交接到路径引用](../../research/source_reading/vfs/source_explanations/P17_从RCU观察交接到路径引用.md)
+        - 🔴 [并行查询的登记等待与结果发布](../../research/source_reading/vfs/source_explanations/P18_并行查询的登记等待与结果发布.md)
+        - 🔴 [路径怎样从起点推进到结果交付](../../research/source_reading/vfs/navigation/P08_路径怎样从起点推进到结果交付.md)
+        - 🔴 [路径起点与结果持有的交接](../../research/source_reading/vfs/source_explanations/P13_路径起点与结果持有的交接.md)
+        - 🔴 [前导分量与单步位置推进](../../research/source_reading/vfs/source_explanations/P14_前导分量与单步位置推进.md)
+        - 🔴 [符号链接的文本栈与路径跳转](../../research/source_reading/vfs/source_explanations/P15_符号链接的文本栈与路径跳转.md)
+        - 🔴 [名称结果怎样发布失效与回收](../../research/source_reading/vfs/navigation/P07_名称结果怎样发布失效与回收.md)
+        - 🔴 [名称候选的建立发布与持有](../../research/source_reading/vfs/source_explanations/P11_名称候选的建立发布与持有.md)
+        - 🔴 [名称失效与最后使用者退出](../../research/source_reading/vfs/source_explanations/P12_名称失效与最后使用者退出.md)
+        - 🔴 [挂载视图怎样接入传播与退出](../../research/source_reading/vfs/navigation/P06_挂载视图怎样接入传播与退出.md)
+        - 🔴 [挂载视图复制与目录接入](../../research/source_reading/vfs/source_explanations/P08_挂载视图复制与目录接入.md)
+        - 🔴 [传播关系与挂载记录](../../research/source_reading/vfs/source_explanations/P09_传播关系与挂载记录.md)
+        - 🔴 [挂载脱离与最后引用退出](../../research/source_reading/vfs/source_explanations/P10_挂载脱离与最后引用退出.md)
+        - 🔴 [实例怎样在构造与关闭之间交接](../../research/source_reading/vfs/navigation/P05_实例怎样在构造与关闭之间交接.md)
+        - 🔴 [实例匹配与构造完成的交接](../../research/source_reading/vfs/source_explanations/P06_实例匹配与构造完成的交接.md)
+        - 🔴 [实例关闭通知与最终内存回收](../../research/source_reading/vfs/source_explanations/P07_实例关闭通知与最终内存回收.md)
+        - 🔴 [配置状态怎样变成可挂载的根](../../research/source_reading/vfs/navigation/P04_配置状态怎样变成可挂载的根.md)
+        - 🔴 [配置上下文的资源取得与释放](../../research/source_reading/vfs/source_explanations/P04_配置上下文的资源取得与释放.md)
+        - 🔴 [建树与分离挂载的阶段交接](../../research/source_reading/vfs/source_explanations/P05_建树与分离挂载的阶段交接.md)
+        - 🔴 [类型描述怎样交给配置请求](../../research/source_reading/vfs/navigation/P03_类型描述怎样交给配置请求.md)
+        - 🔴 [文件系统类型表的发布与持有](../../research/source_reading/vfs/source_explanations/P03_文件系统类型表的发布与持有.md)
+        - 🔴 [同一次打开怎样跨越对象状态](../../research/source_reading/vfs/navigation/P02_同一次打开怎样跨越对象状态.md)
+        - 🔴 [描述符表与打开对象的状态归属](../../research/source_reading/vfs/source_explanations/P01_描述符表与打开对象的状态归属.md)
+        - 🔴 [路径名称与实例的字段关系](../../research/source_reading/vfs/source_explanations/P02_路径名称与实例的字段关系.md)
+    - Linux 通用机制
+        - 🔴 [Linux 源码阅读基线](../../research/source_reading/linux/SOURCE_BASELINE.md)
+        - 驱动实验
+            - 🔴 [Input源码阅读大纲](../../research/source_reading/input/大纲.md)
+            - 🔴 [Linux 6.12 Input源码阅读索引](../../research/source_reading/input/navigation/P01_Linux_6.12_Input源码阅读索引.md)
+                - 🔴 [事件状态怎样到达各客户端](../../research/source_reading/input/navigation/P02_事件状态怎样到达各客户端.md)
+                - 🔴 [事件接受与批量分发](../../research/source_reading/input/source_explanations/P01_事件接受与批量分发.md)
+                - 🔴 [evdev独立队列与读取边界](../../research/source_reading/input/source_explanations/P02_evdev独立队列与读取边界.md)
+                - 🔴 [设备怎样公开启停和退出](../../research/source_reading/input/navigation/P03_设备怎样公开启停和退出.md)
+                - 🔴 [分配发布与两步资源撤销](../../research/source_reading/input/source_explanations/P03_分配发布与两步资源撤销.md)
+                - 🔴 [使用计数失败回滚与断开](../../research/source_reading/input/source_explanations/P04_使用计数失败回滚与断开.md)
+                - 🔴 [能力轮询重复与输出的边界](../../research/source_reading/input/source_explanations/P05_能力轮询重复与输出的边界.md)
+                - 🔴 [接触身份怎样跨帧保留](../../research/source_reading/input/navigation/P04_接触身份怎样跨帧保留.md)
+                - 🔴 [多点槽状态与帧收尾](../../research/source_reading/input/source_explanations/P06_多点槽状态与帧收尾.md)
+                - 🔴 [槽位映射与位置匹配](../../research/source_reading/input/source_explanations/P07_槽位映射与位置匹配.md)
+                - 🔴 [失步与停机分别恢复哪份状态](../../research/source_reading/input/navigation/P05_失步与停机分别恢复哪份状态.md)
+                - 🔴 [状态重同步与事件时间](../../research/source_reading/input/source_explanations/P08_状态重同步与事件时间.md)
+                - 🔴 [PM状态恢复与硬件停止边界](../../research/source_reading/input/source_explanations/P09_PM状态恢复与硬件停止边界.md)
+                - 🔴 [触摸帧怎样接到坐标与发布路径](../../research/source_reading/input/navigation/P06_触摸帧怎样接到坐标与发布路径.md)
+                - 🔴 [触摸属性怎样改变坐标与轴参数](../../research/source_reading/input/source_explanations/P10_触摸属性怎样改变坐标与轴参数.md)
+        - 🔴 [gpiolib源码阅读大纲](../../research/source_reading/gpiolib/大纲.md#1.1_沿一次请求进入固定实现)
+            - 🔴 [Linux_6.12_GPIO源码阅读索引](../../research/source_reading/gpiolib/navigation/P01_Linux_6.12_GPIO源码阅读索引.md)
+            - 🔴 [线路对象怎样完成请求与退出](../../research/source_reading/gpiolib/navigation/P02_线路对象怎样完成请求与退出.md)
+            - 🔴 [控制器登记与能力撤销](../../research/source_reading/gpiolib/source_explanations/P01_控制器登记与能力撤销.md)
+            - 🔴 [描述符请求与托管释放](../../research/source_reading/gpiolib/source_explanations/P02_描述符请求与托管释放.md)
+            - 🔴 [逻辑值怎样变成方向与电平](../../research/source_reading/gpiolib/source_explanations/P03_逻辑值怎样变成方向与电平.md)
+            - 🔴 [GPIO模拟器如何兑现控制器能力](../../research/source_reading/gpiolib/navigation/P03_GPIO模拟器如何兑现控制器能力.md)
+            - 🔴 [模拟控制器的状态与回调](../../research/source_reading/gpiolib/source_explanations/P04_模拟控制器的状态与回调.md)
+            - 🔴 [GPIO事件怎样从线路到达处理者](../../research/source_reading/gpiolib/navigation/P04_GPIO事件怎样从线路到达处理者.md)
+            - 🔴 [GPIO映射与模拟事件怎样交接](../../research/source_reading/gpiolib/source_explanations/P05_GPIO映射与模拟事件怎样交接.md)
+            - 🔴 [用户请求怎样持有线路与事件](../../research/source_reading/gpiolib/navigation/P05_用户请求怎样持有线路与事件.md)
+            - 🔴 [用户请求的发布与回收](../../research/source_reading/gpiolib/source_explanations/P06_用户请求的发布与回收.md)
+            - 🔴 [事件缓冲与读取](../../research/source_reading/gpiolib/source_explanations/P07_事件缓冲与读取.md)
+            - 🔴 [按键取样与输入报告](../../research/source_reading/gpiolib/source_explanations/P08_按键取样与输入报告.md)
+            - 🔴 [指示灯与背光的GPIO适配](../../research/source_reading/gpiolib/source_explanations/P09_指示灯与背光的GPIO适配.md)
+            - 🔴 [固定电源的使能计数与GPIO交接](../../research/source_reading/gpiolib/source_explanations/P10_固定电源的使能计数与GPIO交接.md)
+            - 🔴 [选择器占用与GPIO编码](../../research/source_reading/gpiolib/source_explanations/P11_选择器占用与GPIO编码.md)
+            - 🔴 [系统末期GPIO回调与通知链](../../research/source_reading/gpiolib/source_explanations/P12_系统末期GPIO回调与通知链.md)
+            - 🔴 [标准功能驱动怎样承接GPIO状态](../../research/source_reading/gpiolib/navigation/P06_标准功能驱动怎样承接GPIO状态.md)
+    - 编译器与静态分析注解
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 编译器与 Sparse 注解源码导读](../../research/source_reading/compiler_annotations/navigation/P01_Linux_6.12_编译器与Sparse注解源码导读.md#1.1_基线与阅读任务)
+            - 🔴 [P02 Linux 6.12 compiler types 注解模块概念导读](../../research/source_reading/compiler_annotations/navigation/P02_Linux_6.12_compiler_types注解模块概念导读.md#2.1_模块问题与实现所有权)
+        - 具体实现讲解
+            - 🔴 [P01 Linux 6.12 compiler types 注解宏源码实现](../../research/source_reading/compiler_annotations/source_explanations/P01_Linux_6.12_compiler_types注解宏源码实现.md#1.1_关联入口与实现边界)
+    - Lockdep
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 Lockdep 源码导读](../../research/source_reading/lockdep/navigation/P01_Linux_6.12_Lockdep源码导读.md#1.6_建议阅读顺序)
+            - 🔴 [P02 Linux 6.12 Lockdep 身份与事件接入模块导读](../../research/source_reading/lockdep/navigation/P02_Linux_6.12_Lockdep身份与事件接入模块导读.md#2.1_模块问题)
+            - 🔴 [P03 Linux 6.12 Lockdep 依赖图与规则引擎模块导读](../../research/source_reading/lockdep/navigation/P03_Linux_6.12_Lockdep依赖图与规则引擎模块导读.md#3.1_模块问题)
+            - 🔴 [P04 Linux 6.12 Lockdep 查询适配与诊断模块导读](../../research/source_reading/lockdep/navigation/P04_Linux_6.12_Lockdep查询适配与诊断模块导读.md#4.1_模块问题)
+        - 具体实现讲解
+            - 🔴 [Lockdep 初始化与锁类登记实现](../../research/source_reading/lockdep/source_explanations/kernel/locking/lockdep.c.md#1.1_关联入口)
+            - 🔴 [Lockdep 子键与实例映射类型](../../research/source_reading/lockdep/source_explanations/include/linux/lockdep_types.h.md#1.2_lock_class_key与lockdep_map身份结构)
+            - 🔴 [P02 Linux 6.12 Lockdep 取得释放与持锁账本源码实现](../../research/source_reading/lockdep/source_explanations/P02_Linux_6.12_Lockdep取得释放与持锁账本源码实现.md#2.1_关联入口)
+            - 🔴 [P03 Linux 6.12 Lockdep 依赖图与规则引擎源码实现](../../research/source_reading/lockdep/source_explanations/P03_Linux_6.12_Lockdep依赖图与规则引擎源码实现.md#3.1_关联入口)
+            - 🔴 [P04 Linux 6.12 Lockdep 查询注解与配置源码实现](../../research/source_reading/lockdep/source_explanations/P04_Linux_6.12_Lockdep查询注解与配置源码实现.md#4.1_关联入口)
+    - 锁
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 锁源码总阅读索引](../../research/source_reading/locking/navigation/P01_Linux_6.12_锁源码总阅读索引.md)
+            - 🔴 [P02 Linux 6.12 spinlock 模块源码概念导读](../../research/source_reading/locking/navigation/P02_Linux_6.12_spinlock模块源码概念导读.md)
+            - 🔴 [P03 Linux 6.12 mutex 与 rwsem 模块源码概念导读](../../research/source_reading/locking/navigation/P03_Linux_6.12_mutex与rwsem模块源码概念导读.md)
+        - 具体实现讲解
+            - 🔴 [Linux 6.12 spinlock 包装与 raw 路径源码实现](../../research/source_reading/locking/source_explanations/include/linux/spinlock.h.md)
+            - 🔴 [Linux 6.12 spinlock_types.h 类型与配置](../../research/source_reading/locking/source_explanations/include/linux/spinlock_types.h.md)
+            - 🔴 [Linux 6.12 spinlock_api_smp.h 上下文与获取释放](../../research/source_reading/locking/source_explanations/include/linux/spinlock_api_smp.h.md)
+            - 🔴 [Linux 6.12 ARM spinlock.h 票号与事件](../../research/source_reading/locking/source_explanations/arch/arm/include/asm/spinlock.h.md)
+            - 🔴 [kernel/locking/mutex.c 实现](../../research/source_reading/locking/source_explanations/kernel/locking/mutex.c.md)
+            - 🔴 [include/linux/rwsem.h 对象与观察](../../research/source_reading/locking/source_explanations/include/linux/rwsem.h.md)
+            - 🔴 [kernel/locking/rwsem.c 实现](../../research/source_reading/locking/source_explanations/kernel/locking/rwsem.c.md)
+    - 内存顺序
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 LKMM 源码与模型导读](../../research/source_reading/memory_ordering/navigation/P01_Linux_6.12_LKMM_源码与模型导读.md)
+            - 🔴 [P02 单次访问与类型边界导读](../../research/source_reading/memory_ordering/navigation/P02_单次访问与类型边界导读.md#2.1_从一个读取现场进入头文件)
+            - 🔴 [P03 SMP屏障的配置与调用层次](../../research/source_reading/memory_ordering/navigation/P03_SMP屏障的配置与调用层次.md#3.1_同一个调用为什么走两条路径)
+            - 🔴 [P04 发布取得的访问与配置导读](../../research/source_reading/memory_ordering/navigation/P04_发布取得的访问与配置导读.md#4.1_把屏障绑定到一次访问)
+            - 🔴 [P05 存储后屏障与原子强化导读](../../research/source_reading/memory_ordering/navigation/P05_存储后屏障与原子强化导读.md#5.1_屏障位于写前还是写后)
+            - 🔴 [P06 条件加载与控制依赖导读](../../research/source_reading/memory_ordering/navigation/P06_条件加载与控制依赖导读.md#6.1_一次取得还不能等待条件成立)
+            - 🔴 [P07 ARM屏障与配置边界导读](../../research/source_reading/memory_ordering/navigation/P07_ARM屏障与配置边界导读.md#7.1_单核为什么仍需要设备方向的顺序)
+            - 🔴 [P08 LKMM输入、分类与工具配置](../../research/source_reading/memory_ordering/navigation/P08_LKMM输入_分类与工具配置.md#8.1_linux_kernel_def_把原语翻译成事件)
+            - 🔴 [P09 LKMM公理、锁关系与验证边界](../../research/source_reading/memory_ordering/navigation/P09_LKMM公理_锁关系与验证边界.md#9.1_linux_kernel_cat_怎样组织公理)
+        - 具体实现讲解
+            - 🔴 [ARM屏障映射](../../research/source_reading/memory_ordering/source_explanations/arch/arm/include/asm/barrier.h.md#1.1_ARMv7指令封装与内部SMP原语)
+            - 🔴 [平台屏障补充](../../research/source_reading/memory_ordering/source_explanations/arch/arm/mm/flush.c.md#1.1_DSB之后还有什么)
+            - 🔴 [rwonce.h 单次访问源码实现](../../research/source_reading/memory_ordering/source_explanations/include/asm-generic/rwonce.h.md#1.1_沿读取现场核对实现)
+            - 🔴 [barrier.h SMP屏障与顺序访问源码实现](../../research/source_reading/memory_ordering/source_explanations/include/asm-generic/barrier.h.md#1.1_从公共调用找到真正执行的分支)
+    - 序列计数器
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 序列计数器源码总阅读索引](../../research/source_reading/sequence_counters/navigation/P01_Linux_6.12_序列计数器源码总阅读索引.md)
+            - 🔴 [P02 Linux 6.12 seqcount 与 seqlock 模块源码概念导读](../../research/source_reading/sequence_counters/navigation/P02_Linux_6.12_seqcount与seqlock模块源码概念导读.md)
+        - 具体实现讲解
+            - 🔴 [P01 Linux 6.12 seqlock.h 读写与 latch 源码实现](../../research/source_reading/sequence_counters/source_explanations/include/linux/seqlock.h.md)
+            - 🔴 [Linux 6.12 seqlock_types.h 类型与配置实现](../../research/source_reading/sequence_counters/source_explanations/include/linux/seqlock_types.h.md)
+    - 等待与完成量
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 等待与完成量源码总阅读索引](../../research/source_reading/waiting_notification/navigation/P01_Linux_6.12_等待与完成量源码总阅读索引.md)
+            - 🔴 [P02 Linux 6.12 普通等待队列模块源码概念导读](../../research/source_reading/waiting_notification/navigation/P02_Linux_6.12_普通等待队列模块源码概念导读.md)
+            - 🔴 [P03 Linux 6.12 completion 模块源码概念导读](../../research/source_reading/waiting_notification/navigation/P03_Linux_6.12_completion模块源码概念导读.md)
+        - 具体实现讲解
+            - 🔴 [P01 Linux 6.12 wait.c 入队与唤醒源码实现](../../research/source_reading/waiting_notification/source_explanations/kernel/sched/wait.c.md)
+            - 🔴 [Linux 6.12 wait.h 结构与等待宏实现](../../research/source_reading/waiting_notification/source_explanations/include/linux/wait.h.md)
+            - 🔴 [P02 Linux 6.12 completion.c 令牌与等待源码实现](../../research/source_reading/waiting_notification/source_explanations/kernel/sched/completion.c.md)
+            - 🔴 [Linux 6.12 completion.h 对象与初始化实现](../../research/source_reading/waiting_notification/source_explanations/include/linux/completion.h.md)
+    - 工作队列
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 工作队列源码总阅读索引](../../research/source_reading/workqueue/navigation/P01_Linux_6.12_工作队列源码总阅读索引.md)
+            - 🔴 [P02 Linux 6.12 工作队列对象与投递模块源码概念导读](../../research/source_reading/workqueue/navigation/P02_Linux_6.12_工作队列对象与投递模块源码概念导读.md)
+            - 🔴 [P03 Linux 6.12 worker 管理模块源码概念导读](../../research/source_reading/workqueue/navigation/P03_Linux_6.12_worker管理模块源码概念导读.md)
+            - 🔴 [P04 Linux 6.12 flush、取消与生命周期模块源码概念导读](../../research/source_reading/workqueue/navigation/P04_Linux_6.12_flush取消与生命周期模块源码概念导读.md)
+        - 具体实现讲解
+            - 🔴 [P01 Linux 6.12 工作队列对象布局源码实现](../../research/source_reading/workqueue/source_explanations/P01_Linux_6.12_工作队列对象布局源码实现.md)
+            - 🔴 [P02 Linux 6.12 工作队列投递与激活源码实现](../../research/source_reading/workqueue/source_explanations/P02_Linux_6.12_工作队列投递与激活源码实现.md)
+            - 🔴 [P03 Linux 6.12 worker、flush 与取消源码实现](../../research/source_reading/workqueue/source_explanations/P03_Linux_6.12_worker_flush与取消源码实现.md)
+    - RCU
+        - 模块概念导读
+            - 🔴 [P01 Linux 6.12 RCU 源码总阅读索引](../../research/source_reading/rcu/navigation/P01_Linux_6.12_RCU源码总阅读索引.md)
+            - 🔴 [P02 Linux 6.12 RCU 公共接口与读侧模型模块源码概念导读](../../research/source_reading/rcu/navigation/P02_Linux_6.12_RCU公共接口与读侧模型模块源码概念导读.md)
+            - 🔴 [P03 Linux 6.12 Tree RCU GP 全局生命周期模块源码概念导读](../../research/source_reading/rcu/navigation/P03_Linux_6.12_Tree_RCU_GP全局生命周期模块源码概念导读.md)
+            - 🔴 [P04 Linux 6.12 Tree RCU 拓扑与 CPU 热插拔模块源码概念导读](../../research/source_reading/rcu/navigation/P04_Linux_6.12_Tree_RCU_拓扑与CPU热插拔模块源码概念导读.md)
+            - 🔴 [P05 Linux 6.12 Tree RCU force-QS 与 Stall 模块源码概念导读](../../research/source_reading/rcu/navigation/P05_Linux_6.12_Tree_RCU_force_QS与Stall模块源码概念导读.md)
+            - 🔴 [P06 Linux 6.12 Tree RCU Expedited GP 模块源码概念导读](../../research/source_reading/rcu/navigation/P06_Linux_6.12_Tree_RCU_Expedited_GP模块源码概念导读.md)
+            - 🔴 [P07 Linux 6.12 Tree RCU 回调与 NOCB 模块源码概念导读](../../research/source_reading/rcu/navigation/P07_Linux_6.12_Tree_RCU_回调与NOCB模块源码概念导读.md)
+            - 🔴 [P08 Linux 6.12 Tree RCU 同步等待与 rcu_barrier 模块源码概念导读](../../research/source_reading/rcu/navigation/P08_Linux_6.12_Tree_RCU_同步等待与rcu_barrier模块源码概念导读.md)
+            - 🔴 [P09 Linux 6.12 Tree SRCU 模块源码概念导读](../../research/source_reading/rcu/navigation/P09_Linux_6.12_Tree_SRCU模块源码概念导读.md)
+            - 🔴 [P10 Linux 6.12 Tasks RCU 模块源码概念导读](../../research/source_reading/rcu/navigation/P10_Linux_6.12_Tasks_RCU模块源码概念导读.md)
+            - 🔴 [P11 Linux 6.12 Tiny RCU 模块源码概念导读](../../research/source_reading/rcu/navigation/P11_Linux_6.12_Tiny_RCU模块源码概念导读.md)
+            - 🔴 [P12 Linux 6.12 RCU Lockdep 适配模块源码概念导读](../../research/source_reading/rcu/navigation/P12_Linux_6.12_RCU_Lockdep适配模块源码概念导读.md#12.1_模块问题与实现所有权)
+        - 具体实现讲解
+            - 🔴 [P01 Linux 6.12 RCU 公共接口与检查机制源码详解](../../research/source_reading/rcu/source_explanations/P01_Linux_6.12_RCU_公共接口与检查机制源码详解.md)
+            - 🔴 [P02 Linux 6.12 Tree RCU 等待桥、QS 与节点汇聚关键函数源码实现](../../research/source_reading/rcu/source_explanations/P02_Linux_6.12_Tree_RCU_等待桥_QS与节点汇聚关键函数源码实现.md)
+            - 🔴 [P03 Linux 6.12 Tree RCU 抢占读者债务关键函数源码实现](../../research/source_reading/rcu/source_explanations/P03_Linux_6.12_Tree_RCU_抢占读者债务关键函数源码实现.md)
+            - 🔴 [P04 Linux 6.12 RCU Lockdep适配层源码实现](../../research/source_reading/rcu/source_explanations/P04_Linux_6.12_RCU_Lockdep适配层源码实现.md#4.1_实现所有权与读者目标)
+            - 🔴 [P05 Linux 6.12 Tree RCU GP 全局生命周期源码实现](../../research/source_reading/rcu/source_explanations/P05_Linux_6.12_Tree_RCU_GP全局生命周期源码实现.md)
+            - 🔴 [P06 Linux 6.12 Tree RCU 拓扑与 CPU 热插拔源码实现](../../research/source_reading/rcu/source_explanations/P06_Linux_6.12_Tree_RCU_拓扑与CPU热插拔源码实现.md)
+            - 🔴 [P07 Linux 6.12 Tree RCU force-QS 与 Stall 源码实现](../../research/source_reading/rcu/source_explanations/P07_Linux_6.12_Tree_RCU_force_QS与Stall源码实现.md)
+            - 🔴 [P08 Linux 6.12 Tree RCU Expedited GP 源码实现](../../research/source_reading/rcu/source_explanations/P08_Linux_6.12_Tree_RCU_Expedited_GP源码实现.md)
+            - 🔴 [P09 Linux 6.12 Tree RCU 回调分段与批处理源码实现](../../research/source_reading/rcu/source_explanations/P09_Linux_6.12_Tree_RCU_回调分段与批处理源码实现.md)
+            - 🔴 [P10 Linux 6.12 Tree RCU 同步等待与 rcu_barrier 源码实现](../../research/source_reading/rcu/source_explanations/P10_Linux_6.12_Tree_RCU_同步等待与rcu_barrier源码实现.md)
+            - 🔴 [P11 Linux 6.12 Tree SRCU 源码实现](../../research/source_reading/rcu/source_explanations/P11_Linux_6.12_Tree_SRCU源码实现.md)
+            - 🔴 [P12 Linux 6.12 Tree RCU rcu_init 启动初始化源码实现](../../research/source_reading/rcu/source_explanations/P12_Linux_6.12_Tree_RCU_rcu_init启动初始化源码实现.md)
+            - 🔴 [P13 Linux 6.12 Tiny RCU 源码实现](../../research/source_reading/rcu/source_explanations/P13_Linux_6.12_Tiny_RCU源码实现.md#13.1_实现所有权与本章读者任务)
+                - 🔴 [13.6.3 flags保存恢复与ARM本地中断保护](../../research/source_reading/rcu/source_explanations/P19_Linux_6.12_ARM中断状态保存与Tiny队列互斥源码实现.md#19.2_flags先由保存宏写入再交给恢复宏读取)
+            - 🔴 [P14 Linux 6.12 Tree RCU 同步等待批处理源码实现](../../research/source_reading/rcu/source_explanations/P14_Linux_6.12_Tree_RCU_同步等待批处理源码实现.md#14.1_GP已经完成为什么调用者还在等)
+            - 🔴 [P15 Linux 6.12 Tree RCU NOCB 队列与执行交接源码实现](../../research/source_reading/rcu/source_explanations/P15_Linux_6.12_Tree_RCU_NOCB队列与执行交接源码实现.md#15.1_本地回调处理怎样变成远端协作)
+            - 🔴 [P16 Linux 6.12 Tree SRCU 实例建立扩展与销毁源码实现](../../research/source_reading/rcu/source_explanations/P16_Linux_6.12_Tree_SRCU实例建立扩展与销毁源码实现.md#16.1_一轮GP之外还有实例寿命)
+            - 🔴 [P17 Linux 6.12 RCU 配置选择参数与树形容量源码实现](../../research/source_reading/rcu/source_explanations/P17_Linux_6.12_RCU配置选择参数与树形容量源码实现.md#17.1_先决定编译什么再决定初始化多大)
+            - 🔴 [P18 Linux 6.12 RCU 早期请求与执行模式交接源码实现](../../research/source_reading/rcu/source_explanations/P18_Linux_6.12_RCU早期请求与执行模式交接源码实现.md#18.1_没有执行者时登记的请求由谁接管)
+            - 🔴 [P19 Linux 6.12 ARM 中断状态保存与 Tiny 队列互斥](../../research/source_reading/rcu/source_explanations/P19_Linux_6.12_ARM中断状态保存与Tiny队列互斥源码实现.md#19.1_两次指针写入之间为什么不能插入IRQ)
+
+- 🔴 [Linux 6.12 日志路径源码阅读索引](../../research/source_reading/printk/navigation/P01_Linux_6.12_日志路径源码阅读索引.md)
+
+- 🔴 [Linux 6.12 配置求值工具阅读索引](../../research/source_reading/kconfig/navigation/P01_Linux_6.12_配置求值工具阅读索引.md)
+
+- 🔴 [devres固定源码阅读大纲](../../research/source_reading/devres/大纲.md)
+    - 🔴 [固定源码索引](../../research/source_reading/devres/navigation/P01_Linux_6.12_devres源码阅读索引.md)
+    - 🔴 [记录与分组清理导读](../../research/source_reading/devres/navigation/P02_记录与分组清理导读.md)
+    - 🔴 [核心登记与分组实现](../../research/source_reading/devres/source_explanations/drivers/base/devres.c.md)
+    - 🔴 [action失败回滚包装](../../research/source_reading/devres/source_explanations/include/linux/device.h.md)
+    - 🔴 [内存映射与中断资源导读](../../research/source_reading/devres/navigation/P03_内存映射与中断资源导读.md)
+    - 🔴 [映射包装与返回值实现](../../research/source_reading/devres/source_explanations/lib/devres.c.md)
+    - 🔴 [句柄启停与注册契约导读](../../research/source_reading/devres/navigation/P04_句柄启停与注册契约导读.md)
+    - 🔴 [托管时钟获取与启停实现](../../research/source_reading/devres/source_explanations/drivers/clk/clk-devres.c.md)
+
+## 1.9\_参考与出版物
+
+分组评审标记：🟡
+- 🟡 参考资料
+    - 🔴 [参考资料导航](../../reference/README.md#1.1_定位与使用边界)
+    - 标准
+        - GPL
+            - 🟢 [GPL 协议说明(总论)](../../reference/standards/gpl/GPL协议说明.md)
+    - 外部资料
+        - 🔴 [Arm、RK3588 与 i.MX6ULL 外部资料索引](../../reference/external_resources/arm/README.md#1.1_索引定位与存储边界)
+- 🟡 出版物
+    - 🔴 [MarkBook编排与阅读入口](../../markbook/README.md)
+    - 🟢 [奔跑吧 Linux 内核](../../publications/books/running_linux_kernel/README.md)
+        - 🟢 [P01 linux系统基础知识](../../publications/books/running_linux_kernel/P01_linux系统基础知识.md)
+        - 🟢 [P02 Linux内核中常用的数据结构和算法](../../publications/books/running_linux_kernel/P02_Linux内核中常用的数据结构和算法.md)
+        - 🟢 [P03 内核引导和初始化](../../publications/books/running_linux_kernel/P03_内核引导和初始化.md)
+        - 🟢 [P04 uboot启动流程说明](../../publications/books/running_linux_kernel/P04_uboot启动流程说明.md)
+        - 🟢 [版权与免责声明](../../publications/books/running_linux_kernel/copyright_and_disclaimer.md)
+    - 🔴 专题月刊
+        - 🔴 [RCU MarkBook](../../markbook/topics/rcu/README.md)
+
+## 1.10\_阅读工具说明
+
+- 🔴 **未校正** [MarkMind的基本导图与正文维护](../../tools/obsidian/markmind/markmind使用技巧.md)
