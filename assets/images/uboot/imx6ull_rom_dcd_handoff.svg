@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1140" viewBox="0 0 1460 1140" role="img" aria-labelledby="diagram_title diagram_desc">
+<title id="diagram_title">i.MX6ULL的ROM怎样把DCD与镜像变成可执行现场</title><desc id="diagram_desc">以非插件SD或MMC内部启动为例。Cortex-A7执行ROM固件，初读4KiB取得IVT与DCD，解释板级寄存器配置，准备DDR后装载U-Boot并跳至IVT.entry。介质偏移和CPU地址不是同一坐标。</desc>
+<defs><marker id="arrow_bytes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176caa"/></marker><marker id="arrow_config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a65508"/></marker><marker id="arrow_control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#19835c"/></marker><marker id="arrow_purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7551a8"/></marker><marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496579"/></marker></defs>
+<rect width="1460" height="1140" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#16324f">
+<text x="40" y="48" font-size="30" fill="#16324f" font-weight="bold">i.MX6ULL：由 ROM 承担装载和板级内存准备</text>
+<text x="40" y="85" font-size="22" fill="#496579" font-weight="normal">非插件 SD / MMC 内部启动示例；不把 DCD 当作另一颗处理器或一段直接执行的程序。</text>
+<rect id="soc_boundary" x="40" y="115" width="970" height="590" rx="14" fill="#f9fbfd" stroke="#7795ad" stroke-width="2"/>
+<text x="60" y="153" font-size="25" fill="#16324f" font-weight="bold">i.MX6ULL SoC</text>
+<rect id="cpu_a7" x="80" y="200" width="260" height="175" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="239" font-size="26" fill="#16324f" font-weight="bold">Cortex-A7</text>
+<text x="100" y="277" font-size="21" fill="#16324f" font-weight="normal">B0：复位后执行 ROM</text>
+<text x="100" y="308" font-size="21" fill="#16324f" font-weight="normal">本例复位入口 0x0</text>
+<text x="100" y="339" font-size="21" fill="#16324f" font-weight="normal">Secure / SVC</text>
+<rect id="rom_memory" x="405" y="200" width="270" height="140" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="425" y="239" font-size="23" fill="#16324f" font-weight="bold">片内 ROM · 96 KiB</text>
+<text x="425" y="279" font-size="19" fill="#16324f" font-weight="normal">固化的读取与解释程序</text>
+<text x="425" y="308" font-size="19" fill="#16324f" font-weight="normal">ROM 是存储，CPU 执行它</text>
+<path id="rom_instruction_fetch" d="M340 255 L405 255" fill="none" stroke="#7551a8" stroke-width="3" marker-end="url(#arrow_purple)"/>
+<text x="350" y="234" font-size="18" fill="#7551a8" font-weight="normal">取指</text>
+<rect id="usdhc" x="745" y="200" width="220" height="140" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="765" y="239" font-size="25" fill="#16324f" font-weight="bold">uSDHC</text>
+<text x="765" y="278" font-size="21" fill="#16324f" font-weight="normal">访问 SD / MMC</text>
+<text x="765" y="309" font-size="21" fill="#16324f" font-weight="normal">搬入首批镜像字节</text>
+<rect id="ocram" x="405" y="405" width="270" height="135" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="425" y="443" font-size="23" fill="#16324f" font-weight="bold">OCRAM · 128 KiB</text>
+<text x="425" y="481" font-size="19" fill="#16324f" font-weight="normal">初读 4 KiB 放在片内 RAM</text>
+<text x="425" y="510" font-size="19" fill="#16324f" font-weight="normal">ROM 已占用其中部分区域</text>
+<rect id="register_blocks" x="80" y="545" width="280" height="120" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="582" font-size="23" fill="#16324f" font-weight="bold">IOMUXC / CCM</text>
+<text x="100" y="618" font-size="19" fill="#16324f" font-weight="normal">引脚与时钟寄存器</text>
+<text x="100" y="647" font-size="19" fill="#16324f" font-weight="normal">DCD 提供板级写入参数</text>
+<rect id="mmdc_controller" x="745" y="545" width="220" height="120" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="765" y="583" font-size="25" fill="#16324f" font-weight="bold">MMDC</text>
+<text x="765" y="621" font-size="22" fill="#16324f" font-weight="normal">DDR 访问控制</text>
+<rect id="sd_card" x="1070" y="195" width="350" height="170" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="1090" y="233" font-size="24" fill="#16324f" font-weight="bold">板上 SD / MMC 介质</text>
+<text x="1090" y="273" font-size="21" fill="#16324f" font-weight="normal">启动介质基址 + 0x400：IVT</text>
+<text x="1090" y="304" font-size="21" fill="#16324f" font-weight="normal">首读窗口还需容纳</text>
+<text x="1090" y="335" font-size="21" fill="#16324f" font-weight="normal">Boot Data 与 DCD</text>
+<path id="initial_media_read" d="M1070 273 L965 273" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="1018" y="249" font-size="18" fill="#176caa" font-weight="normal">B1 读</text>
+<path id="initial_4k_to_ocram" d="M855 340 V380 H540 V405" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="685" y="372" font-size="19" fill="#176caa" font-weight="normal">首批 4 KiB</text>
+<path id="rom_reads_dcd_data" d="M405 472 H325 V375" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<text x="82" y="426" font-size="20" fill="#a65508" font-weight="normal">CPU 解释 DCD 数据</text>
+<text x="82" y="458" font-size="20" fill="#a65508" font-weight="normal">不是在 DCD 地址取指</text>
+<path id="dcd_register_writes" d="M80 320 H60 V605 H80" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<path id="configure_mmdc" d="M340 350 H380 V680 H855 V665" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<text x="415" y="658" font-size="21" fill="#a65508" font-weight="normal">B2：建立 DDR 可用条件</text>
+<rect id="external_ddr" x="1070" y="500" width="350" height="205" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="1090" y="540" font-size="26" fill="#16324f" font-weight="bold">板上 DDR</text>
+<text x="1090" y="579" font-size="21" fill="#16324f" font-weight="normal">完整镜像与 U-Boot 代码</text>
+<text x="1090" y="610" font-size="21" fill="#16324f" font-weight="normal">装载范围：Boot Data</text>
+<text x="1090" y="641" font-size="21" fill="#16324f" font-weight="normal">执行入口：IVT.entry</text>
+<path id="remaining_image_bytes" d="M920 340 V545" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="1040" y="425" font-size="21" fill="#176caa" font-weight="normal">按描述继续装载</text>
+<text x="1040" y="458" font-size="19" fill="#176caa" font-weight="normal">DDR 访问经过 MMDC</text>
+<path id="mmdc_to_ddr" d="M965 620 L1070 620" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="990" y="598" font-size="18" fill="#176caa" font-weight="normal">访问</text>
+<rect id="control_lane" x="40" y="750" width="1380" height="155" rx="14" fill="#f0f8f4" stroke="#7cae97" stroke-width="2"/>
+<text x="60" y="787" font-size="24" fill="#19835c" font-weight="bold">B3：装载、检查与入场条件满足后，仍由同一个 Cortex-A7 继续执行</text>
+<text x="80" y="842" font-size="24" fill="#16324f" font-weight="normal">CPU 执行 ROM 固件</text>
+<path id="rom_to_uboot_entry" d="M355 835 L1055 835" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<text x="480" y="821" font-size="22" fill="#19835c" font-weight="normal">改变控制流，进入 IVT.entry</text>
+<text x="1080" y="842" font-size="24" fill="#16324f" font-weight="normal">U-Boot 入口</text>
+<text x="60" y="948" font-size="24" fill="#16324f" font-weight="bold">四个位置不能互换</text>
+<text x="60" y="989" font-size="21" fill="#16324f" font-weight="normal">0x0：本 SoC 复位取指地址   ·   +0x400：SD 介质中 IVT 偏移   ·   Boot Data.start：装载起点</text>
+<text x="60" y="1027" font-size="21" fill="#16324f" font-weight="normal">IVT.entry：用户镜像执行入口；不等于 ROM 复位向量，也不等于介质偏移。</text>
+<text x="60" y="1081" font-size="19" fill="#496579" font-weight="normal">原创教学重绘。依据：i.MX6ULL RM Rev.1，第 2、8 章；具体字段、容量保留区与安全配置见正文。</text>
+<text x="60" y="1114" font-size="19" fill="#496579" font-weight="normal">蓝：字节流 / 内存访问    橙：CPU 读取配置数据与写寄存器    绿：控制流    紫：ROM 取指</text>
+</g></svg>

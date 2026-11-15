@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="650" viewBox="0 0 1120 650" role="img" aria-labelledby="title desc">
+  <title id="title">U-Boot 前后期初始化的资源与对象关系</title>
+  <desc id="desc">沿 proper 的 S1、S2到S4、S5，展示早期分配与设备树、重定位交接、完整堆和新设备模型根，串口与控制台分阶段接通；硬件状态不会因软件设备对象重建而自动复位。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#52687d"/></marker>
+    <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#203449} .head{font-size:22px;font-weight:700} .body{font-size:17px} .small{font-size:15px} .line{stroke:#52687d;stroke-width:2;fill:none;marker-end:url(#arrow)} .card{stroke:#99acbd;stroke-width:1.5;rx:12} .col{fill:#f4f7fa;stroke:#d8e2eb;rx:16}</style>
+  </defs>
+  <rect width="1120" height="650" fill="#ffffff"/>
+  <text x="35" y="37" class="head">同一条启动链：软件对象有生命周期，硬件资源有准备顺序</text>
+  <rect x="30" y="60" width="335" height="470" class="col"/>
+  <rect x="390" y="60" width="300" height="470" class="col"/>
+  <rect x="715" y="60" width="375" height="470" class="col"/>
+  <text x="48" y="96" class="head">S1：有限的早期环境</text>
+  <text x="410" y="96" class="head">S2～S4：完成交接</text>
+  <text x="735" y="96" class="head">S5：完整运行环境</text>
+  <rect x="48" y="120" width="299" height="90" fill="#e7f1ff" class="card"/>
+  <text x="64" y="150" class="body">initf_malloc：早期分配预算</text>
+  <text x="64" y="178" class="body">initf_dm：选择性发现设备</text>
+  <rect x="48" y="250" width="299" height="105" fill="#e7f1ff" class="card"/>
+  <text x="64" y="280" class="body">gd-&gt;dm_root → 早期设备树</text>
+  <text x="64" y="309" class="small">只准备当前阶段所需的软件对象</text>
+  <text x="64" y="336" class="small">扫描可按标记探测部分设备</text>
+  <path d="M198 210V244" class="line"/>
+  <rect x="48" y="405" width="299" height="95" fill="#e8f4ee" class="card"/>
+  <text x="64" y="434" class="body">serial_init → 当前串口</text>
+  <text x="64" y="463" class="body">console_init_f → 早期输出</text>
+  <text x="64" y="487" class="small">正常控制台不是从复位起就存在</text>
+  <path d="M198 355V399" class="line"/>
+  <rect x="409" y="165" width="262" height="145" fill="#fff2dc" class="card"/>
+  <text x="427" y="198" class="body">GD 复制与指针切换</text>
+  <text x="427" y="229" class="body">镜像与地址处理</text>
+  <text x="427" y="260" class="body">BSS 与后期栈准备</text>
+  <text x="427" y="289" class="small">不自动搬动指针所指的全部对象</text>
+  <path d="M347 302H380V238H403" class="line"/>
+  <text x="410" y="364" class="body">硬件并未因对象重建</text>
+  <text x="410" y="392" class="body">自动回到复位状态</text>
+  <rect x="734" y="120" width="337" height="90" fill="#e7f1ff" class="card"/>
+  <text x="750" y="150" class="body">initr_malloc：建立完整堆</text>
+  <text x="750" y="178" class="body">initr_dm：保存旧根，再建新根</text>
+  <path d="M671 238H701V165H728" class="line"/>
+  <rect x="734" y="250" width="337" height="105" fill="#e7f1ff" class="card"/>
+  <text x="750" y="280" class="body">dm_root_f → 保留的早期根</text>
+  <text x="750" y="309" class="body">dm_root → 新建的后期根</text>
+  <text x="750" y="336" class="small">“有设备对象”不等于“全部已可用”</text>
+  <path d="M903 210V244" class="line"/>
+  <rect x="734" y="405" width="337" height="95" fill="#e8f4ee" class="card"/>
+  <text x="750" y="434" class="body">serial_initialize → 后期串口选择</text>
+  <text x="750" y="463" class="body">console_init_r → 标准输入输出</text>
+  <text x="750" y="487" class="small">后续 board_late_init 仍早于部分设备</text>
+  <path d="M903 355V399" class="line"/>
+  <rect x="30" y="550" width="1060" height="75" fill="#fff2dc" class="card"/>
+  <text x="48" y="579" class="body">硬件资源：供电、时钟、复位、pinmux → 必须在具体消费者访问前满足控制器要求</text>
+  <text x="48" y="608" class="small">逻辑关系图，固定 U-Boot v2022.10 主阶段；不表示所有平台都在相同函数内完成 DDR 或全部外设初始化。</text>
+</svg>

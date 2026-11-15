@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1390" viewBox="0 0 1500 1390" role="img" aria-labelledby="diagram_title diagram_desc">
+<title id="diagram_title">RK3566默认SDK中的打包、装载与执行关系</title><desc id="diagram_desc">固定Rockchip SDK配置默认使用rkbin DDR固件与预编译SPL。FIT内包含BL31多个段、OP-TEE和U-Boot；装载各段后先进入BL31，再按安全载荷接口与普通世界交接。装载关系不等于执行顺序，blob的内部实现及实际进入EL须另行验证。</desc>
+<defs><marker id="arrow_bytes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176caa"/></marker><marker id="arrow_config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a65508"/></marker><marker id="arrow_control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#19835c"/></marker><marker id="arrow_purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7551a8"/></marker><marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496579"/></marker></defs>
+<rect width="1500" height="1390" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#16324f">
+<text x="40" y="48" font-size="30" fill="#16324f" font-weight="bold">RK3566：文件组合、内存装载、控制交接分别看</text>
+<text x="40" y="85" font-size="22" fill="#496579" font-weight="normal">范围：所核对厂商 SDK 的默认 FIT 路线；不是所有 Armv8-A 芯片共有的启动模板。</text>
+<rect id="host_packaging" x="40" y="115" width="1420" height="300" rx="14" fill="#f9fbfd" stroke="#7795ad" stroke-width="2"/>
+<text x="60" y="153" font-size="24" fill="#16324f" font-weight="bold">主机端：配置决定打包输入（这里没有 CPU 启动时间线）</text>
+<rect id="loader_package" x="80" y="185" width="605" height="195" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="222" font-size="24" fill="#16324f" font-weight="bold">RK3566MINIALL.ini → loader 包</text>
+<text x="100" y="265" font-size="22" fill="#16324f" font-weight="normal">FlashData：rk3566 DDR v1.13</text>
+<text x="100" y="297" font-size="22" fill="#16324f" font-weight="normal">FlashBoot：rk356x SPL v1.12</text>
+<text x="100" y="329" font-size="22" fill="#16324f" font-weight="normal">默认使用 rkbin 二进制；不是本次编译的 SPL</text>
+<rect id="fit_package" x="735" y="185" width="680" height="195" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="755" y="222" font-size="23" fill="#16324f" font-weight="bold">RK3568TRUST.ini + U-Boot → uboot.img（FIT）</text>
+<text x="755" y="265" font-size="22" fill="#16324f" font-weight="normal">firmware：atf-1（BL31 的入口段）</text>
+<text x="755" y="297" font-size="22" fill="#16324f" font-weight="normal">loadables：uboot、其余 BL31 段、optee</text>
+<text x="755" y="329" font-size="22" fill="#16324f" font-weight="normal">同一文件可以包含多个程序与多个装载段</text>
+<rect id="loading_panel" x="40" y="450" width="1420" height="300" rx="14" fill="#f5f9fc" stroke="#7795ad" stroke-width="2"/>
+<text x="60" y="488" font-size="24" fill="#176caa" font-weight="bold">目标侧：先把所需字节放好，装载清单不是执行顺序</text>
+<rect id="loader_role" x="80" y="545" width="285" height="120" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="582" font-size="25" fill="#16324f" font-weight="bold">后续装载器</text>
+<text x="100" y="624" font-size="21" fill="#16324f" font-weight="normal">读取 FIT 的组合与地址</text>
+<path id="load_firmware_set" d="M365 602 L500 602" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="380" y="580" font-size="20" fill="#176caa" font-weight="normal">装载</text>
+<rect id="memory_destinations" x="500" y="520" width="915" height="185" rx="14" fill="#fff" stroke="#176caa" stroke-width="2"/>
+<text x="520" y="554" font-size="22" fill="#176caa" font-weight="bold">目标内存中的三类内容</text>
+<text x="525" y="601" font-size="21" fill="#16324f" font-weight="normal">BL31 / atf-*</text>
+<text x="525" y="632" font-size="21" fill="#16324f" font-weight="normal">DDR + 片内 SRAM</text>
+<text x="845" y="601" font-size="21" fill="#16324f" font-weight="normal">BL32 / optee</text>
+<text x="845" y="632" font-size="21" fill="#16324f" font-weight="normal">安全载荷</text>
+<text x="1150" y="601" font-size="21" fill="#16324f" font-weight="normal">uboot</text>
+<text x="1150" y="632" font-size="21" fill="#16324f" font-weight="normal">普通世界固件</text>
+<text x="520" y="681" font-size="20" fill="#496579" font-weight="normal">不同 ELF 段分别装载；不能把 BL31 全部画在同一个 DDR 区间。</text>
+<rect id="execution_panel" x="40" y="785" width="1420" height="475" rx="14" fill="#f3f9f5" stroke="#7cae97" stroke-width="2"/>
+<text x="60" y="825" font-size="24" fill="#19835c" font-weight="bold">CPU 执行职责：前级准备完毕后，才把控制权交给后继</text>
+<rect id="rom_execution" x="80" y="865" width="220" height="130" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="100" y="905" font-size="25" fill="#7551a8" font-weight="bold">ROM 固件</text>
+<text x="100" y="946" font-size="20" fill="#16324f" font-weight="normal">B0 / B1</text>
+<text x="100" y="976" font-size="20" fill="#16324f" font-weight="normal">选择、取得早期输入</text>
+<rect id="ddr_execution" x="370" y="865" width="260" height="130" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="390" y="905" font-size="23" fill="#7551a8" font-weight="bold">DDR 初始化角色</text>
+<text x="390" y="946" font-size="19" fill="#16324f" font-weight="normal">B2：准备内存</text>
+<text x="390" y="975" font-size="19" fill="#16324f" font-weight="normal">内部实现不由文件名推出</text>
+<rect id="loader_execution" x="700" y="865" width="260" height="130" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="720" y="905" font-size="24" fill="#7551a8" font-weight="bold">后续装载角色</text>
+<text x="720" y="946" font-size="20" fill="#16324f" font-weight="normal">准备完整固件集合</text>
+<text x="720" y="976" font-size="20" fill="#16324f" font-weight="normal">默认选预编译 SPL</text>
+<rect id="bl31_execution" x="1030" y="865" width="385" height="130" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="1050" y="905" font-size="24" fill="#7551a8" font-weight="bold">BL31 · EL3 运行固件</text>
+<text x="1050" y="946" font-size="21" fill="#16324f" font-weight="normal">先取得 FIT firmware 的控制权</text>
+<text x="1050" y="977" font-size="21" fill="#16324f" font-weight="normal">建立受保护运行服务</text>
+<path id="rom_to_ddr_responsibility" d="M300 930 L370 930" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<path id="ddr_to_loader_responsibility" d="M630 930 L700 930" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<path id="loader_to_bl31_control" d="M960 930 L1030 930" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<rect id="bl32_execution" x="570" y="1040" width="400" height="110" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="590" y="1078" font-size="24" fill="#7551a8" font-weight="bold">BL32 / OP-TEE 安全载荷</text>
+<text x="590" y="1118" font-size="21" fill="#16324f" font-weight="normal">BL31 按安全载荷接口完成初始化</text>
+<path id="secure_payload_interface" d="M1090 995 V1095 H970" fill="none" stroke="#19835c" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arrow_control)"/>
+<text x="994" y="1043" font-size="19" fill="#19835c" font-weight="normal">接口协作</text>
+<rect id="uboot_execution" x="1030" y="1135" width="385" height="90" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="1050" y="1174" font-size="24" fill="#7551a8" font-weight="bold">U-Boot · Non-secure</text>
+<text x="1050" y="1206" font-size="19" fill="#16324f" font-weight="normal">B3：接住入口地址与处理器状态</text>
+<path id="bl31_to_uboot_control" d="M1260 995 L1260 1135" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<text x="1280" y="1068" font-size="19" fill="#19835c" font-weight="normal">准备普通</text>
+<text x="1280" y="1097" font-size="19" fill="#19835c" font-weight="normal">世界现场</text>
+<text x="80" y="1090" font-size="20" fill="#496579" font-weight="normal">箭头表达职责衔接；</text>
+<text x="80" y="1120" font-size="20" fill="#496579" font-weight="normal">早期 blob 与 ROM 的内部往返</text>
+<text x="80" y="1150" font-size="20" fill="#496579" font-weight="normal">不据此图声称已核对。</text>
+<text x="80" y="1190" font-size="21" fill="#496579" font-weight="normal">进入 U-Boot 后，BL31 / BL32 的运行时角色不等于已被卸载。</text>
+<text x="55" y="1301" font-size="20" fill="#496579" font-weight="normal">蓝：装载字节     紫框：CPU 上的软件角色     绿：职责 / 控制交接     虚线：安全载荷接口协作</text>
+<text x="55" y="1341" font-size="20" fill="#496579" font-weight="normal">原创关系图；配置与固定提交见正文。可读 SPL 源码的 EL2 参数不能直接证明默认 blob 的实板入场 EL。</text>
+</g></svg>

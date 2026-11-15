@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1030" viewBox="0 0 1400 1030" role="img" aria-labelledby="diagram_title diagram_desc">
+<title id="diagram_title">谁执行启动程序，字节放在哪里</title><desc id="diagram_desc">物理对象包含图与同一CPU上的软件交接图。蓝色表示镜像字节，橙色表示寄存器配置，紫色表示取指，绿色表示控制流。省略总线、缓存和电源域。</desc>
+<defs><marker id="arrow_bytes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#176caa"/></marker><marker id="arrow_config" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a65508"/></marker><marker id="arrow_control" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#19835c"/></marker><marker id="arrow_purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#7551a8"/></marker><marker id="arrow_muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#496579"/></marker></defs>
+<rect width="1400" height="1030" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#16324f">
+<text x="40" y="48" font-size="30" fill="#16324f" font-weight="bold">启动不是几个文件依次“自己运行”</text>
+<text x="40" y="85" font-size="22" fill="#496579" font-weight="normal">先找执行者与物理载体，再追踪镜像字节和控制权。</text>
+<rect id="soc_boundary" x="40" y="115" width="930" height="560" rx="14" fill="#f9fbfd" stroke="#7795ad" stroke-width="2"/>
+<text x="60" y="150" font-size="24" fill="#16324f" font-weight="bold">SoC：处理器核、片内存储和控制器</text>
+<rect id="cpu_core" x="80" y="205" width="230" height="155" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="243" font-size="25" fill="#16324f" font-weight="bold">CPU 核</text>
+<text x="100" y="282" font-size="22" fill="#16324f" font-weight="normal">保存 PC 等状态</text>
+<text x="100" y="314" font-size="22" fill="#16324f" font-weight="normal">取指并执行程序</text>
+<rect id="boot_rom" x="375" y="195" width="255" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="395" y="231" font-size="24" fill="#16324f" font-weight="bold">片内 Boot ROM</text>
+<text x="395" y="270" font-size="22" fill="#16324f" font-weight="normal">保存早期固件指令</text>
+<path id="cpu_fetch_rom" d="M310 245 L375 245" fill="none" stroke="#7551a8" stroke-width="3" marker-end="url(#arrow_purple)"/>
+<text x="325" y="224" font-size="18" fill="#7551a8" font-weight="normal">取指</text>
+<rect id="internal_sram" x="375" y="390" width="255" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="395" y="429" font-size="24" fill="#16324f" font-weight="bold">片内 SRAM</text>
+<text x="395" y="469" font-size="22" fill="#16324f" font-weight="normal">早期工作区 / 已读数据</text>
+<rect id="storage_controller" x="690" y="195" width="230" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="710" y="233" font-size="24" fill="#16324f" font-weight="bold">存储控制器</text>
+<text x="710" y="273" font-size="22" fill="#16324f" font-weight="normal">按协议读取介质</text>
+<rect id="ddr_controller" x="690" y="490" width="230" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="710" y="528" font-size="24" fill="#16324f" font-weight="bold">DDR 控制器</text>
+<text x="710" y="568" font-size="22" fill="#16324f" font-weight="normal">需匹配板级参数</text>
+<rect id="clock_pin_reset" x="80" y="490" width="230" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="100" y="528" font-size="24" fill="#16324f" font-weight="bold">时钟 / 引脚等</text>
+<text x="100" y="568" font-size="22" fill="#16324f" font-weight="normal">寄存器与硬件状态</text>
+<rect id="external_storage" x="1055" y="195" width="300" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="1075" y="231" font-size="24" fill="#16324f" font-weight="bold">板上 SD / eMMC 等</text>
+<text x="1075" y="271" font-size="22" fill="#16324f" font-weight="normal">保存待装载的镜像</text>
+<rect id="external_ddr" x="1055" y="490" width="300" height="115" rx="14" fill="#edf4fa" stroke="#7795ad" stroke-width="2"/>
+<text x="1075" y="528" font-size="24" fill="#16324f" font-weight="bold">板上 DDR 颗粒</text>
+<text x="1075" y="568" font-size="22" fill="#16324f" font-weight="normal">可用后承载大镜像</text>
+<path id="read_image_bytes" d="M1055 253 L920 253" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="974" y="231" font-size="18" fill="#176caa" font-weight="normal">读字节</text>
+<path id="first_bytes_to_sram" d="M805 310 V365 H510 V390" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="660" y="351" font-size="19" fill="#176caa" font-weight="normal">放入已可用内存</text>
+<path id="ddr_bus" d="M920 551 L1055 551" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="974" y="526" font-size="18" fill="#176caa" font-weight="normal">数据</text>
+<path id="remaining_bytes_to_ddr" d="M850 310 V490" fill="none" stroke="#176caa" stroke-width="3" marker-end="url(#arrow_bytes)"/>
+<text x="865" y="388" font-size="18" fill="#176caa" font-weight="normal">后续</text>
+<text x="865" y="417" font-size="18" fill="#176caa" font-weight="normal">装载</text>
+<path id="cpu_config_storage" d="M195 205 V173 H805 V195" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<text x="510" y="164" font-size="19" fill="#a65508" font-weight="normal">执行固件 → 操作控制器</text>
+<path id="cpu_config_clocks" d="M195 360 L195 490" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<text x="85" y="421" font-size="18" fill="#a65508" font-weight="normal">按当前阶段</text>
+<text x="85" y="450" font-size="18" fill="#a65508" font-weight="normal">配置寄存器</text>
+<path id="cpu_config_ddr" d="M310 330 H340 V640 H805 V605" fill="none" stroke="#a65508" stroke-width="3" marker-end="url(#arrow_config)"/>
+<text x="365" y="627" font-size="20" fill="#a65508" font-weight="normal">当前固件负责的内存准备动作</text>
+<text x="1055" y="363" font-size="21" fill="#496579" font-weight="normal">外部介质不是 CPU</text>
+<text x="1055" y="394" font-size="21" fill="#496579" font-weight="normal">直接取指的普通内存；</text>
+<text x="1055" y="425" font-size="21" fill="#496579" font-weight="normal">DDR 也并非上电即可用。</text>
+<rect id="execution_lane" x="40" y="710" width="1315" height="205" rx="14" fill="#f8f5fc" stroke="#aa96c6" stroke-width="2"/>
+<text x="60" y="747" font-size="24" fill="#7551a8" font-weight="bold">同一个 CPU 上的软件执行顺序（逻辑层，不是另外几颗 CPU）</text>
+<rect id="rom_software" x="85" y="780" width="350" height="95" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="105" y="817" font-size="23" fill="#7551a8" font-weight="bold">CPU 执行早期 ROM 固件</text>
+<text x="105" y="853" font-size="21" fill="#16324f" font-weight="normal">选择来源、取得并解释镜像</text>
+<rect id="next_software" x="875" y="780" width="425" height="95" rx="14" fill="#f0eafa" stroke="#7551a8" stroke-width="2"/>
+<text x="895" y="817" font-size="23" fill="#7551a8" font-weight="bold">CPU 执行下一程序的入口</text>
+<text x="895" y="853" font-size="21" fill="#16324f" font-weight="normal">可能继续加载，或进入 U-Boot</text>
+<path id="software_control_handoff" d="M435 827 L875 827" fill="none" stroke="#19835c" stroke-width="3" marker-end="url(#arrow_control)"/>
+<text x="470" y="797" font-size="21" fill="#19835c" font-weight="normal">字节与入场条件满足后改变 PC</text>
+<text x="55" y="953" font-size="21" fill="#496579" font-weight="normal">蓝：字节传输     橙：CPU 执行配置动作     紫：取指 / 软件角色     绿：控制权交接</text>
+<text x="55" y="992" font-size="20" fill="#496579" font-weight="normal">原创教学简图；省略互连与缓存。不同芯片由不同固件承担各项责任，具体路径见后续两章。</text>
+</g></svg>

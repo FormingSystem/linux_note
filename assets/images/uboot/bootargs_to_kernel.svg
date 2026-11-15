@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="800" viewBox="0 0 1320 800" role="img" aria-labelledby="title desc">
+  <title id="title">U-Boot 环境字符串经 DTB 进入 Linux 的对象与地址关系</title>
+  <desc id="desc">逻辑内存对象图。U-Boot 当前环境的 bootargs 被复制进最终 DTB，x0 只传该 DTB 的物理起点；Linux 保存地址并扫描属性，再复制为自己的命令行缓冲区。持久环境负责下次启动，控制设备树负责 U-Boot 自身。</desc>
+  <defs>
+    <marker id="bytes" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#2563a6"/></marker>
+    <marker id="address" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#15805c"/></marker>
+  </defs>
+  <style>
+    text {font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172b45;font-size:19px}
+    .heading {font-size:29px;font-weight:700}.sub {font-size:17px;fill:#4d6075}.label {font-size:21px;font-weight:700}
+    .bytes {fill:none;stroke:#2563a6;stroke-width:3;marker-end:url(#bytes)}
+    .addr {fill:none;stroke:#15805c;stroke-width:3;stroke-dasharray:9 5;marker-end:url(#address)}
+  </style>
+  <rect width="1320" height="800" fill="#fff"/>
+  <text x="35" y="45" class="heading">环境表留在固件里；选定的文本沿启动协议交接</text>
+  <text x="35" y="77" class="sub">概念到实现映射：上游 U-Boot v2022.10 → ARM64 DT 启动 → Linux 6.12.20；盒子表示逻辑对象，非物理芯片</text>
+
+  <rect x="25" y="103" width="810" height="408" rx="16" fill="#f5f8fc" stroke="#aebdd0"/>
+  <text x="45" y="136" class="label">U-Boot 执行期间 · 选取和准备</text>
+  <rect x="875" y="103" width="420" height="572" rx="16" fill="#f2faf6" stroke="#92bda9"/>
+  <text x="895" y="136" class="label">Linux 执行期间 · 接收和消费</text>
+
+  <rect x="50" y="170" width="300" height="91" rx="10" fill="#fff2d9" stroke="#b88029"/>
+  <text x="67" y="199" class="label">U-Boot 的 RAM 环境表</text>
+  <text x="67" y="226">bootargs → 字符串缓冲区 E</text>
+  <text x="67" y="250" class="sub">env set 改当前值；env_get 读取</text>
+
+  <rect x="510" y="170" width="300" height="160" rx="10" fill="#e5efff" stroke="#4874ad"/>
+  <text x="528" y="200" class="label">最终交接 DTB · 范围 D</text>
+  <text x="528" y="232">头部与整棵树的结构</text>
+  <text x="528" y="264">/chosen/bootargs 属性</text>
+  <text x="528" y="292">独立保存字符串字节及 NUL</text>
+  <text x="528" y="318" class="sub">可搬迁；最后地址以 images 为准</text>
+  <path d="M350 215 H510" class="bytes"/>
+  <text x="370" y="183" class="sub">M3 复制文本</text>
+  <text x="365" y="246" class="sub">fdt_setprop</text>
+
+  <rect x="50" y="300" width="300" height="85" rx="10" fill="#fff2d9" stroke="#b88029"/>
+  <text x="67" y="329" class="label">持久环境 · Flash/MMC 等</text>
+  <text x="67" y="357">env save 写入；下次启动导入</text>
+  <path d="M70 300 V261" class="bytes"/>
+  <text x="91" y="287" class="sub">启动导入（本次 set 不自动保存）</text>
+
+  <rect x="50" y="416" width="300" height="72" rx="10" fill="#f0eafd" stroke="#8767ae"/>
+  <text x="67" y="445" class="label">控制设备树 · U-Boot 自用</text>
+  <text x="67" y="474" class="sub">角色独立，不凭 fdtcontroladdr 交内核</text>
+  <text x="510" y="381">bootcmd、fdt_addr_r 等</text>
+  <text x="510" y="410">由固件命令/装载代码消费</text>
+  <text x="510" y="445" class="sub">不会自动作为同名变量出现在 Linux</text>
+  <text x="510" y="473" class="sub">这里画的是数据出口，不是整表共享</text>
+
+  <rect x="900" y="170" width="370" height="160" rx="10" fill="#e5efff" stroke="#4874ad"/>
+  <text x="919" y="201" class="label">Linux 自己的命令行缓冲区</text>
+  <text x="919" y="234">扫描属性 → boot_command_line</text>
+  <text x="919" y="266">按架构 CONFIG_CMDLINE 策略组合</text>
+  <text x="919" y="299">留存 saved_command_line 等副本</text>
+  <path d="M810 281 H900" class="bytes"/>
+  <text x="818" y="253" class="sub">读取</text>
+
+  <rect x="510" y="555" width="300" height="100" rx="10" fill="#e1f3e9" stroke="#388367"/>
+  <text x="529" y="587" class="label">M5 · ARM64 入口寄存器</text>
+  <text x="529" y="617">x0 = D 的物理起点</text>
+  <text x="529" y="644" class="sub">不是 E 的地址，也不是属性的地址</text>
+  <path d="M810 305 H851 V605 H810" class="addr"/>
+  <text x="495" y="539" class="sub">按入口协议传地址；DTB 字节必须仍有效</text>
+
+  <rect x="900" y="555" width="370" height="100" rx="10" fill="#e1f3e9" stroke="#388367"/>
+  <text x="919" y="587" class="label">入口先保存并映射 DTB 地址</text>
+  <text x="919" y="619">setup_arch 扫描 /chosen</text>
+  <text x="919" y="646" class="sub">此时已经不依赖 U-Boot 的环境表</text>
+  <path d="M810 630 H900" class="addr"/>
+  <path d="M1230 555 V330" class="addr"/>
+  <text x="919" y="375">解析器按参数名调用处理函数</text>
+  <text x="919" y="411">console / root / 模块参数 / init</text>
+  <text x="919" y="451" class="sub">/proc/cmdline 展示留存文本</text>
+  <text x="919" y="479" class="sub">文本出现 ≠ 对应驱动或功能已生效</text>
+
+  <path d="M45 715 H115" class="bytes"/><text x="130" y="722">实线：字节读写或复制</text>
+  <path d="M470 715 H540" class="addr"/><text x="555" y="722">虚线：地址/控制依赖，不复制环境表</text>
+  <text x="45" y="765" class="sub">ARM32 DT 路径用 r2 传 DTB；旧 ATAGS 路径用 r2 传标签表。此图的 x0 规则仅限 ARM64 DT 入口。</text>
+</svg>
