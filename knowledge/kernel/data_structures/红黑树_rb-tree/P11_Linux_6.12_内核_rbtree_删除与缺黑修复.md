@@ -1,0 +1,1663 @@
+---
+id: knowledge.linux.data_structures.红黑树_rb-tree.p11_linux_6.12_内核_rbtree_删除_遍历与替换
+title: "Linux 6.12 内核 rbtree 删除与缺黑修复"
+kind: mechanism
+status: evolving
+domains:
+  - linux
+  - kernel
+---
+
+# 第11章\_Linux\_6.12\_内核\_rbtree\_删除与缺黑修复
+
+## 11.1\_章节内容说明
+
+先固定取消请求的身份：程序要摘除的是哪一个对象，树准备把它的位置交给谁，以及这两件事为什么不能混在一起。带着这三个问题回收插入章的结论，再进入本章的删除周期。
+
+抽象缺口、一般子树证明与宿主完整程序先见[P36 删除周期](P36_红黑删除与缺黑位置传播.md#36.3_用完整程序删除图中的对象)；本章继续核对 Linux 节点身份、具体写入与回调，不能把教学对象池的寿命当成内核回收契约。
+
+### 11.1.1\_本章在\_Linux\_rbtree\_学习路线中的位置
+
+[P26 插入单元](P26_Linux红叶接入与插入修复.md#26.5_本章小结)已经讲完插入路径，继续沿用前文的二叉搜索树（Binary Search Tree，BST）排序规则：
+
+```text
+调用者先按 BST 规则搜索落点；
+rb_link_node() 把红色新节点挂到树上；
+rb_insert_color() 调用 __rb_insert() 修复红红冲突；
+旋转收尾由 __rb_rotate_set_parents() 统一处理。
+```
+
+现在一个排队请求要取消：它的 key 为 20，其他代码仍把请求地址当作身份。调用 rb_erase 以后，20 的位置可能由后继 25 接管，但被取消的必须仍是原来的 20 对象。若只照抄前面教学 BST 的“复制后继 key”写法，就可能把 20 对象变成 25，而真正摘掉的却是别人仍在使用的 25 对象。
+
+本章从这个现场进入删除：先区分 **业务对象的摘除** 与 **树中位置的接管**，再追踪少掉的黑色贡献。默认树由当前调用者独占；共享树须先按业务协议串行化写入，并保护所有参与对象的寿命。完成以后应能画出“谁离开、谁移动、哪个父槽缺黑”，并用后面的完整模块观察结果。
+
+删除比插入更难，原因是插入通常只会制造：
+
+```text
+红红冲突
+```
+
+而删除黑色节点可能制造：
+
+```text
+黑高缺失
+```
+
+黑高缺失不是一个真实节点颜色能直接表达的状态。Linux 修复入口用 `node == NULL`、`parent` 和循环不变量表达这个“少一个黑色”的位置；上推以后 node 可以指向一棵真实的黑根子树，缺失的是这棵子树对外的一份黑色贡献。
+
+删除以一个确定对象为起点；删除以后怎样继续处理下一项，是另一个需要证明的问题。本章先闭合一次取消，下一篇再区分有序推进与整树回收。
+
+------
+
+### 11.1.2\_本章参照的源码文件
+
+本章版本沿用[固定源码总索引](../../../../research/source_reading/rbtree/navigation/P01_Linux_6.12_rbtree源码阅读索引.md#1.1_固定提交与阅读边界)：NXP 官方 Linux 6.12.20 固定提交，不使用本地实验提交。主要参照：
+
+- [include/linux/rbtree.h](../../../../research/source_reading/linux/include/linux/rbtree.h)
+
+- [lib/rbtree.c](../../../../research/source_reading/linux/lib/rbtree.c)
+
+- [include/linux/rbtree_augmented.h](../../../../research/source_reading/linux/include/linux/rbtree_augmented.h)
+
+其中：
+
+```text
+include/linux/rbtree_augmented.h
+	实现 __rb_erase_augmented()，负责结构删除。
+
+lib/rbtree.c
+	实现 rb_erase()、____rb_erase_color()、遍历、替换。
+
+include/linux/rbtree.h
+	声明遍历、替换、postorder 遍历宏和 cached 包装接口。
+```
+
+删除阅读顺序建议：
+
+```text
+先看 rb_erase()
+	↓
+再看 __rb_erase_augmented()
+	↓
+再看 ____rb_erase_color()
+```
+
+不要一上来就读 `____rb_erase_color()`。
+
+如果没有先理解结构删除返回的 `rebalance` 是什么，删除修复的 `parent`、`node == NULL`、`sibling` 都会显得很抽象。
+
+------
+
+
+### 11.1.3\_一轮取消经过哪些状态
+
+这不是单一颜色状态机。孩子/父地址决定拓扑，颜色决定各路径黑高；局部 node、parent、rebalance 只在当前栈帧中标记进度，业务对象的在树标记和持有权又属于调用者。把四者分开，才能解释为什么“树已摘除”和“可以释放”是两件事。
+
+| 阶段 | 谁读写什么 | 进入和退出条件 |
+| --- | --- | --- |
+| D0 确认取消对象 | 调用者在保护范围内查找，保留业务对象地址 | 对象确属此树；不存在则不调用删除 |
+| D1 摘除和移位 | 删除实现写根/父孩子槽、孩子父地址；必要时移动后继 | 原对象不再由根可达，其他对象身份不变 |
+| D2 判断缺黑 | 实现读取被挪走位置的原颜色，写局部 rebalance | 红孩子可染黑抵偿；否则黑色空缺交给父节点；根空树直接结束 |
+| D3 修复 | 实现读兄弟/侄子，写孩子槽和父色，更新局部游标 | 变形、上推或局部抵偿；返回时排序和红黑性质恢复 |
+| D4 业务退出 | 调用者更新成员标记、引用与回收协议 | 旧对象可能仍存活；何时释放不由 rb_erase 决定 |
+
+这里用一棵已合法的树看 D1/D2：根 20 黑，左 10 黑，右 30 黑，30 的左孩子 25 红。取消根时，25 没有孩子，是深后继。将 30.left 清空、25 接到根槽，25 继承 20 的黑色，10/30 的父指针都改为 25。25 原位置为红，没减黑高，所以 D3 不执行。若只看被取消的 20 为黑，就会错误预言一定需要修复。
+
+```mermaid
+flowchart LR
+    C["调用者：取消对象地址和寿命协议"] -->|"D0 交出确属此树的节点"| E["当前栈帧：node / parent / rebalance"]
+    E -->|"D1 写外部入口"| R["root.rb_node 或 parent.left/right"]
+    E -->|"D1/D3 写父地址、颜色和孩子"| N["仍在树中的 rb_node"]
+    N -->|"D2/D3 读取原色、兄弟和侄子"| E
+    E -->|"D4 返回，未释放原对象"| C
+    C -->|"按协议分别处理成员标记与最终回收"| V["已摘除的业务对象"]
+```
+
+把前面的深后继例子画出来，更容易核对对象身份。实线是完成前或完成后的树边，虚线表示原对象仍在调用者手中；图不表示中间每条写入都能供任意读者安全观察。
+
+```mermaid
+flowchart LR
+    subgraph before[取消前]
+        root0[根槽] -->|地址| a0[对象A：20 黑]
+        a0 -->|left| b0[对象B：10 黑]
+        a0 -->|right| c0[对象C：30 黑]
+        c0 -->|left| d0[对象D：25 红]
+    end
+    subgraph after[取消A后]
+        root1[根槽] -->|改存D地址| d1[同一对象D：25 黑]
+        d1 -->|left| b1[同一对象B：10 黑]
+        d1 -->|right| c1[同一对象C：30 黑]
+        c1 -->|left| nil[NULL：原25位置]
+        caller[调用者保留A地址] -.等待业务回收条件.-> a1[同一对象A：key仍为20]
+    end
+    before ~~~ after
+```
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as 取消调用与对象A地址
+    participant T as 根槽和节点字段
+    participant R as rb_erase当前调用栈
+    participant O as 调用者成员状态与寿命协议
+    C->>O: D0 按协议保护树及对象寿命
+    C->>T: 核对目标仍是本树对象A
+    C->>R: rb_erase(A的rb, root)
+    R->>T: D1 深后继D从30.left移走，接管根与10/30
+    R->>T: D2 读取D原色红；继承A的位置黑色
+    alt 本例原位置不缺黑
+        R-->>C: 不进入D3，返回
+    else 其他输入留下非根黑色空缺
+        R->>T: D3 读取兄弟侄子，局部抵偿或上推
+        R-->>C: 修复完成，返回
+    end
+    C->>O: D4 更新成员标记与持有状态，结束写侧保护
+    Note over C,O: 摘除不等于释放；旧读者和其他持有权仍须分别处理
+    O->>O: 满足最终释放条件后，才回收A
+```
+
+此图的 D1/D2 是职责阶段，不强行把实现中的读旧色、改父色及换入口写成两段完全不交错的代码。对这里的栈上私有实验，最终退出函数即可结束对象寿命；共享堆对象要服从自己的释放协议。
+
+图中没有另一个修复执行者；所有树字段由当前写者按步骤更新，读者不能依赖每条语句之间都构成一棵完整稳定的树。精确的同步回调及函数间交接见[版本模块时序](../../../../research/source_reading/rbtree/navigation/P04_对象摘除与缺黑修复导读.md#4.2_从对象到缺黑父槽)。
+
+## 11.2\_rbtree\_删除前半段\_rb\_erase()\_与结构删除
+
+删除前半段需要把父节点或根原来指向 node 的槽，改指向保留下来的孩子或后继。这与插入旋转的外部槽回接是同一种操作；[父槽替换的唯一实现](../../../../research/source_reading/rbtree/source_explanations/include/linux/rbtree_augmented.h.md#1.2_替换父节点或根的入口槽)保留完整参数与中文说明，本节继续追踪删除特有的状态变化。
+
+`__rb_change_child()` 允许 new 为 NULL，只改“父或根→孩子”的边，不改 new 自身的父色。parent 非空时必须已经是 old 的真实父节点，parent 为空时 old 必须是根；函数不验证这两项前提。删除调用者因此还需配对维护新节点自身字段，不能以为换一条入口边就完成整次替换。固定版本与共享实现见[源码总索引](../../../../research/source_reading/rbtree/navigation/P01_Linux_6.12_rbtree源码阅读索引.md#1.1_固定提交与阅读边界)。
+
+
+
+### 11.2.1\_结构摘除返回什么
+
+取消请求时，调用者交出的是对象内的节点地址。结构删除先把这个地址从可达树中摘掉：零或一个孩子时改一条外部入口；两个孩子时移动后继对象，保留其他对象的地址与业务键。它不会把后继的业务数据覆盖到被取消对象中。
+
+这一段可以完成局部补黑，也可能留下一个待修复的空孩子槽。返回值 rebalance 是这个槽的父节点，存放在调用者的局部变量中。非 NULL 才进入下一步；删除唯一黑根虽然减少了黑色贡献，但树已为空，没有另一侧需要对齐，返回 NULL。
+
+[结构摘除的完整实现](../../../../research/source_reading/rbtree/source_explanations/include/linux/rbtree_augmented.h.md#1.3_结构摘除与缺黑父槽)保留逐步中文注释及两种后继图，下面 11.2.7～11.2.13 先逐项推导为什么要这样改边。
+
+### 11.2.2\_缺黑修复接收什么
+
+修复接收 rebalance 指向的父节点，内部第一次令 node=NULL。缺黑不是把某个节点涂成第三种颜色，而是“这条下行路径比兄弟路径少一个黑色”的关系。兄弟在另一孩子槽中，读兄弟和侄子的颜色便可决定把缺口上推还是在本层抵偿。
+
+[两侧完整修复实现](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.5_缺黑修复的四种转换)保留四类、镜像和中文图解。11.3 按同一父、兄弟、近侄、远侄解释每个转折；先建立这些角色，再逐句阅读函数。
+
+### 11.2.3\_普通接口把两步接起来
+
+普通 rb_erase 先执行结构摘除，随后只在返回父节点非空时进入颜色修复；传入的增强回调为空函数，因此不维护业务统计。这条分支在[删除入口的唯一实现](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.6_删除入口与黑色位辅助)展开。
+
+两步都在当前调用栈中同步完成，没有后台修复任务。函数返回只证明调用前提成立时树已恢复合法结构；它不证明旧对象无人持有，也没有替业务清除“已登记”状态。
+
+### 11.2.4\_rb\_erase()\_的对外语义
+
+普通删除接口是：
+
+```c
+void rb_erase(struct rb_node *node, struct rb_root *root);
+```
+
+注意它接收的是：
+
+```text
+要删除的 rb_node；
+所在树的 root。
+```
+
+它不是：
+
+```text
+按 key 删除。
+```
+
+所以调用者通常要先查找。下面 ENOENT 是“没有找到所需对象”的错误码名，返回负值表示本次取消没有执行：
+
+```c
+item = demo_search(root, key);
+if (!item)
+	return -ENOENT;
+
+rb_erase(&item->rb, root);
+```
+
+`rb_erase()` 的语义是：
+
+```text
+从 root 所代表的 rbtree 中摘除 node；
+如果删除破坏红黑性质，就做颜色修复；
+不释放业务对象。
+```
+
+它不负责：
+
+```text
+根据 key 查找；
+判断 node 是否真的属于这棵树；
+释放外层业务对象；
+维护引用计数；
+维护调用者的锁；
+清理 node 的游离状态。
+```
+
+删除后是否调用 `RB_CLEAR_NODE()`，由调用者决定。这个宏将仍存活节点的自身地址写入父色字段，作为“已知游离”的标记；它不负责摘除或回收。只对本例已独占、确实离树的节点清标记；有旧读者时还须核对它们是否继续读取旧字段。
+
+------
+
+### 11.2.5\_删除为什么拆成\_结构删除\_和\_颜色修复
+
+Linux 删除路径是两段式：
+
+```c
+rebalance = __rb_erase_augmented(node, root, &dummy_callbacks);
+if (rebalance)
+	____rb_erase_color(rebalance, root, dummy_rotate);
+```
+
+第一段：
+
+```text
+__rb_erase_augmented()
+```
+
+负责 BST 层面的结构删除：
+
+```text
+没有左孩子；
+没有右孩子；
+左右孩子都存在，需要找中序后继。
+```
+
+第二段：
+
+```text
+____rb_erase_color()
+```
+
+负责红黑性质修复：
+
+```text
+如果删除黑色节点导致某条路径少一个黑色；
+就从 rebalance 指示的位置开始修复。
+```
+
+为什么要拆开？
+
+因为结构删除和颜色修复关注的问题不同。
+
+结构删除关注：
+
+```text
+BST 有序性；
+父子指针；
+中序后继；
+被替换节点的位置；
+augmented 信息复制和传播。
+```
+
+颜色修复关注：
+
+```text
+黑高缺失；
+兄弟节点颜色；
+侄子节点颜色；
+旋转和染色。
+```
+
+这两层分开以后，源码中的 `rebalance` 就成了连接点：
+
+```text
+结构删除返回一个 parent；
+如果 parent 非 NULL，说明需要从这个 parent 下方的缺黑位置开始修复。
+```
+
+------
+
+### 11.2.6\_rb\_erase\_augmented()\_的基础作用
+
+`__rb_erase_augmented()` 位于 `include/linux/rbtree_augmented.h`。
+
+虽然名字里有 augmented，但普通 `rb_erase()` 也复用它。
+
+普通 rbtree 传入的是 dummy callbacks：
+
+```text
+propagate：空函数；
+copy：空函数；
+rotate：空函数。
+```
+
+增强树则传入真实回调。
+
+因此 `__rb_erase_augmented()` 是通用结构删除骨架。
+
+它返回：
+
+```c
+struct rb_node *rebalance;
+```
+
+返回值语义：
+
+```text
+rebalance == NULL：
+	结构删除已经局部解决颜色问题；
+	不需要进入 ____rb_erase_color()。
+
+rebalance != NULL：
+	删除导致某个位置缺少一个黑色；
+	rebalance 是缺黑位置的父节点；
+	需要进入删除修复。
+```
+
+这里要特别注意：
+
+```text
+rebalance 不是“被删节点”；
+rebalance 也不是“替换节点”；
+rebalance 是删除修复入口所需的 parent。
+```
+
+------
+
+### 11.2.7\_Case\_1\_被删节点没有左孩子
+
+源码开头：
+
+```c
+struct rb_node *child = node->rb_right;
+struct rb_node *tmp = node->rb_left;
+```
+
+如果：
+
+```c
+tmp == NULL
+```
+
+说明：
+
+```text
+node 没有左孩子。
+```
+
+此时 `child` 是右孩子，可能为 NULL。
+
+结构上只需要让 `child` 接替 `node` 的位置：
+
+```text
+parent = node 的父节点；
+__rb_change_child(node, child, parent, root);
+```
+
+如果 `child` 存在，源码会：
+
+```c
+child->__rb_parent_color = node->__rb_parent_color;
+rebalance = NULL;
+```
+
+这表示：
+
+```text
+child 接替 node 的父节点和颜色；
+不需要额外删除修复。
+```
+
+为什么？
+
+在合法红黑树中，另一侧已经直接到 NULL；若唯一孩子为黑，这一侧就多一份真实黑色贡献，黑高不等。这个孩子因此只能是红色，其孩子又不能为红，也不能再增加黑色，所以它是红叶。父节点不能与它同红，故被删节点为黑。这里依赖的是删除前合法，不能把它当作修复任意坏树的保证。
+
+让红色 child 接替黑色 node 的位置并继承黑色，相当于：
+
+```text
+用 child 补上 node 原来的黑色贡献；
+黑高不缺失。
+```
+
+如果 `child == NULL`：
+
+```text
+删除的是一个没有孩子的节点。
+```
+
+此时：
+
+```text
+如果 node 是红色：
+	删掉红色叶子不会影响黑高，不需要修复。
+
+如果 node 是黑色且 parent 非空：
+	这条路径少了一个黑色，需要从 parent 开始修复。
+若删掉唯一根，parent 为 NULL，结果为空树，直接结束。
+```
+
+源码对应：
+
+```text
+rebalance = node 是黑色 ? parent : NULL;
+```
+
+------
+
+### 11.2.8\_Case\_2\_被删节点没有右孩子
+
+如果第一种情况不成立，但：
+
+```c
+child == NULL
+```
+
+说明：
+
+```text
+node 有左孩子；
+node 没有右孩子。
+```
+
+此时左孩子 `tmp` 接替 node 的位置。
+
+源码做：
+
+```c
+tmp->__rb_parent_color = node->__rb_parent_color;
+__rb_change_child(node, tmp, parent, root);
+rebalance = NULL;
+```
+
+这里也不需要进入删除修复。
+
+原因和 Case 1 中有一个非空孩子的场景一样：
+
+```text
+这个唯一孩子必须是红色；
+被删节点必须是黑色；
+孩子继承被删节点颜色后，局部黑高保持不变。
+```
+
+所以 Case 1 和 Case 2 本质上都是：
+
+```text
+被删节点最多只有一个非空孩子。
+```
+
+如果有非空孩子，它会继承被删节点颜色，避免缺黑。
+
+如果没有非空孩子，则要看被删节点是不是黑色。
+
+------
+
+### 11.2.9\_Case\_3\_被删节点左右孩子都存在
+
+如果：
+
+```text
+node->rb_left != NULL
+node->rb_right != NULL
+```
+
+仅把入口改成某个孩子会丢下另一个子树，必须另做回接。Linux 选右子树中序后继，因为它没有左孩子，原位置最多只有一个孩子，因而能回到已经解决的简单删除。中序前驱也可构造对称方案，这里按固定实现选后继：
+
+```text
+找 node 的中序后继 successor；
+把 successor 从旧位置移出，并为它原来的右孩子安排回接；
+让同一个 successor 对象接管 node 的位置。
+```
+
+中序后继是：
+
+```text
+node 右子树中的最左节点。
+```
+
+Linux 源码把两孩子删除分成两个子情况。
+
+第一种：
+
+```text
+node 的右孩子本身就是 successor。
+```
+
+也就是：
+
+```text
+node->rb_right->rb_left == NULL
+```
+
+结构：
+
+```text
+    (n)             (s)
+    / \             / \
+  (x) (s)   -->   (x) (c)
+        \
+        (c)
+```
+
+第二种：
+
+```text
+successor 是 node 右子树中更深的最左节点。
+```
+
+结构：
+
+```text
+    (n)             (s)
+    / \             / \
+  (x) (y)   -->   (x) (y)
+      /               /
+    (p)             (p)
+    /               /
+  (s)             (c)
+    \
+    (c)
+```
+
+这两个子情况都要保证：
+
+```text
+successor 接替 node 的位置；
+node 左子树挂到 successor 左边；
+深后继时 node 原右子树挂到 successor 右边；
+直接右孩子为后继时保留它的原右孩子，不把它自己接给自己；
+successor 原位置由 child2 接替；
+successor 继承 node 的父节点和颜色；
+如果 successor 原位置删掉黑色贡献，则返回 rebalance。
+```
+
+------
+
+### 11.2.10\_为什么两孩子删除要寻找中序后继
+
+BST 有序性要求：
+
+```text
+唯一键：左子树所有 key < node key < 右子树所有 key。
+允许重复键：左侧 <= node key <= 右侧，旋转后同键可在两边。
+```
+
+删除有两个孩子的节点时，不能随便拿一个孩子上来。
+
+如果直接让左孩子上来：
+
+```text
+左孩子的右子树如何接回？
+原右子树如何接回？
+局部有序性容易复杂化。
+```
+
+使用中序后继的好处是：
+
+```text
+successor 是右子树中最小的节点；
+successor 不小于 node 左子树所有节点（唯一键时严格大于）；
+successor 小于或等于 node 右子树中其他节点；
+所以 successor 可以接替 node 的排序位置。
+```
+
+也可以使用中序前驱。
+
+Linux rbtree 选择中序后继。
+
+------
+
+### 11.2.11\_后继节点如何接管被删节点的位置
+
+无论 successor 是右孩子还是右子树深处的最左节点，最终都要做：
+
+```text
+successor->rb_left = node->rb_left;
+node->rb_left 的 parent 改成 successor；
+successor 继承 node 原来的 parent 和 color；
+node 原父节点的孩子指针改成 successor。
+```
+
+以下摘出位置交接的相关语句，中间省略了后继原颜色判断等步骤，不是可独立执行的连续函数体：
+
+```c
+WRITE_ONCE(successor->rb_left, tmp);
+rb_set_parent(tmp, successor);
+
+pc = node->__rb_parent_color;
+tmp = __rb_parent(pc);
+__rb_change_child(node, successor, tmp, root);
+successor->__rb_parent_color = pc;
+```
+
+其中：
+
+```text
+pc 保存 node 原来的父指针和颜色；
+successor->__rb_parent_color = pc 表示 successor 继承 node 的位置颜色。
+```
+
+这一步非常重要。
+
+因为从 node 的父节点以上看：
+
+```text
+这棵子树的根从 node 换成 successor；
+它在这个入口处的颜色贡献应继续保留；后继旧位置是否缺黑要另行判断。
+```
+
+所以 successor 继承 node 的颜色。不过这还不保证整棵子树黑高已经恢复：后继旧位置若少了黑色，仍须进入后续修复。
+
+------
+
+### 11.2.12\_后继原位置如何处理\_child2
+
+successor 原位置被挪走后，需要让它原来的右孩子 `child2` 接上。
+
+为什么只有右孩子？
+
+因为 successor 是右子树的最左节点。
+
+所以：
+
+```text
+successor 没有左孩子；
+successor 可能有右孩子 child2。
+```
+
+如果 successor 是 node 的右孩子：
+
+```c
+parent = successor;
+child2 = successor->rb_right;
+```
+
+如果 successor 在更深处：
+
+```text
+parent 是 successor 原来的父节点；
+child2 = successor->rb_right;
+parent->rb_left = child2;
+```
+
+接下来判断是否需要颜色修复：
+
+```text
+如果 child2 存在：
+	child2 接替 successor 原位置；
+	child2 染黑；
+	rebalance = NULL。
+
+如果 child2 不存在：
+	如果 successor 原来是黑色：
+		删掉 successor 原位置会造成缺黑；
+		rebalance = parent。
+	否则：
+		删掉红色 successor 不影响黑高；
+		rebalance = NULL。
+```
+
+源码对应：
+
+```c
+if (child2) {
+	rb_set_parent_color(child2, parent, RB_BLACK);
+	rebalance = NULL;
+} else {
+	rebalance = rb_is_black(successor) ? parent : NULL;
+}
+```
+
+注意这里判断的是：
+
+```text
+successor 原位置的颜色。
+```
+
+之后 successor 会继承 node 的颜色。
+
+------
+
+### 11.2.13\_删除路径中\_augmented\_信息如何维护
+
+`__rb_erase_augmented()` 同时服务普通树和增强树。
+
+增强树需要维护子树增强信息。按删除分支可能经过以下回调点，并非每次删除都会调用全部三处：
+
+```text
+augment->copy(node, successor)
+augment->propagate(parent, successor)
+augment->propagate(tmp, NULL)
+```
+
+含义分别是：
+
+```text
+copy：
+	successor 接替 node 的位置时，以 node 的旧增强值作为交接起点；只复制摘要，不复制整个业务对象，随后仍须重算受影响路径。
+
+propagate(parent, successor)：
+	successor 从原位置移走后，原路径上的增强信息需要向上更新，
+	到 successor 之前停止，不更新 stop 本身；增强值不变时也可能更早结束。
+
+propagate(tmp, NULL)：
+	结构删除最终完成后，从受影响节点继续向根方向更新；允许因值不变早停。
+```
+
+普通 rbtree 传入空回调，编译器可在内联后消去这些调用；是否完全消去要看具体构建结果，不能只凭源码名字承诺运行成本。
+
+这就是 Linux rbtree 结构删除写在 `rbtree_augmented.h` 中的原因：
+
+```text
+普通树和增强树共用删除骨架；
+增强树在必要位置插入回调；
+普通树复用骨架并提供空回调，允许编译器消去无效动作。
+```
+
+------
+
+### 11.2.14\_本节小结
+
+本节固定结构删除的几个结论：
+
+```text
+第一，rb_erase() 先调用 __rb_erase_augmented() 做结构删除。
+
+第二，__rb_erase_augmented() 返回 rebalance，表示是否需要颜色修复。
+
+第三，没有左孩子或没有右孩子时，最多一个孩子接替 node。
+
+第四，如果唯一孩子存在，合法树保证它为红色；继承黑色后无需另进修复循环。
+
+第五，左右孩子都存在时，用中序后继 successor 接替 node。
+
+第六，successor 继承 node 原来的父节点和颜色。
+
+第七，successor 原位置被删掉后，是否缺黑取决于 successor 原来的颜色和 child2。
+
+第八，augmented rbtree 在结构删除中通过 copy 和 propagate 维护增强信息。
+```
+
+------
+
+## 11.3\_rb\_erase\_color()\_删除修复核心
+
+结构删除已经把对象摘走，剩下的是父节点某一方向少一个黑色。只把父或兄弟随意染黑会改变另一侧的路径，因此要同时观察兄弟和两位侄子；下面逐步判断何时能本层抵偿，何时只能把缺口交给上层。代码沿用 P26 的颜色常量 RB_RED（红 0）、RB_BLACK（黑 1）和孩子写入宏 WRITE_ONCE；后者约束一次访问，不给整次旋转加锁或提供原子完成。
+
+### 11.3.1\_删除修复循环的不变量
+
+`____rb_erase_color()` 位于 `lib/rbtree.c`。
+
+函数入口：
+
+```c
+____rb_erase_color(struct rb_node *parent, struct rb_root *root,
+		   void (*augment_rotate)(struct rb_node *old,
+					  struct rb_node *new))
+```
+
+它没有传入缺黑节点。
+
+内部初始化：
+
+```c
+struct rb_node *node = NULL, *sibling, *tmp1, *tmp2;
+```
+
+也就是说，第一次循环中：
+
+```c
+node == NULL
+parent == rebalance
+```
+
+这正是在表达：
+
+```text
+parent 的某个孩子位置缺少一个黑色；
+第一次进入时这个缺黑位置就是 NULL 空槽；之后上推才可能指向真实子树。
+```
+
+源码注释给出循环不变量：
+
+```text
+node is black, or NULL on first iteration;
+node is not the root;
+all leaf paths going through parent and node have black count 1 lower.
+```
+
+翻译成学习语言：
+
+```text
+当前 node 位置可以看成一个黑色位置；
+它不是整棵树根；
+经过 parent -> node 方向的路径，比 parent 另一侧路径少一个黑色；
+修复目标就是把这个缺少的黑色补掉、转移掉或在更高层解决。
+```
+
+------
+
+### 11.3.2\_为什么删除修复处理的是\_少一个黑色\_的位置
+
+教材经常用“双黑节点”描述删除修复。
+
+Linux 源码没有真的创建 double-black 节点。
+
+它用：
+
+```text
+node
+parent
+sibling
+```
+
+来表达缺黑位置。
+
+第一次进入时 `node == NULL`，但仍然可以修复，是因为：
+
+```text
+parent 告诉我们缺黑位置的父节点是谁；
+sibling 可以通过 parent 的另一个孩子找到；
+缺黑方向可以通过 node 和 sibling 的关系判断。
+```
+
+源码一开始：
+
+```c
+sibling = parent->rb_right;
+if (node != sibling) {
+	/* node == parent->rb_left */
+	...
+} else {
+	/* node == parent->rb_right */
+	...
+}
+```
+
+如果 `node != parent->rb_right`，说明缺黑位置在左边。
+
+否则缺黑位置在右边。
+
+为什么没有另传一个“左或右”标志？初次缺口是空槽，另一侧的兄弟必非空。否则删除前一侧含待删黑节点、另一侧只含 NULL，黑高本就不相等，与合法树前提冲突。所以不会出现左右都空却仍需调用此循环的歧义。
+
+因为第一次 `node == NULL`，这段判断也能工作：
+
+```text
+如果 parent->rb_right 不是 NULL，则 node != sibling，缺黑在左；
+如果 parent->rb_right 也是 NULL，则缺口在右，非空兄弟在左；
+上推以后 node 是真实黑节点，仍按相同身份比较确定方向。
+```
+
+理解删除修复时，最好不要死盯“node 是哪个真实节点”。
+
+更准确的说法是：
+
+```text
+node 表示当前缺黑方向上的节点位置；
+它可能是真实黑节点，也可能是 NULL 叶子位置。
+```
+
+------
+
+### 11.3.3\_左侧删除修复总览
+
+先看左侧分支：
+
+```c
+node == parent->rb_left
+sibling = parent->rb_right
+```
+
+结构可以画成：
+
+```text
+      P
+     / \
+    N   S
+       / \
+      Sl  Sr
+```
+
+其中：
+
+```text
+N 是缺黑方向；
+S 是兄弟；
+Sl 是近侄；
+Sr 是远侄。
+```
+
+左侧删除修复有四个 case：
+
+```text
+Case 1：
+	兄弟 S 是红色。
+
+Case 2：
+	兄弟 S 是黑色，两个侄子都是黑色。
+
+Case 3：
+	兄弟 S 是黑色，远侄 Sr 是黑色，近侄 Sl 是红色。
+
+Case 4：
+	兄弟 S 是黑色，远侄 Sr 是红色。
+```
+
+这四个 case 的目标不是并列的。
+
+它们的关系是：
+
+```text
+Case 1 把红兄弟转换成黑兄弟；
+Case 3 把近侧可借结构调整到远侧，Linux 的颜色交接延至 Case 4；
+Case 4 进行最终旋转并结束；
+Case 2 可能把缺黑向上推进。
+```
+
+------
+
+### 11.3.4\_Case\_1\_兄弟为红\_先转换成黑兄弟
+
+如果：
+
+```text
+rb_is_red(sibling)
+```
+
+说明兄弟 S 是红色。
+
+结构：
+
+```text
+      P(B)
+     /   \
+    N     s(R)
+         /   \
+       Sl(B) Sr(B)
+```
+
+由于红节点不能有红孩子，所以 S 的两个孩子为黑；这里还必须证明它们非空。删除前 N 方向多一个黑色，S 自己为红不贡献黑色，只能靠下方黑孩子补齐路径。因此这两孩子不能只是 NULL。这比“NULL 也算黑”多了一项黑高约束，也是源码直接改近侄父色而不判空的依据。
+
+Case 1 的动作是：
+
+```text
+围绕 parent 左旋；
+sibling 成为局部子树根；
+parent 变成 sibling 的左孩子；
+parent 染红；
+sibling 继承 parent 原来的颜色；
+缺黑位置仍然在 parent 的左侧；
+新的 sibling 变成原来的 Sl。
+```
+
+源码：
+
+```text
+tmp1 = sibling->rb_left;
+parent->rb_right = tmp1;
+sibling->rb_left = parent;
+tmp1 的 parent 改成 parent；
+__rb_rotate_set_parents(parent, sibling, root, RB_RED);
+augment_rotate(parent, sibling);
+sibling = tmp1;
+```
+
+Case 1 不会直接结束。
+
+它只是把局面转换成：
+
+```text
+兄弟为黑的情况。
+```
+
+这样后面就可以进入 Case 2、Case 3 或 Case 4。
+
+从 2-3-4 树视角看，红兄弟表示父节点和兄弟处在一种倾斜编码中，先旋转是为了换一个视角，让真正可借位或可合并的黑兄弟暴露出来。
+
+------
+
+### 11.3.5\_Case\_2\_兄弟为黑且双侄黑\_染色并向上推进
+
+Case 1 处理后，或者一开始兄弟就是黑色。
+
+源码先看远侄：
+
+```c
+tmp1 = sibling->rb_right;
+if (!tmp1 || rb_is_black(tmp1)) {
+	tmp2 = sibling->rb_left;
+	if (!tmp2 || rb_is_black(tmp2)) {
+		Case 2
+	}
+}
+```
+
+左侧删除中：
+
+```text
+tmp1 = Sr，远侄；
+tmp2 = Sl，近侄。
+```
+
+Case 2 条件：
+
+```text
+S 是黑色；
+Sl 是黑色或 NULL；
+Sr 是黑色或 NULL。
+```
+
+结构：
+
+```text
+      (p)
+     /   \
+    N     S(B)
+         /   \
+       Sl(B) Sr(B)
+```
+
+动作：
+
+```text
+S 染红。
+```
+
+这样做的含义是：
+
+```text
+兄弟侧少一个黑色；
+与缺黑侧 N 对齐；
+parent 子树内部黑高恢复一致。
+```
+
+把缺黑侧下方的黑节点数记为 h；兄弟为黑且两侄黑时，兄弟方向原先贡献 h+1。将兄弟染红使它也贡献 h，两侧因此相等。若父原为红，父改黑会给两条路径同时加一，恢复该子树原有的对外贡献；若父原为黑，不能再靠“黑改黑”增加贡献，整棵父子树仍比删除前少一，只有继续上推或到整树根统一降黑高。这解释了为什么相同的兄弟染红动作会有两个不同出口。
+
+但是 parent 这一层可能出现两种情况。
+
+如果 parent 是红色：
+
+```text
+把 parent 染黑；
+缺黑被 parent 的红色补掉；
+修复结束。
+```
+
+如果 parent 是黑色：
+
+```text
+parent 这棵子树整体对外少了一个黑色；
+缺黑向上推进到 parent；
+若它还有父节点则继续循环；若已到黑根，所有路径统一少一黑，直接结束。
+```
+
+源码对应：
+
+```c
+rb_set_parent_color(sibling, parent, RB_RED);
+if (rb_is_red(parent))
+	rb_set_black(parent);
+else {
+	node = parent;
+	parent = rb_parent(node);
+	if (parent)
+		continue;
+}
+break;
+```
+
+这就是删除修复比插入更难的地方：
+
+```text
+插入 Case 1 是红色上推；
+删除 Case 2 是缺黑上推。
+```
+
+------
+
+### 11.3.6\_Case\_3\_近侧可借时先调整结构
+
+Case 3 条件：
+
+```text
+S 是黑色；
+远侄 Sr 是黑色；
+近侄 Sl 是红色。
+```
+
+结构：
+
+```text
+      (p)
+     /   \
+    N     S(B)
+         /   \
+       sl(R) sr(B)
+```
+
+这个结构不能直接用 parent 左旋结束，因为远侄不是红色。
+
+所以先围绕 sibling 右旋：
+
+```text
+Sl 上来；
+S 下去；
+按抽象修复先把可借键调整到外侧；实际颜色稍后统一交接。
+```
+
+下面仅用普通赋值表达改边方向；真实实现保留 WRITE_ONCE，见[唯一修复标题](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.5_缺黑修复的四种转换)：
+
+```text
+tmp1 = tmp2->rb_right;
+sibling->rb_left = tmp1;
+tmp2->rb_right = sibling;
+parent->rb_right = tmp2;
+if (tmp1)
+	rb_set_parent_color(tmp1, sibling, RB_BLACK);
+augment_rotate(sibling, tmp2);
+tmp1 = sibling;
+sibling = tmp2;
+```
+
+这里旋转后：
+
+```text
+sibling 变成原来的 Sl；
+tmp1 变成原来的 S；
+```
+
+然后继续落入 Case 4。
+
+这里要把抽象算法和实际字段分开。常见图先把近侄染黑、旧兄弟染红，再画旋转；Linux 固定实现把这些父色赋值推迟到 Case 4。当前回调现场，近侄仍红，旧兄弟仍黑，近侄的 parent 还可能指回旧兄弟。它只允许依据局部孩子关系维护增强值，不能沿父链任意遍历或宣告全树稳定。Case 4 的 tmp1 因而有两种来历：直接进入时是红远侄，经 Case 3 进入时是旧黑兄弟。两路最后都把它设黑。
+
+Case 3 也不是最终修复。
+
+它的目标是：
+
+```text
+把内侧可借结构交给 Case 4 收尾；这不表示当前字段已经是“黑兄弟、红远侄”。
+```
+
+------
+
+### 11.3.7\_Case\_4\_承接两种入口并完成缺黑修复
+
+直接从远侄检查进入 Case 4 时，条件是：
+
+```text
+S 是黑色；
+远侄 Sr 是红色。
+```
+
+结构：
+
+```text
+      (p)
+     /   \
+    N     S(B)
+         /   \
+      (sl)  sr(R)
+```
+
+动作：
+
+```text
+围绕 parent 左旋；
+S 接替 parent 的位置，并继承 parent 的颜色；
+parent 染黑；
+Sr 染黑；
+缺黑被消除；
+修复结束。
+```
+
+下面仍是改边方向摘要，不是另一份上游函数体：
+
+```text
+tmp2 = sibling->rb_left;
+parent->rb_right = tmp2;
+sibling->rb_left = parent;
+rb_set_parent_color(tmp1, sibling, RB_BLACK);
+if (tmp2)
+	rb_set_parent(tmp2, parent);
+__rb_rotate_set_parents(parent, sibling, root, RB_BLACK);
+augment_rotate(parent, sibling);
+break;
+```
+
+这里必须分开两个入口；tmp2 在 Case 4 中重新取得上移节点的左子树，tmp1 则沿用前一段保存的对象：
+
+| Case 4 的入口 | sibling 指向谁、当前颜色 | tmp1 指向谁、当前颜色 | 本段怎样完成颜色交接 |
+| --- | --- | --- | --- |
+| 远侄本来为红，直接进入 | 原黑兄弟 S | 原红远侄 Sr | 远侄染黑，S 继承父色，旧父变黑 |
+| 经过 Case 3 的内侧旋转 | 原红近侄 Sl，实际仍红 | 原黑兄弟 S，实际仍黑 | tmp1 设置黑色并修正父地址，Sl 继承原父颜色，旧父变黑 |
+
+因此同一条“设置 tmp1 为黑”的语句，可能改变颜色，也可能只保持黑色并改父地址。表中是固定 Linux 实现的中间态，不把教科书两次完整旋转的着色时点硬套进来。
+
+`rb_set_parent_color(tmp1, sibling, RB_BLACK)` 在两条路径都把 tmp1 的父地址和最终黑色写好。
+
+`__rb_rotate_set_parents(parent, sibling, root, RB_BLACK)` 让：
+
+```text
+sibling 继承 parent 原来的颜色；
+parent 成为 sibling 的孩子；
+parent 被设置为黑色。
+```
+
+为什么可以结束？
+
+因为旋转和染色以后：
+
+```text
+缺黑方向补上了黑色；
+兄弟侧也保持黑高；
+局部子树对外黑高恢复到删除前的状态。
+```
+
+对直接进入 Case 4 的情形可以逐条数黑：令 N 子树贡献 h，近侄也贡献 h；红远侄不贡献黑色，其两个子树各贡献 h。父 P 原颜色的贡献记为 p，黑为 1、红为 0。删除后 N 路径只有 p+h，兄弟方向为 p+1+h。旋转后新根 S 继承 p，左边 P 变黑，经过 N 或近侄都是 p+1+h；右边远侄也变黑，两条路径同样是 p+1+h。所有方向一致，而且回到删除前的对外黑高，故不必继续上推。由 Case 3 进入时应先按上一节的实际字段完成两步合并，不能把“远侄已红”当作回调现场的事实。
+
+------
+
+### 11.3.8\_右侧删除与左侧删除的镜像关系
+
+右侧分支是左侧分支的镜像。
+
+条件：
+
+```c
+node == parent->rb_right
+sibling = parent->rb_left
+```
+
+结构：
+
+```text
+      P
+     / \
+    S   N
+   / \
+ Sl  Sr
+```
+
+此时：
+
+```text
+近侄 = Sr
+远侄 = Sl
+```
+
+四个 case 的直接判断及收尾方向镜像如下；经过 Case 3 再进入 Case 4 时，仍须采用上一节的延后颜色交接：
+
+```text
+Case 1：
+	兄弟 S 为红，围绕 parent 右旋。
+
+Case 2：
+	兄弟 S 黑，两个侄子黑，S 染红，缺黑可能上推。
+
+Case 3：
+	兄弟 S 黑，远侄 Sl 黑，近侄 Sr 红，
+	围绕 sibling 左旋。
+
+Case 4：
+	兄弟 S 黑，远侄 Sl 红，
+	围绕 parent 右旋并结束。
+```
+
+阅读右侧源码时，直接把左侧的方向互换：
+
+```text
+left  <-> right
+rb_left <-> rb_right
+left rotate <-> right rotate
+Sl <-> Sr
+```
+
+不要再背一套新的逻辑。
+
+------
+
+### 11.3.9\_删除修复与\_2-3-4\_树借位\_/\_合并的对应关系
+
+删除修复可以从 2-3-4 树角度理解。
+
+```text
+缺黑位置：
+	对应 2-3-4 树中某个下行分支缺少 key，需要修复。
+
+兄弟为黑且双侄黑：
+	兄弟逻辑节点也不可借；
+	只能合并，缺失向父层传播。
+
+兄弟为黑且远侄红：
+	兄弟逻辑节点可借；
+	通过旋转和染色完成借位，修复结束。
+
+兄弟为红：
+	先旋转改变兄弟形态；
+	把问题转换成黑兄弟场景。
+
+近侄红远侄黑：
+	先在兄弟内部调整；
+	把可借 key 调整到远侄方向，再进入最终借位。
+```
+
+这能解释为什么删除 Case 2 可能继续向上，而 Case 4 会结束；父为红可以就地吸收 Case 2 的缺口，到整树根也不再向上。
+
+```text
+Case 2：
+	合并后父层可能少 key，所以向上。
+
+Case 4：
+	借位成功，局部修复完成。
+```
+
+------
+
+### 11.3.10\_删除修复为什么比插入修复更难读
+
+删除修复难读有几个原因。
+
+第一，缺黑不是一个真实节点。
+
+```text
+插入时 node 是真实红节点；
+删除时 node 可能是 NULL，表示缺黑位置。
+```
+
+第二，入口传的是 parent。
+
+```text
+____rb_erase_color(parent, ...)
+```
+
+而不是传“被删节点”。
+
+第三，删除分成结构删除和颜色修复。
+
+如果不理解 `rebalance`，就不知道 `parent` 从哪里来。
+
+第四，case 之间是转换关系。
+
+```text
+Case 1 转成黑兄弟；
+Case 3 调整可借结构，固定实现把父色交接留给 Case 4；
+Case 4 最终结束；
+Case 2 可能向上。
+```
+
+第五，左右镜像全部展开写。
+
+这让源码长度翻倍，也让变量 `tmp1`、`tmp2` 的含义随方向变化。
+
+所以读删除修复时，建议固定一个方向先读。
+
+比如先读：
+
+```text
+node == parent->rb_left
+```
+
+把左侧四个 case 完全理解后，再把方向镜像到右侧。
+
+------
+
+### 11.3.11\_本节小结
+
+删除修复的核心是处理黑高缺失。
+
+Linux 源码用：
+
+```text
+node
+parent
+sibling
+tmp1
+tmp2
+```
+
+表达教材中的：
+
+```text
+x
+parent
+brother
+near nephew
+far nephew
+```
+
+左侧删除四个 case 可以按下述动作记；Case 3 与 Case 4 合起来才是完整旋转和着色，不能把中间态当成稳定树：
+
+```text
+兄弟红：
+	先旋转，转成黑兄弟。
+
+兄弟黑，双侄黑：
+	兄弟染红，缺黑可能向上。
+
+兄弟黑，近侄红，远侄黑：
+	先围绕兄弟调整可借结构，接着在 Case 4 统一完成父色。
+
+兄弟黑，远侄红：
+	围绕 parent 旋转并染色，修复结束。
+```
+
+------
+
+
+### 11.3.12\_用完整模块观察取消请求
+
+上一节解释了修复，现在让两个完整输入把“删除对象”和“回收内存”分开。第一组插入 20、10、30、25，再取消 20：应由数组中原来保存 25 的那个对象接管根，其他对象的 key 不变。第二组插入 20、10、30、25、40，先删 10：黑叶留下缺口，右兄弟有红远侄，可在本层完成修复。
+
+材料为[note_rbtree_erase.c](../../../../labs/kernel/tree_basics/materials/note_rbtree_erase.c)。它与插入模块各自独立构建；数组节点和根仅在 run_case 内使用，无内存申请、外部发布或异步持有者。遇到重复 key、非法删除下标或检查失败就返回错误，没有堆资源需要回收。此处 linked 是我们自己的成员状态，库并不维护这个 bool。
+
+模块外壳与 P26 相同：RB_ROOT 是空根初始化宏，ARRAY_SIZE 取得实际数组元素数；重复键返回 -EEXIST，非法输入或本例检查失败返回 -EINVAL，都是负错误码。SPDX 头注释和 MODULE_LICENSE 属于源码/模块的许可证声明，GPL-2.0 是这里采用的许可证标识，不参与树算法。观察状态的 RB_EMPTY_NODE 宏只比较节点自己的标记，不遍历整树。
+
+| 接口或观察点 | 这里负责什么 | 前提及误用后果 | 版本入口 |
+| --- | --- | --- | --- |
+| rb_link_node / rb_insert_color | 建立每组合法初始树 | 独占树、唯一键、未入树对象；重复挂接会破坏结构 | [接入](../../../../research/source_reading/rbtree/source_explanations/include/linux/rbtree.h.md#1.5_红叶挂接与发布)、[修复](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.3_插入修复的两侧分支) |
+| rb_erase | 摘除指定数组对象并修复 | linked 由本例维护，不能删两次或传错 root | [删除入口](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.6_删除入口与黑色位辅助) |
+| RB_CLEAR_NODE / RB_EMPTY_NODE | 设置/读取节点自己的游离标记 | 只在对象仍存活、已摘除时使用；不查树、不提供并发保护 | [标记实现](../../../../research/source_reading/rbtree/source_explanations/include/linux/rbtree.h.md#1.8_游离标记不等于成员搜索) |
+| rb_first / rb_next | 返回后按序观察幸存对象 | 保持独占与对象存活；P27 解释父链，不能在旋转中间随意调用 | [中序端点与父链推进](../../../../research/source_reading/rbtree/source_explanations/lib/rbtree.c.md#1.7_中序端点与父链推进) |
+| inspect_tree | 查对象地址、数量、顺序、键未改变 | 这是本例的有限检查，不检查任意坏指针、黑高或所有父链 | 本节完整定义 |
+
+```c
+// SPDX-License-Identifier: GPL-2.0
+/* 独占小树：观察真实 rb_erase，所有对象仅在 run_case 内存活。 */
+#include <linux/init.h>
+#include <linux/module.h>
+#include <linux/rbtree.h>
+#include <linux/errno.h>
+
+struct note_item {
+    int key;
+    bool linked;
+    struct rb_node rb;
+};
+
+static int insert_item(struct rb_root *root, struct note_item *item)
+{
+    struct rb_node **link = &root->rb_node;
+    struct rb_node *parent = NULL;
+
+    while (*link) {
+        struct note_item *entry = rb_entry(*link, struct note_item, rb);
+        parent = *link;
+        if (item->key < entry->key)
+            link = &parent->rb_left;
+        else if (item->key > entry->key)
+            link = &parent->rb_right;
+        else
+            return -EEXIST;
+    }
+    rb_link_node(&item->rb, parent, link);
+    rb_insert_color(&item->rb, root);
+    item->linked = true;
+    return 0;
+}
+
+/* 中序观察同时核对原数组对象身份；不是任意坏指针检查器。 */
+static int inspect_tree(const char *name, struct rb_root *root,
+                        struct note_item *items, const int *keys,
+                        unsigned int count, unsigned int expected)
+{
+    bool seen[8] = {false};
+    struct rb_node *node;
+    unsigned int visited = 0, i;
+    int previous = 0;
+    bool first = true;
+
+    for (node = rb_first(root); node; node = rb_next(node)) {
+        struct note_item *item;
+        if (++visited > count)
+            return -EINVAL;
+        for (i = 0; i < count && node != &items[i].rb; ++i) {}
+        if (i == count || seen[i] || !items[i].linked)
+            return -EINVAL;
+        seen[i] = true;
+        item = &items[i];
+        if (!first && item->key <= previous)
+            return -EINVAL;
+        first = false;
+        previous = item->key;
+        pr_info("erase %s live[%u]=%d color=%c\n", name, i, item->key,
+                (node->__rb_parent_color & 1UL) ? 'B' : 'R');
+    }
+    for (i = 0; i < count; ++i)
+        if (seen[i] != items[i].linked || items[i].key != keys[i])
+            return -EINVAL;
+    return visited == expected ? 0 : -EINVAL;
+}
+
+static int run_case(const char *name, const int *keys, const unsigned int *order,
+                    unsigned int count)
+{
+    struct note_item items[8] = {0};
+    struct rb_root root = RB_ROOT;
+    unsigned int i;
+    int error;
+
+    if (!count || count > ARRAY_SIZE(items))
+        return -EINVAL;
+    for (i = 0; i < count; ++i) {
+        items[i].key = keys[i];
+        RB_CLEAR_NODE(&items[i].rb);
+        error = insert_item(&root, &items[i]);
+        if (error)
+            return error;
+    }
+    error = inspect_tree(name, &root, items, keys, count, count);
+    if (error)
+        return error;
+    for (i = 0; i < count; ++i) {
+        struct note_item *victim;
+        bool empty_after_erase;
+        if (order[i] >= count || !items[order[i]].linked)
+            return -EINVAL;
+        victim = &items[order[i]];
+        rb_erase(&victim->rb, &root);
+        /* 本例对象仍存活，先观察删除并不自动设置游离标记。 */
+        empty_after_erase = RB_EMPTY_NODE(&victim->rb);
+        victim->linked = false;
+        RB_CLEAR_NODE(&victim->rb);
+        pr_info("erase %s removed=%d empty_before_clear=%d empty_after_clear=%d\n",
+                name, victim->key, empty_after_erase, RB_EMPTY_NODE(&victim->rb));
+        error = inspect_tree(name, &root, items, keys, count, count - i - 1);
+        if (error)
+            return error;
+    }
+    /* 无堆分配、外部发布或回调；成功和失败都只结束这个私有观察。 */
+    return root.rb_node ? -EINVAL : 0;
+}
+
+static int __init note_init(void)
+{
+    static const int transplant[] = {20, 10, 30, 25};
+    static const unsigned int transplant_order[] = {0, 1, 2, 3};
+    static const int borrow[] = {20, 10, 30, 25, 40};
+    static const unsigned int borrow_order[] = {1, 0, 2, 3, 4};
+    int error;
+
+    error = run_case("transplant", transplant, transplant_order,
+                     ARRAY_SIZE(transplant));
+    if (error)
+        return error;
+    return run_case("borrow", borrow, borrow_order, ARRAY_SIZE(borrow));
+}
+
+static void __exit note_exit(void)
+{
+    pr_info("erase observation unloaded\n");
+}
+module_init(note_init);
+module_exit(note_exit);
+MODULE_LICENSE("GPL");
+MODULE_DESCRIPTION("私有红黑树删除与对象身份观察");
+```
+
+先预测再运行。第一组删 20 之后，中序数组身份应为 [1]=10、[3]=25、[2]=30，25 接根；被删的 [0] 仍保留 key=20，只是不再可达。删除后、清标记前的 empty_before_clear 预期为 0，清标记后为 1：rb_erase 没有替调用者写“节点地址等于打包字段”的游离标记。最后删空树时，不需要制造一个额外“缺黑根”。第二组首次删除后根应为 30，20 和 40 为黑，25 为红；可依据四类修复解释，而不是只比较打印顺序。
+
+先在 Linux 环境的仓库根目录构建；Makefile 会一并构建同目录登记的模块，本节只部署和加载 note_rbtree_erase。
+
+```bash
+# 在准备好目标 ARM 构建树与交叉工具链的 Linux 环境运行。
+# KERNEL_BUILD 是与目标运行内核及配置匹配、已准备好的构建目录。
+: "${KERNEL_BUILD:?请先设置目标内核构建目录}"
+: "${CROSS_COMPILE:?请先设置目标交叉工具链前缀}"
+cd labs/kernel/tree_basics/materials
+make -C "$KERNEL_BUILD" M="$PWD" ARCH=arm CROSS_COMPILE="$CROSS_COMPILE" modules
+```
+
+两个变量检查防止误用未设置的构建目录和编译前缀。cd 进入模块源码目录，`-C` 选择内核构建树，`M="$PWD"` 指定外部模块目录。将 ko 复制到版本与配置匹配的 ARM 目标，再加载：
+
+```bash
+sudo insmod ./note_rbtree_erase.ko
+```
+
+只有加载成功，才按本章预期核对两个分组的完整日志；系统其他活动可能把日志推离尾部，需要时增加保留行数。
+
+```bash
+sudo dmesg | tail -n 100
+```
+
+观察结束后卸载。初始化失败时模块没有成功驻留，不能把缺少卸载对象当成树删除错误。
+
+```bash
+sudo rmmod note_rbtree_erase
+```
+
+上段是操作步骤，前段是预期现象。历史 ARM 语法检查与宿主算法核对的范围见[源码基线记录](../../../../research/source_reading/linux/SOURCE_BASELINE.md)，不等同于目标 Kbuild、MODPOST、装卸或真实日志；本章不把预期现象写成已上板结果。宿主模型将打包父色的整型改用 uintptr_t 以适配 Windows LLP64，仅检查串行算法；不能拿它证明真实内核 ABI、RCU 或 SMP。部署的版本与配置核对沿用[P26 模块前提](P26_Linux红叶接入与插入修复.md#26.3.15_在内核模块中观察五组插入)。
+
+### 11.3.13\_沿同一个对象做三道练习
+
+1. 第一组把删除顺序改为先 25、再 20。先画每次删前颜色和后继地址，再预测第二次是否需要 D3。检查每个对象的 key 始终不变，不能用中序键序列掩盖身份丢失。
+2. 暂时去掉删除后的 RB_CLEAR_NODE，只保留 linked=false，观察两个标记为什么不同。恢复之后，再把同一删除下标重复一次：本例应由 linked 检查返回错误，不要绕过它实际执行重复 rb_erase。
+3. 只保留一个键，再删它。预测 root、rebalance 的含义和最终日志，解释为什么“删的是黑节点”不足以推出一定进入颜色循环。随后改成两个键，预测红孩子如何继承黑色。
+
+第一题的起点仍是原合法树：先删红 25 不减黑高，之后删 20 的直接后继 30 原为黑且无孩子，缺口在移位后的 30.right。第三题分别检验空树退出与红孩子补位。完成这些推演后，下一篇 P27 再追问怎样找到“下一个仍在树里的对象”，以及为什么后序 safe 不能任意夹入会重排结构的删除。
+
+## 11.4\_本章小结
+
+本章补齐了 Linux rbtree 的结构摘除与缺黑修复路径。
+
+删除路径要记成两段：
+
+```text
+rb_erase()
+	↓
+__rb_erase_augmented()
+	结构删除，返回 rebalance
+	↓
+____rb_erase_color()
+	如果 rebalance 非 NULL，修复黑高缺失
+```
+
+删除修复四个 case 要记成转换关系：
+
+```text
+兄弟红：
+	先旋转，转成黑兄弟。
+
+兄弟黑，双侄黑：
+	兄弟染红，缺黑可能向上。
+
+兄弟黑，近侄红：
+	先旋转兄弟调整可借结构；父色留到下一步统一收尾。
+
+兄弟黑，远侄红：
+	旋转 parent 并染色，修复结束。
+```
+
+现在已经能区分谁退出、谁接管位置以及哪个父槽需要修复。下一篇进入[P27 有序遍历与整树销毁](P27_Linux有序遍历与整树销毁.md#27.1_从一次取消走到整轮处理)，检查保存下一地址究竟允许哪些修改。
