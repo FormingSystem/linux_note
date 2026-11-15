@@ -1,0 +1,92 @@
+{
+  "repository": "https://github.com/rockchip-linux/u-boot.git",
+  "observed_sdk_remote": "ssh://git@www.rockchip.com.cn/linux/android/rk/u-boot",
+  "commit": "da258a0dff9554c63ff375eab6e146aecdcaa06b",
+  "description": "Selected unmodified source evidence; not a complete build tree. No binary firmware is redistributed.",
+  "files": [
+    {
+      "path": "configs/rk3566.config",
+      "bytes": 79,
+      "sha256": "e25ea1945b2bc9fb37c271bcc941c9eac12112a565c6e4d537a6d86d46a5082e",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "configs/rk3568_defconfig",
+      "bytes": 5713,
+      "sha256": "ae6f2028e9f900226644d2d2b6d1f1138ac3801e869fae5866179abe4f66f940",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "make.sh",
+      "bytes": 21097,
+      "sha256": "3437ead2ef7e7a1b275477c03776f37d2ef19324b2faa3fe68d9a0ea9e5fa9ec",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "scripts/fit.sh",
+      "bytes": 629,
+      "sha256": "36fc822da0a3d426e396c553dd699dafb2f6aae6c23780262b3e381c427a1e14",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "scripts/fit-core.sh",
+      "bytes": 19539,
+      "sha256": "c0616d4e05cd4595e33bf0bbf89bce454bcf3e0f11d085ecacb96ff5323ece51",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "scripts/spl.sh",
+      "bytes": 2195,
+      "sha256": "e195e31080bb6efac6655c9effcfa31ec28f7a2dc6a60d976b86a96ea58eabd0",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-rockchip/make_fit_atf.sh",
+      "bytes": 304,
+      "sha256": "d1bcbffb8882fcdd59e09cc767c8e092c8444f6a0972f0ce1b7c004d74a6b55a",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-rockchip/fit_nodes.sh",
+      "bytes": 8274,
+      "sha256": "5e80de489fc37941b629d36b11097bd9c3014cf50aa187b3fd16b8a155692a3c",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-rockchip/fit_args.sh",
+      "bytes": 4500,
+      "sha256": "2165f22f7faec5c5339897953c92c44f122e9b5b8c2db12f782fbf005d904b5b",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-rockchip/decode_bl31.py",
+      "bytes": 1386,
+      "sha256": "d2caf1f9469acde1ac99aad8b5e90a0d94a84c383ff0707212a9866e7be23e19",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "include/configs/rk3568_common.h",
+      "bytes": 2570,
+      "sha256": "fca459496f428ae742e17481dae638d8efa08a63c7094c5e7493b7a5c6bd0401",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "common/spl/spl_atf.c",
+      "bytes": 6206,
+      "sha256": "990ea5ca3423809dce87861545c64411b819d56817f59ed09c39e16d10c73c45",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "common/spl/spl_fit.c",
+      "bytes": 22895,
+      "sha256": "57f19a8cb260887417e5e23a1d7c676131b48ba49026503fa9441e46a209d21a",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "common/spl/spl.c",
+      "bytes": 18618,
+      "sha256": "609b7eb22711b6c225eb2312a6a84ace9c31cb2561020c38594eb2327d6a815c",
+      "working_tree_matches_head": true
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "repository": "https://github.com/rockchip-linux/rkbin.git",
+  "observed_sdk_remote": "ssh://git@www.rockchip.com.cn/linux/rk/rkbin",
+  "commit": "a372496bfc133839ab9d940d1f577dd0b89a3fc8",
+  "description": "Selected unmodified source evidence; not a complete build tree. No binary firmware is redistributed.",
+  "files": [
+    {
+      "path": "RKBOOT/RK3566MINIALL.ini",
+      "bytes": 438,
+      "sha256": "636b52ddb8d74202024111a8b8021d62fc1730d5ad0469e80c1b966ef76db4aa",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "RKTRUST/RK3568TRUST.ini",
+      "bytes": 234,
+      "sha256": "d5974fffc36d815e65b3fddc29a9ac6376c6320d0b7ae799a93a5b1a1a2f749a",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "README",
+      "bytes": 1849,
+      "sha256": "aa5d6a0309601421743f10e6567349a7847d4871441c0fbca0e281e37e07baa0",
+      "working_tree_matches_head": true
+    }
+  ]
+}

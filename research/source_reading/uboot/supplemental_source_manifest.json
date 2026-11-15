@@ -1,0 +1,303 @@
+{
+  "repository": "https://github.com/u-boot/u-boot.git",
+  "tag": "v2022.10",
+  "commit": "4debc57a3da6c3f4d3f89a637e99206f4cea0a96",
+  "verified_on": "2026-11-15",
+  "scope": "补充上游证据原件，路径相对于 upstream/v2022.10；非整个源码目录清单。",
+  "files": [
+    {
+      "path": "arch/arm/cpu/armv7/lowlevel_init.S",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/arch/arm/cpu/armv7/lowlevel_init.S",
+      "sha256": "f289d8c2897ad6a7520b6f5cd98e6ea92bde687507cd297afe5c47bb01b4cffc",
+      "bytes": 1524,
+      "exact_match": true
+    },
+    {
+      "path": "arch/arm/include/asm/armv8/mmu.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/arch/arm/include/asm/armv8/mmu.h",
+      "sha256": "688358f464905536f5ec9109fefd832d729618d7cd82392c5ce1828e87be1f83",
+      "bytes": 3567,
+      "exact_match": true
+    },
+    {
+      "path": "arch/arm/include/asm/system.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/arch/arm/include/asm/system.h",
+      "sha256": "cf243df0fd804ecfa7da322693d7916db52b1bb38cd9919f50b57107618a4b53",
+      "bytes": 21589,
+      "exact_match": true
+    },
+    {
+      "path": "arch/arm/lib/asm-offsets.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/arch/arm/lib/asm-offsets.c",
+      "sha256": "e0379ceaed1eb1e78621d5343c5d0781a85ce47833d58dcc261d1ac004e17b03",
+      "bytes": 5147,
+      "exact_match": true
+    },
+    {
+      "path": "arch/arm/lib/spl.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/arch/arm/lib/spl.c",
+      "sha256": "3a90b545e24aeee0b542e32a84c9f828f9330705381a3b84913193caad13b1af",
+      "bytes": 2610,
+      "exact_match": true
+    },
+    {
+      "path": "board/emulation/qemu-arm/qemu-arm.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/board/emulation/qemu-arm/qemu-arm.c",
+      "sha256": "5f1b59f6763db9707494f3db04f7a72a77bbf154bedff513b1bc5de15a8d7135",
+      "bytes": 3404,
+      "exact_match": true
+    },
+    {
+      "path": "cmd/help.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/cmd/help.c",
+      "sha256": "db5433813ae90148351e661191aebb1245a844cb30b4af89f98769f799d7d881",
+      "bytes": 996,
+      "exact_match": true
+    },
+    {
+      "path": "cmd/mmc.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/cmd/mmc.c",
+      "sha256": "b9094628c3f68b8822ab128891976d6b5ff96dd9933ee0e3a978106df04022e2",
+      "bytes": 30973,
+      "exact_match": true
+    },
+    {
+      "path": "cmd/net.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/cmd/net.c",
+      "sha256": "32a8e8228845a59784d1a174bf37c71bafbfa6fe9a4ffad78875ce8c97a016d4",
+      "bytes": 12765,
+      "exact_match": true
+    },
+    {
+      "path": "common/Kconfig",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/common/Kconfig",
+      "sha256": "d78775f862ffbdf650aeff5d6d7c56dffcb7a263cebd25351447312a3aee2ae1",
+      "bytes": 32029,
+      "exact_match": true
+    },
+    {
+      "path": "common/console.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/common/console.c",
+      "sha256": "7fdb17d7d13bac2306dca899c6f4882082f558bf582c1fb7aa2d6b229e210efa",
+      "bytes": 24618,
+      "exact_match": true
+    },
+    {
+      "path": "doc/develop/commands.rst",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/doc/develop/commands.rst",
+      "sha256": "95f620a51a8a2fc477780b39660c167d0b379caac447e310f0994a858e3e4a0c",
+      "bytes": 6237,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/device-remove.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/device-remove.c",
+      "sha256": "987e882028bd8ab11d700424c00e203a752b85566ce6c8eaaca9fcbf29a95670",
+      "bytes": 6152,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/device.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/device.c",
+      "sha256": "442952e06c14fca38e2d3b9596af8f618c618266d2ad1c258ee5375add6b4670",
+      "bytes": 27217,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/lists.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/lists.c",
+      "sha256": "46a737af6fda1098a5a8995a2e3c75b7550b7390c31b2f4c4a3122603be01b28",
+      "bytes": 6742,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/read.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/read.c",
+      "sha256": "50efe3b5689e3a4956cc1099aef4a075691139eb0a28b9aa0924dc9bf42c1d73",
+      "bytes": 10057,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/root.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/root.c",
+      "sha256": "a4e11015fb479db5ab00f652bb340ad29ba741fa0058b2caaf61856e07de8968",
+      "bytes": 11932,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/core/uclass.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/core/uclass.c",
+      "sha256": "92dc1a9e13284c6368b64d08b22b841cbc5c4e6594814f749ab0683fdfdf6030",
+      "bytes": 15519,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/mmc/mmc-uclass.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/mmc/mmc-uclass.c",
+      "sha256": "2f5e7cfc8a728a1b4a7be099ec64de872628ef3650a4f2c2318b02f22c4b26e0",
+      "bytes": 11850,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/mmc/mmc.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/mmc/mmc.c",
+      "sha256": "25d2baf54a035a2b7ed0310f0fdee3ba83fdde25e1aa88ffd439a1aa3f66f1aa",
+      "bytes": 72432,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/serial/Kconfig",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/serial/Kconfig",
+      "sha256": "9c7b4fb86aa47be066319450f2b40597a7f2f642a1e680ff72acb6af5d37fd5e",
+      "bytes": 35286,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/serial/Makefile",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/serial/Makefile",
+      "sha256": "a0150f9b83350e6e1a1b63ab3d29c3bb41ef6e013a4ea779171ba4c8e9d5a94c",
+      "bytes": 2813,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/serial/serial-uclass.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/serial/serial-uclass.c",
+      "sha256": "660c91d52ac145b4eb0ec05ce39269ff0174298044e8493d4c4ffa77fcfd59e0",
+      "bytes": 11545,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/serial/serial.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/serial/serial.c",
+      "sha256": "f2161274a5f7fbe62bf21efe9004dc0b349e48998238e578ce19ebbc785c53a4",
+      "bytes": 14507,
+      "exact_match": true
+    },
+    {
+      "path": "drivers/serial/serial_mxc.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/drivers/serial/serial_mxc.c",
+      "sha256": "7d0f357b86fa2a1909c992abc228359577e9559141a636df3a429d777f113470",
+      "bytes": 11496,
+      "exact_match": true
+    },
+    {
+      "path": "env/common.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/env/common.c",
+      "sha256": "07a2bb176ee70b488a06b951d015a70ef628239edff9440ba8e0f257a8ea0bb8",
+      "bytes": 12067,
+      "exact_match": true
+    },
+    {
+      "path": "env/env.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/env/env.c",
+      "sha256": "997cdef45b1606501c09b242856be3c1fab7ed185dd05b3ff98d6a614d1fbfff",
+      "bytes": 9119,
+      "exact_match": true
+    },
+    {
+      "path": "fs/fs.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/fs/fs.c",
+      "sha256": "65186066af99287df6f54735fd23e6e7bd1e3882b5ef855311068fffe7ad27d8",
+      "bytes": 20897,
+      "exact_match": true
+    },
+    {
+      "path": "include/dm/device-internal.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/dm/device-internal.h",
+      "sha256": "ccec357c69fd31c20ed5ab7b2abeaa6074c96af9946af16860abcd90b492550f",
+      "bytes": 14151,
+      "exact_match": true
+    },
+    {
+      "path": "include/dm/device.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/dm/device.h",
+      "sha256": "3eaa8c882ef0307e1e66e43e5e1c405c80ae5263c90dcae5cc3f9beb8f25dbc3",
+      "bytes": 34428,
+      "exact_match": true
+    },
+    {
+      "path": "include/dm/platform_data/serial_mxc.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/dm/platform_data/serial_mxc.h",
+      "sha256": "3507b9adbdde700e66304b5083c448ad83f54d04aae531da3e35149c49a598d5",
+      "bytes": 288,
+      "exact_match": true
+    },
+    {
+      "path": "include/dm/read.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/dm/read.h",
+      "sha256": "ac52ea7047c209dc28fdeb62c43470d8a7109439fdc8252e434c51a3af8a7941",
+      "bytes": 36124,
+      "exact_match": true
+    },
+    {
+      "path": "include/dm/uclass.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/dm/uclass.h",
+      "sha256": "ef580c7961e203fcb29193151c6a3a53c5a5e12a6e3281968b518ab68ed6c135",
+      "bytes": 17261,
+      "exact_match": true
+    },
+    {
+      "path": "include/env.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/env.h",
+      "sha256": "e235620b91c4ee9f860d9c15654f3814e3ed2fd685fe3d431b4981836cc5bdd0",
+      "bytes": 11087,
+      "exact_match": true
+    },
+    {
+      "path": "include/env_default.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/env_default.h",
+      "sha256": "78f373821f80b744d76a5a0ff7a88b21aa0701d4e9799db9b1d367ed6617ec79",
+      "bytes": 3572,
+      "exact_match": true
+    },
+    {
+      "path": "include/serial.h",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/include/serial.h",
+      "sha256": "f134dc83fb185564acff173d7444dacd8171a42c5ce8640784d20f92d51718b3",
+      "bytes": 10351,
+      "exact_match": true
+    },
+    {
+      "path": "lib/hashtable.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/lib/hashtable.c",
+      "sha256": "70b53857ff03be5f951ebb7fcc0df6be62f280d61b753cc3b378b26f99daaec8",
+      "bytes": 25651,
+      "exact_match": true
+    },
+    {
+      "path": "net/arp.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/net/arp.c",
+      "sha256": "0a9cc8ffa2f327cdbe73bfb7542f52050c602fc4d8d843c651085cd5f69c01e2",
+      "bytes": 6140,
+      "exact_match": true
+    },
+    {
+      "path": "net/eth-uclass.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/net/eth-uclass.c",
+      "sha256": "039cf680a646c01323160b4b486201b0bec857473c9ff820326fd059c5091d02",
+      "bytes": 14288,
+      "exact_match": true
+    },
+    {
+      "path": "net/net.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/net/net.c",
+      "sha256": "ce27c0fe2c1756a588f2b89a77fd487983d0dc2e0978cbf49fd4aabcee4c9a1f",
+      "bytes": 37503,
+      "exact_match": true
+    },
+    {
+      "path": "net/tftp.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/net/tftp.c",
+      "sha256": "294d0f0ad0fcc2de2e9fadc6f830aff02aec72e0d9fbafb8ad52012c5ba6ef9c",
+      "bytes": 22818,
+      "exact_match": true
+    },
+    {
+      "path": "scripts/dtc/libfdt/fdt_rw.c",
+      "url": "https://raw.githubusercontent.com/u-boot/u-boot/4debc57a3da6c3f4d3f89a637e99206f4cea0a96/scripts/dtc/libfdt/fdt_rw.c",
+      "sha256": "84fc8952d9bcadf5e0e7de475172c34301f6cc896929a8745f0e2bb77c978432",
+      "bytes": 11899,
+      "exact_match": true
+    }
+  ]
+}

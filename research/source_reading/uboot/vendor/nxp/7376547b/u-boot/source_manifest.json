@@ -1,0 +1,56 @@
+{
+  "repository": "https://github.com/nxp-imx/uboot-imx.git",
+  "commit": "7376547b9e424b2d0f42dfe96394168c781ca297",
+  "version": "2022.04",
+  "description": "Selected unmodified source evidence; generated configuration in the inspected tree was stale and is not included. This is not a complete build tree.",
+  "files": [
+    {
+      "path": "configs/mx6ull_14x14_evk_defconfig",
+      "bytes": 2633,
+      "sha256": "6e2241b68e83fc5639f18157c664e33f0241ac7ec20d1f65c380773b56c9b733",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "board/freescale/mx6ullevk/Kconfig",
+      "bytes": 293,
+      "sha256": "7fac3764a6bc2cd097b233b7d996105174f8c55e143e8b06624b302e08c4636a",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "board/freescale/mx6ullevk/imximage.cfg",
+      "bytes": 2879,
+      "sha256": "4969775200260834b938b1d0a808ef200e8ee28d77caa9f55a3d98544f97fdba",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-imx/Makefile",
+      "bytes": 9196,
+      "sha256": "ce9519e70fb9257e3c9bd72d9a6f50f12d6c02d8bc7069a0a6d15dd4dc7b3747",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "arch/arm/mach-imx/Kconfig",
+      "bytes": 11780,
+      "sha256": "667c6716738797ccb78b78ba27fed00a29fa31bce3cb5399188831a5eff14ac1",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "common/spl/Kconfig",
+      "bytes": 57057,
+      "sha256": "4d8a621f1334e7a3c9632334c56815c39d650639fa972bd23301b8cc877956f0",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "Makefile",
+      "bytes": 82979,
+      "sha256": "e6bd4f937698e7fc3cc47e9fe00e36be901665e34dfd950a5aaae9ae0368aa38",
+      "working_tree_matches_head": true
+    },
+    {
+      "path": "tools/imximage.c",
+      "bytes": 27827,
+      "sha256": "38dc8b59b974f3a0f6668c8483b3dea6b0d7384fb72de546e4358d5d3d64158e",
+      "working_tree_matches_head": true
+    }
+  ]
+}
