@@ -4,24 +4,65 @@
     "type": "split",
     "children": [
       {
-        "id": "7d67ed7c95972bb7",
+        "id": "2eb7bd1ef6e920c7",
         "type": "tabs",
         "children": [
           {
-            "id": "9a993b61119d3d61",
+            "id": "c3bf3980e4dacba7",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "kernel/running-linux_kernel_P01/P02_Linux内核中常用的数据结构和算法.md",
+                "file": "knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P06_Tree_RCU_读侧执行模型与配置差异.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "P02_Linux内核中常用的数据结构和算法"
+              "title": "P06_Tree_RCU_读侧执行模型与配置差异"
+            }
+          },
+          {
+            "id": "13a01d84fc0b1a8d",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "README.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "README"
+            }
+          },
+          {
+            "id": "9d9e278db59e8146",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P06_Tree_RCU_读侧执行模型与配置差异.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "P06_Tree_RCU_读侧执行模型与配置差异"
+            }
+          },
+          {
+            "id": "87836f2954beecb1",
+            "type": "leaf",
+            "state": {
+              "type": "release-notes",
+              "state": {
+                "currentVersion": "1.14.4"
+              },
+              "icon": "lucide-book-up",
+              "title": "版本说明 1.14.4"
             }
           }
-        ]
+        ],
+        "currentTab": 3
       }
     ],
     "direction": "vertical"
@@ -41,7 +82,9 @@
               "type": "file-explorer",
               "state": {
                 "sortOrder": "alphabetical",
-                "autoReveal": false
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
               },
               "icon": "lucide-folder-closed",
               "title": "文件列表"
@@ -78,7 +121,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 278.5
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "4d8e55985b4496b6",
@@ -94,7 +138,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "appendix/kernel_model/Linux_kenel_组成/linux内核概貌.md",
+                "file": "knowledge/kernel/architecture/kernel_composition/linux内核概貌.md",
                 "collapseAll": true,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -156,13 +200,12 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "kernel/running-linux_kernel_P01/P02_Linux内核中常用的数据结构和算法.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
               },
               "icon": "lucide-list",
-              "title": "P02_Linux内核中常用的数据结构和算法 的大纲"
+              "title": "大纲"
             }
           }
         ],
@@ -186,46 +229,33 @@
       "pdf-plus:PDF++: Toggle auto-paste": false
     }
   },
-  "active": "9a993b61119d3d61",
+  "active": "87836f2954beecb1",
   "lastOpenFiles": [
-    "AI_application/gemini_ask_method.md",
-    "AI_application/Untitled.md",
-    "AI_application",
-    "Untitled Folder",
-    "appendix/kernel_data_structure/单链表_Linked_List.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第4部分：内核实战与应用/第7章_内核模块实战指南.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第3部分：高级进阶与性能调优/第5章_动态伸缩的rhashtable：无感扩容的艺术.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第4部分：内核实战与应用/第6章_哈希表在内核子系统中的影子（深度拆解篇）.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/临时大纲.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第4部分：内核实战与应用",
-    "appendix/kernel_source/include/linux/rhashtable-types.h.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第3部分：高级进阶与性能调优",
+    "atlas/maps/knowledge_review_map.md",
+    "research/source_reading/lockdep/source_explanations/P04_Linux_6.12_Lockdep查询注解与配置源码实现.md",
+    "research/source_reading/lockdep/source_explanations/P03_Linux_6.12_Lockdep依赖图与规则引擎源码实现.md",
+    "research/source_reading/lockdep/source_explanations/P02_Linux_6.12_Lockdep取得释放与持锁账本源码实现.md",
+    "research/source_reading/lockdep/source_explanations/P01_Linux_6.12_Lockdep身份与锁类源码实现.md",
     "README.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第3部分：高级进阶与性能调优/第4章_并发保护与RCU机制：多核下的读写博弈.md",
-    "appendix/kernel_source/include/linux/hash.h.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第2部分：Linux 内核 5.10 核心实现/第3章_算法之魂：哈希函数与位运算优化.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第2部分：Linux 内核 5.10 核心实现/第2章_内核基石：hlist非对称链表.md",
-    "appendix/kernel_source/include/linux/hashtable.h.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第2部分：Linux 内核 5.10 核心实现/第2章_内核基石：hlist 非对称链表.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第二部分：Linux 内核 5.10 核心实现/第3章：算法之魂：哈希函数与位运算优化.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第二部分：Linux 内核 5.10 核心实现/Untitled.md",
-    "工具配置_mm.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第二部分：Linux 内核 5.10 核心实现/第 2 章 内核基石：hlist 非对称链表.md",
-    "appendix/kernel_model/并发与竞争简介/第2篇_可见性与顺序/第11章_等待—唤醒写法：电平边沿与“锁内判断、醒后重检”.md",
-    "appendix/kernel_model/并发与竞争简介/第2篇_可见性与顺序/第10章_CPU↔设备 IO 顺序：_relaxed、mbrmbwmb与“确认点”.md",
-    "appendix/kernel_model/并发与竞争简介/第2篇_可见性与顺序/第9章_CPU↔CPU 可见性与顺序：READWRITE_ONCE 与发布-获取语义.md",
-    "驱动_mm.md",
-    "内核_mm.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第1部分：数据结构理论基础/第1章_哈希表核心原理：空间与时间的终极博弈.md",
-    "appendix/kernel_source/include/linux/types.h.md",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第2部分：Linux 内核 5.10 核心实现",
-    "appendix/kernel_data_structure/哈希表_Hash_Table/第1部分：数据结构理论基础",
-    "appendix/kernel_data_structure/哈希表_Hash_Table",
-    "appendix/kernel_data_structure/Untitled Folder",
-    "appendix/kernel_model/并发与竞争简介/第3篇_子模块详解",
-    "appendix/kernel_model/并发与竞争简介/第2篇_可见性与顺序",
-    "images/kernel/linux内核深度解析/boot_jump_linux函数.png",
-    "images/kernel/running_linux_kernel_P01/linux_kernel_component_archtecture.png",
-    "images/kernel/nxp/kernel_config_cross_compiler_for_makefile.png"
+    "knowledge/kernel/synchronization_and_asynchrony/synchronization/rcu/P06_Tree_RCU_读侧执行模型与配置差异.md",
+    "engineering/driver_development/gpio/GPIO_调试迁移与工程模板.md",
+    "knowledge/kernel/data_structures/哈希表_Hash_Table/P02_Linux_内核_5.10_核心实现/P02_内核基石_hlist非对称链表.md",
+    "knowledge/kernel/drivers/character_device/P12_常见故障与排查.md",
+    "knowledge/kernel/drivers/character_device/P11_构建运行与验证.md",
+    "knowledge/kernel/drivers/character_device/P10_字符设备驱动模板.md",
+    "knowledge/kernel/subsystems/vfs/P03_VFS_状态与对象拓扑.md",
+    "knowledge/kernel/subsystems/vfs/大纲.md",
+    "knowledge/kernel/subsystems/vfs/P01_为什么需要_VFS.md",
+    "atlas/roadmaps/linux_io_driver_subsystems.md",
+    "research/investigations/device_model/legacy_设备模型34章原始总稿.md",
+    "knowledge/kernel/device_model/设备模型简介.md",
+    "knowledge/kernel/device_model/P16_API调试与选择边界.md",
+    "knowledge/kernel/device_model/P15_复合设备_MFD与Component.md",
+    "knowledge/kernel/device_model/P14_热插拔与模块生命周期.md",
+    "knowledge/kernel/device_model/P13_device_link与电源管理.md",
+    "knowledge/kernel/device_model/P12_devres资源事务.md",
+    "assets/images/kernel/linux内核深度解析/boot_jump_linux函数.png",
+    "assets/images/kernel/running_linux_kernel_P01/linux_kernel_component_archtecture.png",
+    "assets/images/kernel/nxp/kernel_config_cross_compiler_for_makefile.png"
   ]
 }
