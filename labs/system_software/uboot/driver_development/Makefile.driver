@@ -1,0 +1,5 @@
+
+# 该实验只在 proper 构建；不能由主阶段配置推断 SPL 也具备驱动。
+ifndef CONFIG_SPL_BUILD
+obj-$(CONFIG_NOTE_COUNTER) += note_counter.o
+endif

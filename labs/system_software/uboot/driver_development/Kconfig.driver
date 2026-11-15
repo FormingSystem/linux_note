@@ -1,0 +1,7 @@
+
+config NOTE_COUNTER
+	bool "Tutorial counter driver"
+	depends on SANDBOX && DM && OF_CONTROL && MISC
+	help
+	  Build the linux-note software counter for sandbox only.
+	  This teaches driver binding and probing without MMIO.

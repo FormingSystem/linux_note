@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: GPL-2.0+
+/* 纯软件教学节点，不承诺真实硬件寄存器与上游 binding。 */
+/ {
+    note-counter {
+        compatible = "linux-note,note-counter";
+        start-value = <7>;
+        status = "okay";
+    };
+};
