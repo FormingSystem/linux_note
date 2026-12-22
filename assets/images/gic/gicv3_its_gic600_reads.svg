@@ -10,15 +10,15 @@
 <rect x="19" y="16" width="174" height="65" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
 <text x="106" y="42.5" text-anchor="middle" fill="#a34d07" font-weight="700">发起访问的 PE</text>
 <text x="106" y="66.5" text-anchor="middle" fill="#16324f">执行侧软件</text>
-<path d="M106 81 L106 735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M106 81 V140 M106 164 V735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
 <rect x="215" y="16" width="174" height="65" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
 <text x="302" y="42.5" text-anchor="middle" fill="#175d9e" font-weight="700">Distributor</text>
 <text x="302" y="66.5" text-anchor="middle" fill="#16324f">编程从接口与控制页</text>
-<path d="M302 81 L302 735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M302 81 V140 M302 164 V735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
 <rect x="411" y="16" width="174" height="65" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
 <text x="498" y="42.5" text-anchor="middle" fill="#087465" font-weight="700">PPI block</text>
 <text x="498" y="66.5" text-anchor="middle" fill="#16324f">逐 PE 私有配置</text>
-<path d="M498 81 L498 735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<path d="M498 81 V402 M498 426 V595 M498 619 V639 M498 663 V735" fill="none" stroke="#52677d" stroke-width="1.15" stroke-linejoin="round" stroke-dasharray="4 6"/>
 <rect x="607" y="16" width="174" height="65" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
 <text x="694" y="42.5" text-anchor="middle" fill="#6a47a0" font-weight="700">选定的 ITS</text>
 <text x="694" y="66.5" text-anchor="middle" fill="#16324f">命令消费进度</text>
