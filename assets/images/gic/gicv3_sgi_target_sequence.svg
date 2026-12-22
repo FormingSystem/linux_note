@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="854" height="604" viewBox="0 0 854 604" role="img" aria-labelledby="title desc">
 <title id="title">PE0 只发一次 SGI 5，后续哪个 PE 在操作控制器</title>
-<desc id="desc">本例没有新的同号请求。第 5～6 步表示一次确认及其效果，第 8～9 步均未向 PE0 返回工作结果。。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
+<desc id="desc">本例没有新的同号请求。第 5～6 步表示一次确认及其效果，第 8～9 步均未向 PE0 返回工作结果。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
 <defs>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>

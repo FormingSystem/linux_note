@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="891" height="682" viewBox="0 0 891 682" role="img" aria-labelledby="title desc">
 <title id="title">两次发布、一次目标确认   /   两个通知都在 PE1 读 IAR 前到达</title>
-<desc id="desc">S1 保留两条记录，S2 只有一份挂起状态。S3 确认后，S4 消费两项工作，S5 完成控制器交接。。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
+<desc id="desc">S1 保留两条记录，S2 只有一份挂起状态。S3 确认后，S4 消费两项工作，S5 完成控制器交接。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
 <defs>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
@@ -46,7 +46,7 @@
 <path d="M420.5 136H622.5" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
 <circle cx="36" cy="175" r="14" fill="#6940a6"/>
 <text x="36" y="181" text-anchor="middle" font-size="16" font-weight="700" fill="white">2</text>
-<text x="62" y="181" text-anchor="start" font-size="16" fill="#142f48">生成 SGI 5，Pending 从 0 变为 1</text>
+<text x="62" y="181" text-anchor="start" font-size="16" fill="#142f48">SGI 5 到达，Pending 从 0 变为 1</text>
 <circle cx="420.5" cy="175" r="3.5" fill="#6940a6"/>
 <path d="M420.5 175H723.5" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
 <circle cx="36" cy="214" r="14" fill="#195c9f"/>
@@ -56,7 +56,7 @@
 <path d="M521.5 214H622.5" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
 <circle cx="36" cy="253" r="14" fill="#6940a6"/>
 <text x="36" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="white">4</text>
-<text x="62" y="259" text-anchor="start" font-size="16" fill="#142f48">同号同目标，Pending 仍是 1</text>
+<text x="62" y="259" text-anchor="start" font-size="16" fill="#142f48">同号通知到达，Pending 仍是 1</text>
 <circle cx="521.5" cy="253" r="3.5" fill="#6940a6"/>
 <path d="M521.5 253H723.5" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
 <circle cx="36" cy="292" r="14" fill="#6940a6"/>

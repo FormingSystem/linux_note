@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="854" height="526" viewBox="0 0 854 526" role="img" aria-labelledby="title desc">
 <title id="title">PE0 发布一项工作，PE1 在中断路径中领取</title>
-<desc id="desc">本图止于消费。通知路径折叠生成、路由和目标确认，返回的工作数据来自共享内存。。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
+<desc id="desc">本图止于消费。通知路径折叠生成、路由和目标确认，返回的工作数据来自共享内存。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
 <defs>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>

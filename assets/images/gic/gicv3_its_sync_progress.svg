@@ -21,7 +21,7 @@
 <text x="561" y="113" text-anchor="middle" fill="#52677d" font-weight="700">+64   下一空位</text>
 <text x="710" y="113" text-anchor="middle" fill="#52677d">…   回绕</text>
 <text x="32" y="152" text-anchor="start" fill="#16324f">初始为空，读写偏移都为 0。软件写完两槽，再把写偏移发布为 64。</text>
-<text x="32" y="178" text-anchor="start" fill="#16324f">本例无其他命令、无回绕、无停滞，目标有效。读偏移到 32 时还不能依赖同步效果。</text>
+<text x="32" y="178" text-anchor="start" fill="#16324f">本例映射有效，无其他命令、回绕或错误。读偏移到 32 时还不能依赖同步效果。</text>
 <rect x="19" y="212" width="174" height="65" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
 <text x="106" y="238.5" text-anchor="middle" fill="#a34d07" font-weight="700">软件</text>
 <text x="106" y="262.5" text-anchor="middle" fill="#16324f">命令生产者</text>

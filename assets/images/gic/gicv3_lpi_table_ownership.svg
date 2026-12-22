@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="598" viewBox="0 0 800 598" role="img" aria-labelledby="title desc">
 <title id="title">LPI 9000 的属性共享，挂起状态分属两个目标</title>
-<desc id="desc">两个逻辑 Redistributor 读取同一个属性字节。软件初始化两张挂起表，启用以后各 Redistributor 独占维护自己的挂起表。仅 PE0 收到新请求。</desc>
+<desc id="desc">两个逻辑 Redistributor 读取同一个属性字节。软件初始化两张挂起表，启用以后各 Redistributor 独占维护自己的挂起表。PE0 上的软件配置，仅 PE1 收到新请求。</desc>
 <defs>
 <marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
 <marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
@@ -13,17 +13,17 @@
 <text x="431" y="75" text-anchor="start" fill="#52677d" font-weight="700" font-size="18">软件分配的内存</text>
 <rect x="18" y="81" width="210" height="115" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
 <text x="123" y="120.5" text-anchor="middle" fill="#087465" font-weight="700">PE0 的 Redistributor</text>
-<text x="123" y="144.5" text-anchor="middle" fill="#16324f">目标是 PE0</text>
-<text x="123" y="168.5" text-anchor="middle" fill="#16324f">Pending 从 0 变 1</text>
+<text x="123" y="144.5" text-anchor="middle" fill="#16324f">本次未选中</text>
+<text x="123" y="168.5" text-anchor="middle" fill="#16324f">Pending 保持 0</text>
 <rect x="18" y="215" width="210" height="82" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
-<text x="123" y="250" text-anchor="middle" fill="#a34d07" font-weight="700">软件配置者</text>
+<text x="123" y="250" text-anchor="middle" fill="#a34d07" font-weight="700">PE0 上的软件</text>
 <text x="123" y="274" text-anchor="middle" fill="#16324f">设置优先级与使能</text>
 <rect x="18" y="316" width="210" height="115" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
 <text x="123" y="355.5" text-anchor="middle" fill="#087465" font-weight="700">PE1 的 Redistributor</text>
-<text x="123" y="379.5" text-anchor="middle" fill="#16324f">本次未选中</text>
-<text x="123" y="403.5" text-anchor="middle" fill="#16324f">Pending 保持 0</text>
+<text x="123" y="379.5" text-anchor="middle" fill="#16324f">目标是 PE1</text>
+<text x="123" y="403.5" text-anchor="middle" fill="#16324f">Pending 从 0 变 1</text>
 <rect x="431" y="90" width="335" height="68" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
-<text x="598.5" y="118" text-anchor="middle" fill="#087465" font-weight="700">挂起表 0   ·   PE0 独占维护</text>
+<text x="598.5" y="118" text-anchor="middle" fill="#087465" font-weight="700">挂起表 0   ·   RD0 硬件维护</text>
 <text x="598.5" y="142" text-anchor="middle" fill="#16324f">字节偏移 1125，bit 0 对应 9000</text>
 <rect x="431" y="176" width="335" height="160" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
 <text x="598" y="203" text-anchor="middle" fill="#175d9e" font-weight="700">LPI 配置表   ·   每个编号 1 字节</text>
@@ -36,7 +36,7 @@
 <text x="718" y="270" text-anchor="middle" fill="#175d9e" font-weight="700">[0]</text>
 <text x="598" y="313" text-anchor="middle" fill="#16324f">bit 1 保留为 1，bit 0 是使能位</text>
 <rect x="431" y="354" width="335" height="68" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
-<text x="598.5" y="382" text-anchor="middle" fill="#087465" font-weight="700">挂起表 1   ·   PE1 独占维护</text>
+<text x="598.5" y="382" text-anchor="middle" fill="#087465" font-weight="700">挂起表 1   ·   RD1 硬件维护</text>
 <text x="598.5" y="406" text-anchor="middle" fill="#16324f">字节偏移 1125，bit 0 对应 9000</text>
 <path d="M228 114 L431 114" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
 <text x="324" y="104" text-anchor="middle" fill="#087465" font-weight="600">维护本地挂起</text>
