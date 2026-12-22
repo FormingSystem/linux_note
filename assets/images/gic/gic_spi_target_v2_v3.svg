@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="394" viewBox="0 0 800 394" role="img" aria-labelledby="title desc">
+<title id="title">同一条 SPI 65 怎样指定一个接收者</title>
+<desc id="desc">上半幅是 GICv2 目标字节的八个位，最高位置一选中 CPU 接口 7。下半幅是 GICv3 开启亲和性路由时的四级目标字段，IRM 为零，示例目标为 0.0.2.0。两幅图各自演示一台机器，不是对同一寄存器的先后写入。</desc>
+<defs>
+  <style>
+    text{font:17px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#172f47}
+    .h{font-weight:700;font-size:19px}
+    .code{font:600 18px Consolas,monospace}
+    .num{font:600 19px Consolas,monospace;text-anchor:middle}
+    .index{font:16px Consolas,monospace;fill:#465c74;text-anchor:middle}
+    .blue{fill:#115793}.green{fill:#076656}.warn{fill:#8b3d0d}
+    .note{font-size:16px;fill:#445d74}
+  </style>
+  <marker id="arr" orient="auto" markerWidth="9" markerHeight="9" refX="8" refY="4.5" markerUnits="userSpaceOnUse">
+    <path d="M0 0 9 4.5 0 9 2 4.5Z" fill="#486276"/>
+  </marker>
+</defs>
+<rect width="800" height="394" fill="#fff"/>
+<text x="16" y="26" class="h blue">GICv2　SPI 65 的每一位对应一个 CPU 接口</text>
+<text x="782" y="26" text-anchor="end" class="code">GICD_ITARGETSR16[15:8]</text>
+<text x="60" y="62" class="index">16</text>
+<rect x="16" y="72" width="88" height="44" fill="#fff4e6" stroke="#a55219" stroke-dasharray="4 3"/>
+<text x="60" y="101" text-anchor="middle" class="code warn">SPI 66</text>
+<rect x="112" y="72" width="416" height="44" fill="#f2f7fc" stroke="#5279a0"/>
+<rect x="112" y="72" width="52" height="44" fill="#d8ecff" stroke="#115793" stroke-width="2"/>
+<path d="M216 72v44M268 72v44M320 72v44M372 72v44M424 72v44M476 72v44" stroke="#5279a0"/>
+<text class="index" x="138" y="62">15</text><text class="num blue" x="138" y="101">1</text>
+<text class="index" x="190" y="62">14</text><text class="num" x="190" y="101">0</text>
+<text class="index" x="242" y="62">13</text><text class="num" x="242" y="101">0</text>
+<text class="index" x="294" y="62">12</text><text class="num" x="294" y="101">0</text>
+<text class="index" x="346" y="62">11</text><text class="num" x="346" y="101">0</text>
+<text class="index" x="398" y="62">10</text><text class="num" x="398" y="101">0</text>
+<text class="index" x="450" y="62">9</text><text class="num" x="450" y="101">0</text>
+<text class="index" x="502" y="62">8</text><text class="num" x="502" y="101">0</text>
+<path d="M533 94H592" stroke="#486276" stroke-width="2" marker-end="url(#arr)"/>
+<text class="h blue" x="609" y="101">CPU 接口 7</text>
+<text x="112" y="146">目标字节为 <tspan class="code">0x80</tspan>。再向左一位，已经进了 <tspan class="warn">SPI 66</tspan> 的字段。</text>
+<path d="M16 167H784" stroke="#bdcddb"/>
+<text class="h green" x="16" y="198">GICv3　开启亲和性路由，指定一颗核</text>
+<text x="782" y="198" text-anchor="end" class="code">GICD_IROUTER65</text>
+<text x="16" y="235" class="note">字段位号</text>
+<text x="16" y="272" class="code">SPI 65</text>
+<rect x="112" y="244" width="416" height="44" fill="#f0f9f7" stroke="#488378"/>
+<rect x="320" y="244" width="104" height="44" fill="#cceee4" stroke="#076656" stroke-width="2"/>
+<path d="M216 244v44" stroke="#488378"/>
+<text class="index" x="164" y="234">[39:32]</text><text class="num" x="164" y="272">Aff3=0</text>
+<text class="index" x="268" y="234">[23:16]</text><text class="num" x="268" y="272">Aff2=0</text>
+<text class="index" x="372" y="234">[15:8]</text><text class="num green" x="372" y="272">Aff1=2</text>
+<text class="index" x="476" y="234">[7:0]</text><text class="num" x="476" y="272">Aff0=0</text>
+<path d="M533 266H592" stroke="#486276" stroke-width="2" marker-end="url(#arr)"/>
+<text class="h green" x="609" y="273">核 0.0.2.0</text>
+<text x="112" y="319">固定目标选项 <tspan class="code">IRM = 0</tspan>（位 31），四个字段共同指向一颗核。</text>
+<text class="note" x="16" y="373">下半幅只列出亲和性字段，省略中间的位 31～24 和高位。坐标取自本例的假设平台。</text>
+</svg>
