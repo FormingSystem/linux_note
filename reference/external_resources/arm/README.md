@@ -83,7 +83,9 @@ domains:
 
 ### 1.4.1\_先锁定\_RK3588\_实际使用的控制器
 
-[GIC 物理中断专题](../../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)以 **RK3588 上的 GIC-600 r1p6 和 GICv3.0** 为主线。二十二章共二十三篇正文，第三章分上下篇。[第十九章](../../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)另用 [Cortex-M3 Devices Generic User Guide，DUI 0552A](https://documentation-service.arm.com/static/5ea823e69931941038df1af5) 的 §2.3 与 §4.2 核对 NVIC、向量表和异常返回。第十三章的通知反例和第二十章的接收活锁实验各在正文中链接论文原文。专家面试的[还原中断现场](../../../platforms/arm/architecture/gic/P21_专家面试_从异常入口还原中断现场.md#21.1_串口响应多了240纳秒_慢在控制器吗)和[跨核交接与消息中断](../../../platforms/arm/architecture/gic/P22_专家面试_跨核交接与消息中断.md#22.1_两颗核的Aff0相同_该写哪一页)按题给出寄存器条款和手册入口。后续虚拟化、源码与板上验证见[建设路线](../../../atlas/roadmaps/gic_learning_plan.md#1.6_建设落点与当前交付边界)。
+[GIC 物理中断专题](../../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)以 **RK3588 上的 GIC-600 r1p6 和 GICv3.0** 为主线。二十四章共二十五篇正文，第三章分上下篇。[第十九章](../../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)另用 [Cortex-M3 Devices Generic User Guide，DUI 0552A](https://documentation-service.arm.com/static/5ea823e69931941038df1af5) 的 §2.3 与 §4.2 核对 NVIC、向量表和异常返回。第十三章的通知反例和第二十章的接收活锁实验各在正文中链接论文原文。
+
+十道专家面试题分为[还原中断现场](../../../platforms/arm/architecture/gic/P21_专家面试_从异常入口还原中断现场.md#21.1_串口响应多了240纳秒_慢在控制器吗)和[跨核交接与消息中断](../../../platforms/arm/architecture/gic/P22_专家面试_跨核交接与消息中断.md#22.1_两颗核的Aff0相同_该写哪一页)两章，按题给出寄存器条款和手册入口。另有六道工程分析题，题面在第二十三章，[第二十四章的逐题解答](../../../platforms/arm/architecture/gic/P24_工程分析题_从配置推到运行结果.md#24.1_怎样核对自己的推导)给出推导、验证方法和前文依据。后续虚拟化、源码与板上验证见[建设路线](../../../atlas/roadmaps/gic_learning_plan.md#1.6_建设落点与当前交付边界)。
 
 | 名称 | 它是什么 | 能回答什么，不能回答什么 |
 | --- | --- | --- |
