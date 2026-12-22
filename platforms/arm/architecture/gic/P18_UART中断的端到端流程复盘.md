@@ -239,15 +239,51 @@ S6 才是处理器返回。公共退出代码恢复软件保存的通用寄存�
 
 ## 18.9\_沿同一次事件检查正常与失败路径
 
-把两次接收放在同一张图上。步骤 8 的设备读取都会成功，驱动拿到返回值后能否入队才发生分歧。步骤 9 取决于 FIFO 已空，与软件入队是否成功无关。
+同一个字符 `A`，一次进了软件队列，另一次却被丢弃。两次的 FIFO 都能变空，GIC 也都能回到 Inactive。沿最右侧的驱动一列往下找，哪一步开始出现差别？
 
-先固定一条没有新事件、请求撤销先被 GIC 观察到的正常路径，不在时间线中同时切换结束模式与异常级。图中的观察顺序是这次推演的条件，不是软件先清源就天然建立的硬件传播保证；另一顺序及再次确认的分支已经在第六章展开。
+最右两列是跑在 PE2 上的两段软件。PE2 在非安全 EL1 处理同级 IRQ，使用 `SP_EL1` 和 `EOImode = 0`。假定没有新字符到达，GIC 在处理停用前已经看见电平撤销。第六章讨论了两者顺序颠倒时的结果。
 
-![单字节接收的十四步时序，分开 IAR 确认、设备撤销、EOIR 停用和 ERET 异常返回](../../../../assets/images/gic/gicv3_uart_sequence.svg)
+```mermaid
+---
+config:
+  sequence: {width: 118, actorMargin: 32, diagramMarginX: 12}
+---
+sequenceDiagram
+    autonumber
+    participant uart as UART 接收端
+    participant gic as GIC
+    participant pe as PE2 异常硬件
+    participant entry as PE2 公共入口
+    participant driver as PE2 串口驱动
+    Note over gic,entry: S0　SPI 64 定向 PE2，入口已就绪
+    uart->>uart: S1 A 进入 FIFO
+    uart-)gic: S2 电平有效<br/>SPI 64 挂起
+    gic-)pe: 选中 64<br/>呈现 IRQ
+    pe->>+entry: S3 保存返回状态<br/>转到 EL1 向量
+    entry->>entry: 保存通用寄存器
+    entry->>gic: 读 ICC_IAR1_EL1
+    gic-->>entry: 返回 64，占用运行优先级
+    Note over uart,gic: 电平仍有效<br/>Active and Pending
+    entry->>+driver: S4 查表调用
+    driver->>uart: 确认有数据后读接收寄存器
+    uart-->>driver: 返回 A，FIFO 变空
+    uart-)gic: 撤销请求<br/>只剩 Active
+    alt 未满
+        driver->>driver: 把 A 放入队列
+    else 已满
+        driver->>driver: 丢弃 A<br/>记录丢失
+    end
+    driver-->>-entry: 驱动函数返回
+    entry->>gic: S5 将 64 写回 ICC_EOIR1_EL1
+    Note over uart,gic: 降低运行优先级<br/>停用 64，回到 Inactive
+    entry->>entry: S6 恢复通用寄存器<br/>及 ELR、SPSR
+    entry-->>-pe: 执行 ERET
+    pe->>pe: 从断点继续
+```
 
-PE2 异常硬件、公共入口和串口驱动分列，便于看清动作的执行者。后两列代码都在同一个 PE 上运行。图中 `↳` 标出前一笔访问的结果。
+第 7 步返回的 `64` 交给公共入口，第 10 步返回的 `A` 才交给驱动。第 11 步画的是 GIC 看到 UART 撤销请求的时刻。图里选了一次撤销先被观察到的交错，驱动无需等待这个动作。它拿到 `A` 就能检查队列。有空位就走第 12 步，队列满了就按本例约定走第 13 步，丢弃新字节并记录丢失。
 
-步骤 4 不包含步骤 6 的确认，步骤 9 不包含步骤 11 的停用，步骤 10 的设备函数返回也不包含步骤 13 的异常返回。能把这三对动作说清，才有办法根据证据判断失败发生在哪层。
+假如在第 14 步驱动返回处打个断点，这时再看左右两端。UART 已经空了，字符可能在软件队列里，也可能已丢失。GIC 仍记着 SPI 64 处于 Active，公共入口还得在第 15 步写 EOIR1。即使完成了停用，PE2 仍在执行退出代码，到第 17 步执行 `ERET` 才发生异常返回。
 
 现在做三道故障推演。先遮住下一段解答，按图标出最后一个得到证据支持的阶段：
 
@@ -295,9 +331,9 @@ LPI 没有 Active，却仍占用接收侧运行优先级，所以不能把“两
 
 现在把串口保留下来，把处理器换成一颗 Cortex-M3。查 64、写 EOIR、执行 ERET，哪些步骤还用得上？
 
-### 18.11.1\_与正文一致的导出图
+### 18.11.1\_回看硬件通路与处理顺序
 
-单独查看或导出时，直接打开正文使用的矢量原图。用 [UART 请求与数据通路全景](../../../../assets/images/gic/gicv3_uart_paths.svg) 追踪接线和状态归属，用 [S0～S6 时序](../../../../assets/images/gic/gicv3_uart_sequence.svg) 核对确认、清源、停用和返回的先后。换成消息中断或核间通知时，分别对照[含 ITS 的接收关系](P15_设备事件身份与ITS实现映射.md#15.2.1_把消息翻译放回完整硬件关系)与[SGI 完整发送路径](P13_SGI核间通知与电源交接.md#13.1.1_先沿硬件接口送出一次SGI)。
+放大[UART 请求与数据通路全景](../../../../assets/images/gic/gicv3_uart_paths.svg) 追踪接线和状态归属，回到[本章 S0～S6 时序](#18.9_沿同一次事件检查正常与失败路径) 核对确认、清源、停用和返回的先后。换成消息中断或核间通知时，分别对照[含 ITS 的接收关系](P15_设备事件身份与ITS实现映射.md#15.2.1_把消息翻译放回完整硬件关系)与[SGI 完整发送路径](P13_SGI核间通知与电源交接.md#13.1.1_先沿硬件接口送出一次SGI)。
 
 > 旧版导出附件仅供追溯原有组合方式。旧版[请求路径架构图](../../../../assets/images/gic/gicv3_中断传递架构图.png)和[可缩放请求路径图](../../../../assets/images/gic/gicv3_interrupt_edraw_spacious_zfixed.svg)合并了接收侧与 SGI 发送侧，旧版 [UART 中断完整流程图](../../../../assets/images/gic/gic3中断产生流程.png)合并了角色图与时序图。
 
