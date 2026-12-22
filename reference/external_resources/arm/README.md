@@ -31,7 +31,8 @@ domains:
 ├── cores/
 │   ├── cortex_a7/
 │   ├── cortex_a55/
-│   └── cortex_a76/
+│   ├── cortex_a76/
+│   └── cortex_m3/         # 对照 NVIC 与 GIC 的异常入口和返回
 ├── gic/
 │   ├── specifications/    # v2、v3/v4 规范，每份只存一处
 │   ├── guides/            # 概览、消息中断、虚拟化及历史指南
@@ -137,6 +138,7 @@ domains:
 | DDI0487 G.b | 已被取代的 Armv8-A 历史规范，保留作版本对照 |
 | DDI0608 B.a | 已退役的早期 Armv9 增量资料，不纳入 RK3588 中断入门必修 |
 | Cortex-A55、Cortex-A76 TRM | 核对 RK3588 处理器核侧接口；核的版本与 GIC 的版本分开记录 |
+| [Cortex-M3 Devices Generic User Guide，DUI 0552A](https://documentation-service.arm.com/static/5ea823e69931941038df1af5) | 用 `--select arm.cortex_m3.dui0552.a` 单独取得。§2.3.4、§2.3.7 和 §4.2.9 说明 Cortex-M3 的向量取址、异常进出及 NVIC 如何处理持续有效的电平。仅用于与 A-profile 对照 |
 | DDI0406 C.d、Cortex-A7 TRM、IHI0048 B.b、i.MX6ULL 手册 | 供原有 ARMv7/GICv2 平台路线使用，不作为当前主线前置 |
 | [GIC Stream Protocol interface，ARM-ECM-0495013 Version B](https://documentation-service.arm.com/static/5f2aceb660a93e65927bbf01) | 3.1、4.4～4.5 解释 CPU Interface 与 Redistributor 的核侧消息；不说明 Distributor 与 Redistributor 内部报文格式 |
 | [GIC-400 r0p0，DDI0471A](https://documentation-service.arm.com/static/5f0434f6cafe527e86f5d6ce) | 2.6（2-11）核对该 GICv2 产品的同优先级选择；不外推成 GICv3 通则 |

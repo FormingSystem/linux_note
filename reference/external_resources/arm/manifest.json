@@ -124,6 +124,23 @@
       "redistribution": "not_redistributed"
     },
     {
+      "id": "arm.cortex_m3.dui0552.a",
+      "title": "Cortex-M3 Devices Generic User Guide",
+      "document_number": "DUI0552",
+      "version": "A",
+      "publisher": "Arm",
+      "rights_holder": "Arm Limited or its affiliates",
+      "status": "processor_reference",
+      "source_kind": "official_direct",
+      "official_page": "https://developer.arm.com/documentation/dui0552/a",
+      "download_url": "https://documentation-service.arm.com/static/5ea823e69931941038df1af5",
+      "relative_path": "cores/cortex_m3/cortex_m3_devices_generic_user_guide_dui0552_a.pdf",
+      "size_bytes": 1364135,
+      "pages": 180,
+      "sha256": "CED76C9595765AF20CBE66F76EAA4C653CDD8CD935C46C8032366348D0DD90A5",
+      "redistribution": "not_redistributed"
+    },
+    {
       "id": "arm.ihi0069.hb",
       "title": "Arm Generic Interrupt Controller Architecture Specification, GIC architecture version 3 and version 4",
       "document_number": "IHI0069",
