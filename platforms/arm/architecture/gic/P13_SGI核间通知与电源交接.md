@@ -38,11 +38,38 @@ PE0 的 CPU Interface 把生成请求交给关联的 Redistributor，经 Distrib
 
 假定只发这一次，PE1 的接收条件都满足。通知到达时，PE1 的 SGI 5 进入 **挂起状态（Pending）**。PE1 进入异常处理路径，读取中断确认寄存器（Interrupt Acknowledge Register，IAR）`ICC_IAR1_EL1` 得到 5，才是目标对中断的确认。此时 SGI 5 进入 **活动状态（Active）**，一直到 PE1 按[第六章的完成协议](P06_一次中断的状态转换与完成协议.md#6.3_确认_清源_优先级下降与停用)完成 **停用（Deactivation）**。优先级下降与停用能否合并，取决于接收侧的 EOImode。
 
-图中把发送路径合到第一条箭头里。留意第 5 步和第 8 步的访问者，都是 PE1。
+第 1 步把发送侧 CPU 接口和分发器的路由合在一条箭头里。看第 4 步，IRQ 请求交给 PE1 的异常逻辑，处理器进入向量后，入口软件才在第 6 步读 `ICC_IAR1_EL1`。第 7 步返回的 5 告诉软件这次确认的是哪个中断。
 
-![SGI 5 路由到 PE1 后，由目标确认、处理、停用，PE0 不会自动收到工作回执](../../../../assets/images/gic/gicv3_sgi_target_sequence.svg)
+```mermaid
+---
+config:
+  sequence: {width: 96, actorMargin: 32, diagramMarginX: 12}
+---
+sequenceDiagram
+    autonumber
+    participant TX as PE0 软件
+    participant RD as 再分发器
+    participant CI as CPU 接口
+    participant HW as 异常硬件
+    participant RX as PE1 软件
+    Note over TX,RX: PE1 接收非安全 Group 1 中断，EOImode = 0。<br/>本轮只发一次 SGI 5。
+    TX-)RD: 发 SGI 5<br/>经分发器路由
+    RD->>RD: SGI 5 挂起
+    RD->>CI: 递交候选 5
+    CI-)HW: 发出 IRQ 请求
+    HW->>+RX: 保存返回状态<br/>进入 IRQ 向量
+    RX->>CI: 读 ICC_IAR1_EL1
+    CI-->>RX: 返回 INTID 5
+    CI->>RD: 清挂起、置活动
+    Note over RD,CI: SGI 5 进入 Active，<br/>占用运行优先级。
+    RX->>RX: 检查并处理待办
+    RX->>CI: 写 ICC_EOIR1_EL1 = 5
+    CI->>RD: 停用 SGI 5
+    Note over RD,CI: 运行优先级下降。<br/>无新请求时，SGI 5<br/>回到 Inactive。
+    RX-->>-HW: 恢复现场<br/>执行 ERET
+```
 
-步骤 2、6、9 改变的是 **PE1 的同一个 SGI 5 实例**。PE0 无须在自己的 Redistributor 中保存一份处理进度，也不替 PE1 结束中断。假如第 7 步只是把任务交给一个稍后运行的线程，SGI 5 已经停用时，那项工作可能还没开始。
+第 2、8、11 步改变的是 **PE1 的同一个 SGI 5 实例**。本例采用 `EOImode=0`，PE1 软件在第 10 步写 `ICC_EOIR1_EL1`，核侧接口降低运行优先级并发起第 11 步的停用。PE0 从中得不到工作已经完成的回执。假如第 9 步只是把任务交给一个稍后运行的线程，SGI 5 已经停用时，那项工作可能还没开始。
 
 #### (1)\_工作结果需要自己的完成记录
 
@@ -161,9 +188,39 @@ TargetList 只有 16 位；扩展亲和性范围时，还涉及 **范围选择�
 
 ![共享队列保存工作甲，SGI 只通知，PE1 持锁领取后在锁外消费](../../../../assets/images/gic/gicv3_sgi_work_queue.svg)
 
-注意第 ⑤ 步，PE1 拿到的是记录副本。此时共享队列可以已经为空，但甲仍在 PE1 手里。把这次交接按时间展开，就能看出为什么通知必须排在发布之后。
+上图第 ⑤ 步，PE1 从哪里拿到甲？在下面的时序中对照第 7、9 步。两条虚线都指向 PE1 软件，一条从 GIC 返回中断号 5，另一条从共享内存返回工作记录。
 
-![单次发布与领取的七步时序，记录先于 SGI 发布，PE1 取得同一把锁后读取](../../../../assets/images/gic/gicv3_sgi_queue_publish.svg)
+```mermaid
+---
+config:
+  sequence: {width: 96, actorMargin: 32, diagramMarginX: 12}
+---
+sequenceDiagram
+    autonumber
+    participant TX as PE0 软件
+    participant Q as 共享队列
+    participant G as GIC 硬件
+    participant HW as 异常硬件
+    participant RX as PE1 软件
+    Note over TX,Q: 队列初始为空，有空位。
+    TX->>Q: 持锁写入甲<br/>置 count = 1，解锁
+    TX-)G: 保证先发布记录，再发 SGI 5
+    G->>G: PE1 的 SGI 5 挂起
+    G-)HW: 请求 IRQ
+    HW->>+RX: 进入 IRQ 向量
+    RX->>G: 读 ICC_IAR1_EL1
+    G-->>RX: 返回 5，SGI 5 进入 Active
+    RX->>Q: 取得同一把锁，读 count 和记录
+    Q-->>RX: 返回 1 和甲，PE1 复制到本地批次
+    RX->>Q: 清零 count，再解锁
+    Note over Q,RX: 共享队列已空，甲仍在 PE1 的本地批次中。
+    RX->>RX: 在锁外执行甲
+    RX->>Q: 再次持锁检查队列
+    Q-->>RX: 本例 count = 0
+    RX->>-Q: 解锁，结束本轮领取
+```
+
+第 8～9 步，PE1 持锁把甲复制到本地批次。第 10 步仍由 PE1 清零 `count`，然后解锁。这时共享队列已经空了，甲要到第 11 步才执行。第 12～14 步复查队列，若还有记录，就要继续领取。
 
 把步骤 1、2 交换一下。PE1 可能先收到 SGI，持锁发现队列为空，退出后 PE0 才把甲放进去。若没有下一次通知，也没有人轮询，甲就会一直等下去。
 
@@ -177,9 +234,41 @@ TargetList 只有 16 位；扩展亲和性范围时，还涉及 **范围选择�
 
 在 GICv3 亲和性路由模式下，同一目标的同号 SGI 只保存一份 Pending。第一次到达将它置为 1，第二次到达时已经是 1，没有另一个按发送者编号索引的位可以再置一次。
 
-![两项记录分别入队时同号 SGI 只保持一份挂起，PE1 一次领取两项工作](../../../../assets/images/gic/gicv3_sgi_two_publishers.svg)
+```mermaid
+---
+config:
+  sequence: {width: 96, actorMargin: 32, diagramMarginX: 12}
+---
+sequenceDiagram
+    autonumber
+    participant P0 as PE0 软件
+    participant P2 as PE2 软件
+    participant Q as 共享队列
+    participant G as GIC 硬件
+    participant HW as 异常硬件
+    participant RX as PE1 软件
+    P0->>Q: 持锁追加甲，解锁
+    P0-)G: 发布后发 SGI 5，Pending 变为 1
+    P2->>Q: 持锁追加乙<br/>再解锁
+    P2-)G: 发布后再发 SGI 5
+    Note over Q,G: 队列有甲、乙，<br/>Pending 仍为 1。
+    G-)HW: 请求 IRQ
+    HW->>+RX: 进入 IRQ 向量
+    RX->>G: 读 ICC_IAR1_EL1
+    G-->>RX: 返回 5，清挂起、置活动
+    RX->>Q: 持锁读取 count 和记录
+    Q-->>RX: 返回 2 和甲、乙，PE1 取得本地副本
+    RX->>Q: 清零 count，再解锁
+    RX->>RX: 依次执行甲、乙
+    RX->>Q: 持锁复查队列
+    Q-->>RX: 本例 count = 0
+    RX->>Q: 解锁
+    RX->>G: 写 ICC_EOIR1_EL1 = 5
+    Note over G,RX: EOImode = 0，降低运行优先级<br/>并停用 SGI 5。无新通知，<br/>Pending 和 Active 均为 0。
+    RX-->>-HW: 恢复现场<br/>执行 ERET
+```
 
-图中步骤 3 已经把乙放进队列。第 4 步虽然没有改变 PE1 的挂起位，乙仍然在队列里。
+第 3 步已经把乙放进了队列。第 4 步的通知到达时，挂起位仍是 1。等到 PE1 在第 8 步拿到中断号 5，它还不知道有几项工作。第 9～10 步持锁读出 `count=2`，PE1 才知道要把甲、乙都复制到本地，随后在第 11 步清空队列并解锁。
 
 | 时刻 | 共享内存中的未领取工作 | PE1 的 SGI 5：Pending / Active |
 | --- | --- | --- |

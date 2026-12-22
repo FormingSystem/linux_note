@@ -133,11 +133,36 @@ GIC-600 的 PPI 块和 ITS 都要跟 Distributor 通信。产品集成时，可�
 
 让 PE0 上的软件读三次寄存器。三次 MMIO 都经系统互连进入 Distributor 的编程从接口，随后地址决定由谁提供读值。目标 PE 的 SGI/PPI 页选中 PPI 块内的私有状态，PENDBASER 地址选中 Distributor 中的挂起表描述，ITS 控制页则选中相应 ITS。设备发送事件使用的是另一个入口 `GITS_TRANSLATER`。
 
-最后一次读的是 **GITS_CREADR（ITS Read Register，ITS 读取寄存器）**。这个寄存器报告 ITS 消费软件命令的进度，[第 16.2 节](P16_ITS翻译表_命令队列与完成.md#16.2_为什么用命令队列管理映射)会把它和队列放在一起看。图中把系统互连并入软件到 Distributor 的访问箭头。
+最后一次读的是 **GITS_CREADR（ITS Read Register，ITS 读取寄存器）**。这个寄存器报告 ITS 消费软件命令的进度，[第 16.2 节](P16_ITS翻译表_命令队列与完成.md#16.2_为什么用命令队列管理映射)会把它和队列放在一起看。图中把系统互连并入 PE0 与 Distributor 之间的箭头。三次读相互独立，实线跟踪请求，虚线沿原路送回读值。
 
-![三次寄存器读取经同一个 Distributor 编程入口，分别从 PPI 块、Distributor 和 ITS 取回读值](../../../../assets/images/gic/gicv3_its_gic600_reads.svg)
+```mermaid
+---
+config:
+  sequence: {width: 96, actorMargin: 32, diagramMarginX: 12}
+---
+sequenceDiagram
+    autonumber
+    participant SW as PE0 软件
+    participant D as Distributor
+    participant P as PPI 块
+    participant I as 指定 ITS
+    Note over SW,P: 第一次读，选中 PE 甲的 SGI/PPI 页。
+    SW->>+D: 读甲的私有中断<br/>优先级配置
+    D->>+P: 按地址读甲的优先级
+    P-->>-D: 返回寄存器值
+    D-->>-SW: 返回优先级配置
+    Note over SW,D: 第二次读，选甲的控制页。
+    SW->>+D: 读 GICR_PENDBASER
+    D->>D: 读取本块保存的<br/>甲的挂起表描述
+    D-->>-SW: 返回表描述
+    Note over SW,I: 第三次读，选中指定 ITS 的控制页。
+    SW->>+D: 读 GITS_CREADR
+    D->>+I: 读取该 ITS 的命令处理进度
+    I-->>-D: 返回进度与停滞状态
+    D-->>-SW: 传回该寄存器的读值
+```
 
-步骤 1～4、5～7、8～11 的读值分别来自 PPI 块、Distributor 和 ITS，最终都经 Distributor 的编程从接口与系统互连返回 PE0。注意最后一次读，软件读的是 **进度**。真正去内存里取命令的是 ITS 硬件，取回的命令要在 ITS 中执行。Distributor 读取 LPI 表时也是由自己的主接口发起访问。上述两种读内存的结果都不会作为 PE0 的 IAR 读值返回。
+第 1～4 步读甲的私有中断优先级，PPI 块提供读值。第 5～7 步读甲的挂起表描述，Distributor 自己就能回答，无须去内存读取挂起表。第 8～11 步的读值来自指定的 ITS，软件拿到的是 **命令处理进度**。真正去内存里取命令的是 ITS 硬件，取回的命令也由它执行。Distributor 读取 LPI 表时则使用自己的主接口。这两种读内存的结果都不会作为 PE0 的 IAR 读值返回。
 
 若把读取改成配置写入，总线写响应只结束这次访问。后续还要按字段含义等 RWP、Quiescent，或按[第 16.3 节](P16_ITS翻译表_命令队列与完成.md#16.3_命令读走了_不等于全部副作用完成)等待指定目标的同步命令。
 
