@@ -20,7 +20,7 @@ domains:
 
 Linux 的中断请求（Interrupt Request，IRQ）管理专题继续解释软件对象、映射、分派和驱动接口。GIC 专题解释控制器硬件以及软件对它的编程。交叉点复用 [现有中断专题的分工入口](../../knowledge/kernel/synchronization_and_asynchrony/asynchrony/interrupts/大纲.md#1.3_与独立GIC专题的分工)，但学习 GIC 不以读完 Linux IRQ 源码为前置。
 
-第一卷从 [GICv3 物理中断专题大纲](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)进入。二十章共二十一篇正文，第三章分上下篇。另有 RK3588 集成记录。下文列出后续软件实现、实验与虚拟化的建设次序，人工阅读进度见[评审地图](../maps/knowledge_review_map.md#1.3_按阅读目标进入)。
+第一卷从 [GICv3 物理中断专题大纲](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)进入。二十二章共二十三篇正文，第三章分上下篇。另有 RK3588 集成记录。下文列出后续软件实现、实验与虚拟化的建设次序，人工阅读进度见[评审地图](../maps/knowledge_review_map.md#1.3_按阅读目标进入)。
 
 ## 1.2\_从零开始的阅读地图
 
@@ -100,7 +100,7 @@ GICv4 是专题可扩展的后续部分，**不是 RK3588 的硬件配置，也�
 
 ## 1.6\_建设落点与当前交付边界
 
-[Arm GIC 架构专题](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)从外设事件讲到软件交接。第十八章[用 UART 复盘完整流程](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)，第十九章[用同一接收条件比较 NVIC 与 GIC](../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)，第二十章[用主机 C 实验定位接收过载](../../platforms/arm/architecture/gic/P20_中断一直在响应_应用为什么收不到数据.md#20.1_八次进中断_应用拿到了几个字节)。[RK3588 集成记录](../../platforms/arm/rockchip/rk3588/P01_RK3588的GIC-600集成与手册核对.md#1.1_通用规则没有告诉我们这颗芯片接了什么)单独保存芯片约束。
+[Arm GIC 架构专题](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)从外设事件讲到软件交接。第十八章[用 UART 复盘完整流程](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)，第十九章[用同一接收条件比较 NVIC 与 GIC](../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)，第二十章[用主机 C 实验定位接收过载](../../platforms/arm/architecture/gic/P20_中断一直在响应_应用为什么收不到数据.md#20.1_八次进中断_应用拿到了几个字节)。第二十一、二十二章以专家面试题串联[还原中断现场](../../platforms/arm/architecture/gic/P21_专家面试_从异常入口还原中断现场.md#21.1_串口响应多了240纳秒_慢在控制器吗)和[跨核交接与消息中断](../../platforms/arm/architecture/gic/P22_专家面试_跨核交接与消息中断.md#22.1_两颗核的Aff0相同_该写哪一页)。[RK3588 集成记录](../../platforms/arm/rockchip/rk3588/P01_RK3588的GIC-600集成与手册核对.md#1.1_通用规则没有告诉我们这颗芯片接了什么)单独保存芯片约束。
 
 专题既是独立概念讲解，也是官方资料阅读指导：第一次使用缩写时给中文名、英文全称与缩写；没有缩写的术语保留中英文名称，产品和协议标识不杜撰词源。关键概念附近给出文档、版本、目录标题、节号或页码，并说明应查证什么。寄存器首次承担字段推理时，按“原位布局与必要原访问表 → 中文字段对照及条件 → 一次读写的推导 → 作者归纳”展开，安全视图和架构版本分别标明；读者能在正文核对依据，复盘时再回链同一处。完整样式见[第三章下篇寄存器读表示范](../../platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.3_从手册查出两次读取的不同后果)。
 

@@ -729,6 +729,8 @@ mindmap-plugin: basic
             - 🔴 [P18 UART中断的端到端流程复盘](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)
             - 🔴 [P19 同一个串口请求在NVIC与GIC上怎样处理](../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)
             - 🔴 [P20 中断一直在响应，应用为什么收不到数据](../../platforms/arm/architecture/gic/P20_中断一直在响应_应用为什么收不到数据.md#20.1_八次进中断_应用拿到了几个字节)
+            - 🔴 [P21 专家面试 · 从异常入口还原中断现场](../../platforms/arm/architecture/gic/P21_专家面试_从异常入口还原中断现场.md#21.1_串口响应多了240纳秒_慢在控制器吗)
+            - 🔴 [P22 专家面试 · 跨核交接与消息中断](../../platforms/arm/architecture/gic/P22_专家面试_跨核交接与消息中断.md#22.1_两颗核的Aff0相同_该写哪一页)
         - NXP
             - i.MX6ULL
                 - 移植与构建
