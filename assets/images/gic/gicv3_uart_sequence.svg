@@ -92,12 +92,12 @@
 <rect x="12" y="722" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
 <text x="28" y="742" text-anchor="middle" fill="#007569" font-weight="700">↳</text>
 <rect x="337" y="701" width="263" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
-<text x="468.5" y="725" text-anchor="middle" fill="#007569" font-weight="700">返回 A，驱动写入软件队列</text>
+<text x="468.5" y="725" text-anchor="middle" fill="#007569" font-weight="700">UART 弹出并返回 A，驱动尝试入队</text>
 <path d="M122 736L815 736" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
 <rect x="118.5" y="732.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
 <rect x="12" y="788" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
 <text x="28" y="808" text-anchor="middle" fill="#007569" font-weight="700">9</text>
-<text x="210.5" y="769" text-anchor="middle" fill="#007569" font-weight="700">电平撤销</text>
+<text x="210.5" y="769" text-anchor="middle" fill="#007569" font-weight="700">FIFO 空，撤销电平</text>
 <text x="210.5" y="791" text-anchor="middle" fill="#007569" font-weight="700">仅剩 Active</text>
 <path d="M122 802L299 802" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
 <rect x="118.5" y="798.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>

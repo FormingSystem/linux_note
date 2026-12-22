@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="876" height="1092" viewBox="0 0 876 1092" role="img" aria-labelledby="title desc">
+<title id="title">同一个 UART 字符，两种异常入口</title>
+<desc id="desc">左侧 Cortex-M3 进入 IRQ5 处理程序时已经激活该异常，异常返回结束活动。右侧 PE2 进入 EL1 的 IRQ 槽后，由入口软件读 IAR1 确认，再分派驱动，合并模式写 EOIR1 后才执行异常返回。两边驱动都须另读 UART。</desc>
+<defs>
+  <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:17px;fill:#102e47} .head{font-weight:700;fill:#fff;font-size:19px}.hw{fill:#155b99;font-weight:700}.sw{fill:#99420c;font-weight:700}.ref{font-size:16px;fill:#415b70}</style>
+  <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 9 4.5 0 9 2 4.5Z" fill="#506980"/></marker>
+</defs>
+<rect width="876" height="1092" fill="white"/>
+<text x="16" y="29" style="font-size:21px;font-weight:700">UART 收到 A 后，谁决定下一条指令？</text>
+<text x="574" y="28" class="hw">硬件自动动作</text><text x="718" y="28" class="sw">软件执行指令</text>
+<rect x="16" y="49" width="412" height="46" rx="6" fill="#163850"/>
+<text x="222" y="79" text-anchor="middle" class="head">Cortex-M3 · NVIC · 外部 IRQ5</text>
+<g transform="translate(16 110)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · UART 与 NVIC</text>
+<text x="14" y="49">UART 收到 A，FIFO 非空，维持有效电平。</text>
+<text x="14" y="73">NVIC 观察到请求，IRQ5 挂起。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 214)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · Cortex-M3</text>
+<text x="14" y="49">压入基本现场，按异常号 21 取向量。</text>
+<text x="14" y="73">读表项 [VTOR + 0x54]，IRQ5 已激活。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 318)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · 向量指向的入口</text>
+<text x="14" y="49">本例表项直接指向串口处理程序。</text>
+<text x="14" y="73">必要时保存其余寄存器。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 422)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · UART 驱动</text>
+<text x="14" y="49">检查 UART 状态，确认接收原因。</text>
+<text x="14" y="73">本例无需再向 NVIC 领取编号。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 526)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · UART 驱动</text>
+<text x="14" y="49">发起对 UART 数据寄存器的读取。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 630)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · UART</text>
+<text x="14" y="49">读出 A，FIFO 空，撤销电平。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 734)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · 异常处理程序</text>
+<text x="14" y="49">尝试入队，恢复软件保存的现场。</text>
+<text x="14" y="73">LR 含 EXC_RETURN，执行 BX LR。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(16 838)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · Cortex-M3 与 NVIC</text>
+<text x="14" y="49">结束本次活动，电平已撤销。</text>
+<text x="14" y="73">从主栈恢复线程现场，继续计算。</text>
+
+</g>
+<rect x="448" y="49" width="412" height="46" rx="6" fill="#163850"/>
+<text x="654" y="79" text-anchor="middle" class="head">AArch64 · GICv3.0 · 同级 EL1h IRQ</text>
+<g transform="translate(448 110)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · UART 与 GIC</text>
+<text x="14" y="49">UART 收到 A，FIFO 非空，维持有效电平。</text>
+<text x="14" y="73">GIC 观察到请求，SPI 64 挂起，目标 PE2。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 214)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · PE2</text>
+<text x="14" y="49">保存 ELR、SPSR，置 I 位，转到</text>
+<text x="14" y="73">VBAR_EL1 + 0x280 执行。64 仍挂起。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 318)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · 公共 IRQ 入口</text>
+<text x="14" y="49">保存被打断的通用寄存器等现场。</text>
+<text x="14" y="73">执行 MRS，读取 ICC_IAR1_EL1。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 422)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · GIC 确认</text>
+<text x="14" y="49">返回 64。电平持续有效。</text>
+<text x="14" y="73">SPI 64 进入 Active and Pending。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 526)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · 分派与设备处理</text>
+<text x="14" y="49">按 64 查表调用驱动。核对 UART 状态，</text>
+<text x="14" y="73">读取数据寄存器。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 630)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · UART 与 GIC</text>
+<text x="14" y="49">读出 A，FIFO 空，撤销电平。</text>
+<text x="14" y="73">GIC 观察到撤销后只保留 Active。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 734)">
+<rect width="412" height="86" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="14" y="23" class="sw">软件 · 驱动与公共入口</text>
+<text x="14" y="49">驱动尝试入队，返回公共代码。</text>
+<text x="14" y="73">将确认原值 64 写回 ICC_EOIR1_EL1。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<g transform="translate(448 838)">
+<rect width="412" height="86" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="14" y="23" class="hw">硬件 · GIC（EOImode=0）</text>
+<text x="14" y="49">释放本次运行优先级并停用 SPI 64。</text>
+<text x="14" y="73">PE2 仍在执行公共退出代码。</text>
+<path d="M206 86v17" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+</g>
+<rect x="16" y="942" width="412" height="86" rx="6" fill="#f6f9fb" stroke="#a8bccc" stroke-dasharray="5 4"/>
+<text x="30" y="968" font-weight="700">读图条件</text>
+<text x="30" y="992">两栏各自按先后读，行距不表示时间。</text>
+<text x="30" y="1016">一次接收，无嵌套、尾链或异常重定向。</text>
+<rect x="448" y="942" width="412" height="38" rx="6" fill="#fff5e8" stroke="#e7b279"/>
+<text x="462" y="967" class="sw">软件 · 恢复现场，执行 ERET。</text>
+<path d="M654 980v10" stroke="#506980" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="448" y="991" width="412" height="37" rx="6" fill="#edf6ff" stroke="#8db7db"/>
+<text x="462" y="1016" class="hw">硬件 · PE2 恢复原状态与返回位置。</text>
+<text class="ref" x="16" y="1056">依据 Arm DUI 0552A §§2.3、4.2.9，IHI 0069H.b §§4.1、12.2，DDI 0487 M.c §D1.4。</text>
+<text class="ref" x="16" y="1080">本图中，NVIC 在异常返回时已看到电平撤销，GIC 在停用前已看到电平撤销。两栏编号各自独立。</text>
+</svg>

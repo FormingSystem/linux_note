@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="2010" height="695" viewBox="0 0 2010 695" role="img" aria-labelledby="title desc">
 <title id="title">UART 接收 A 后，SPI 64 的递送与字节读取怎样分开</title>
-<desc id="desc">教学接线。UART 的非空电平使 SPI 64 挂起，Distributor 定向 PE2，经 Redistributor、CPU Interface 和异常逻辑转到入口。读取 IAR 认领后分派 UART 驱动，驱动读设备并保存 A，框架写 EOIR 后恢复并返回。下部沿图 4-3 的 A1、D、B2、E1 追踪 SPI 状态。</desc>
+<desc id="desc">教学接线。UART 的非空电平使 SPI 64 挂起，Distributor 定向 PE2，经 Redistributor、CPU Interface 和异常逻辑转到入口。读取 IAR 认领后分派 UART 驱动，驱动读设备并尝试保存 A，框架写 EOIR 后恢复并返回。下部沿图 4-3 的 A1、D、B2、E1 追踪 SPI 状态。</desc>
 <defs>
 <marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
 <marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
@@ -91,7 +91,7 @@
 <text x="1935" y="208.5" text-anchor="middle" fill="#143149">有可用空间</text>
 <text x="1935" y="232.5" text-anchor="middle" fill="#143149">写入 A</text>
 <path d="M1805 188L1880 188" stroke="#a84c09" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
-<text x="1843" y="175" text-anchor="middle" fill="#a84c09" font-weight="700">入队</text>
+<text x="1843" y="175" text-anchor="middle" fill="#a84c09" font-weight="700">尝试入队</text>
 <!-- 核侧系统寄存器交接与异常返回 -->
 <path d="M1518 270V361H1072V270" stroke="#6744a7" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
 <text x="1270" y="350" text-anchor="middle" fill="#6744a7" font-weight="700">S3   MRS 读取 ICC_IAR1_EL1</text>
