@@ -83,7 +83,7 @@ Linux 内核结构、模块与数据结构
 - 启动源码证据：[U-Boot 模块总索引](../../research/source_reading/uboot/navigation/README.md#1.1_从读者问题选择模块)区分上游通用实现与[厂商镜像、装载和交接](../../research/source_reading/uboot/navigation/P12_厂商镜像与启动交接导读.md#12.1_先固定来源再解释同名配置)，固定源码、已有产物观察与实板执行各自说明证明范围。
 - 开发者从[初始化时序](../../knowledge/uboot/P11_外设初始化怎样嵌入启动时序.md)进入驱动、协议与构建实验；接收方从[环境到内核参数](../../knowledge/uboot/P19_U-Boot环境变量怎样成为Linux启动参数.md#19.3_处理器传地址以后Linux怎样把参数取进来)进入 Linux 的配置和分派。前者解释固件怎样形成有效输入，后者解释内核怎样消费它。
 - 外部规范与芯片资料：[Arm、GIC、RK3588 与 i.MX6ULL 版本选择](../../reference/external_resources/arm/README.md#1.4_版本选择与阅读顺序)。该入口提供原始资料身份和取得方式，不替代通用机制正文或平台实现记录。
-- GIC 硬件学习：[GICv3 物理中断专题](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)。从零建立概念并沿官方目录查证，先学 GIC-600 r1p6 / GICv3.0，不以 GICv2 或 GICv4 为前置，也不并入 Linux IRQ 管理正文。
+- GIC 硬件学习：[GICv3 物理中断专题](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)。主线为 GIC-600 r1p6 和 GICv3.0，可按[目标编码、挂起状态和消息中断的变化](../../platforms/arm/architecture/gic/大纲.md#1.2.3_沿着限制条件看特性怎样演变)选读。GICv2 只在需要比较时引入，无须先学 GICv4。Linux IRQ 管理另见内核专题。
 - 最小验证实验：[i.MX6ULL 驱动实验](../../labs/platforms/nxp/imx6ull/drivers)。
 - 调查材料入口：[调查目录说明](../../research/investigations/README.md)。
 - 版本化并发源码入口：[锁](../../research/source_reading/locking/navigation/P01_Linux_6.12_锁源码总阅读索引.md#1.6_建议阅读顺序)、[序列计数器](../../research/source_reading/sequence_counters/navigation/P01_Linux_6.12_序列计数器源码总阅读索引.md#1.5_建议阅读顺序)、[等待与完成量](../../research/source_reading/waiting_notification/navigation/P01_Linux_6.12_等待与完成量源码总阅读索引.md#1.5_建议阅读顺序)、[工作队列](../../research/source_reading/workqueue/navigation/P01_Linux_6.12_工作队列源码总阅读索引.md#1.6_建议阅读顺序)、[Lockdep](../../research/source_reading/lockdep/navigation/P01_Linux_6.12_Lockdep源码导读.md#1.6_建议阅读顺序)、[RCU](../../research/source_reading/rcu/navigation/P01_Linux_6.12_RCU源码总阅读索引.md#1.6_建议的源码阅读顺序)。

@@ -139,7 +139,8 @@ domains:
 | DDI0608 B.a | 已退役的早期 Armv9 增量资料，不纳入 RK3588 中断入门必修 |
 | Cortex-A55、Cortex-A76 TRM | 核对 RK3588 处理器核侧接口；核的版本与 GIC 的版本分开记录 |
 | [Cortex-M3 Devices Generic User Guide，DUI 0552A](https://documentation-service.arm.com/static/5ea823e69931941038df1af5) | 用 `--select arm.cortex_m3.dui0552.a` 单独取得。§2.3.4、§2.3.7 和 §4.2.9 说明 Cortex-M3 的向量取址、异常进出及 NVIC 如何处理持续有效的电平。仅用于与 A-profile 对照 |
-| DDI0406 C.d、Cortex-A7 TRM、IHI0048 B.b、i.MX6ULL 手册 | 供原有 ARMv7/GICv2 平台路线使用，不作为当前主线前置 |
+| [IHI0048 B.b](https://developer.arm.com/documentation/ihi0048/bb) 与 [198123 第 7 章图 7-2](https://developer.arm.com/documentation/198123/0302) | 比较[目标字节和四级坐标](../../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.2.1_第九颗核该用哪一位)、[私有使能副本与按核寻址](../../../platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.1_同一个偏移怎样选中不同的处理器)和[两个发送者留下的挂起](../../../platforms/arm/architecture/gic/P13_SGI核间通知与电源交接.md#13.4_两个发送者会不会得到两次计数)。GICv2 对照条款为 §4.3.12、§4.3.5、§4.3.17 与 §4.4.4 |
+| DDI0406 C.d、Cortex-A7 TRM、i.MX6ULL 手册 | 供 ARMv7/GICv2 平台路线使用，不作为当前主线前置 |
 | [GIC Stream Protocol interface，ARM-ECM-0495013 Version B](https://documentation-service.arm.com/static/5f2aceb660a93e65927bbf01) | 3.1、4.4～4.5 解释 CPU Interface 与 Redistributor 的核侧消息；不说明 Distributor 与 Redistributor 内部报文格式 |
 | [GIC-400 r0p0，DDI0471A](https://documentation-service.arm.com/static/5f0434f6cafe527e86f5d6ce) | 2.6（2-11）核对该 GICv2 产品的同优先级选择；不外推成 GICv3 通则 |
 | [GIC-700 r4p0，101516_0400_11_en](https://documentation-service.arm.com/static/6686941f9082ad344b14c154) | 3.2（第 39～40 页）、4.8（第 72～73 页）核对实时配置下 GCI 与 Distributor 的协同仲裁及快速路径；不替代 GIC-600 实现证据 |
