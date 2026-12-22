@@ -38,7 +38,7 @@ PE0 的 CPU Interface 把生成请求交给关联的 Redistributor，经 Distrib
 
 假定只发这一次，PE1 的接收条件都满足。通知到达时，PE1 的 SGI 5 进入 **挂起状态（Pending）**。PE1 进入异常处理路径，读取中断确认寄存器（Interrupt Acknowledge Register，IAR）`ICC_IAR1_EL1` 得到 5，才是目标对中断的确认。此时 SGI 5 进入 **活动状态（Active）**，一直到 PE1 按[第六章的完成协议](P06_一次中断的状态转换与完成协议.md#6.3_确认_清源_优先级下降与停用)完成 **停用（Deactivation）**。优先级下降与停用能否合并，取决于接收侧的 EOImode。
 
-第 1 步把发送侧 CPU 接口和分发器的路由合在一条箭头里。看第 4 步，IRQ 请求交给 PE1 的异常逻辑，处理器进入向量后，入口软件才在第 6 步读 `ICC_IAR1_EL1`。第 7 步返回的 5 告诉软件这次确认的是哪个中断。
+图中第 1 步合并了发送侧 CPU 接口和分发器的路由。第 4 步的 IRQ 请求交给 PE1 的异常硬件，处理器进入向量后，入口软件才在第 6 步读 `ICC_IAR1_EL1`。留意第 7、8 步，两条箭头都从 CPU 接口出发，去向却不同。
 
 ```mermaid
 ---
@@ -55,13 +55,13 @@ sequenceDiagram
     Note over TX,RX: PE1 接收非安全 Group 1 中断，EOImode = 0。<br/>本轮只发一次 SGI 5。
     TX-)RD: 发 SGI 5<br/>经分发器路由
     RD->>RD: SGI 5 挂起
-    RD->>CI: 递交候选 5
+    RD->>CI: Set 递交候选 5
     CI-)HW: 发出 IRQ 请求
     HW->>+RX: 保存返回状态<br/>进入 IRQ 向量
     RX->>CI: 读 ICC_IAR1_EL1
     CI-->>RX: 返回 INTID 5
-    CI->>RD: 清挂起、置活动
-    Note over RD,CI: SGI 5 进入 Active，<br/>占用运行优先级。
+    CI-->>RD: Activate 回应 Set
+    Note over RD,CI: 再分发器收到后<br/>清挂起、置活动。
     RX->>RX: 检查并处理待办
     RX->>CI: 写 ICC_EOIR1_EL1 = 5
     CI->>RD: 停用 SGI 5
@@ -69,7 +69,13 @@ sequenceDiagram
     RX-->>-HW: 恢复现场<br/>执行 ERET
 ```
 
-第 2、8、11 步改变的是 **PE1 的同一个 SGI 5 实例**。本例采用 `EOImode=0`，PE1 软件在第 10 步写 `ICC_EOIR1_EL1`，核侧接口降低运行优先级并发起第 11 步的停用。PE0 从中得不到工作已经完成的回执。假如第 9 步只是把任务交给一个稍后运行的线程，SGI 5 已经停用时，那项工作可能还没开始。
+**第 7、8 步来自同一次有效的 IAR 读取。** 两行分别画出软件得到的读值和硬件发出的消息，行号不规定哪个先到。第 7 步是软件看到的结果。PE1 读到 5，架构上已确认 SGI 5，CPU 接口也已把这次中断计入运行优先级。第 8 步画的是这个动作怎样传到再分发器。在图示的 GIC Stream 通路上，CPU 接口用 `Activate` 回应第 3 步的 `Set`。再分发器收到后清除 SGI 5 的挂起位、置活动位，等更新可见后才向 CPU 接口返回 `Activate Acknowledge`。图中省略了这条硬件应答。
+
+假如 PE1 拿到 5 就立刻去读 `GICR_ISACTIVER0` 的第 5 位，能保证读到 1 吗？不能，更新可能还在路上。若确实要在停用前核对这一位，PE1 可在读 IAR 后执行同时覆盖读和写的 **数据同步屏障（DSB）**，再访问自己的再分发器。正常处理中，软件凭 IAR 的有效读值就能分派工作，无须轮询活动位。
+
+本例采用 `EOImode=0`。PE1 软件在第 10 步写 `ICC_EOIR1_EL1`，CPU 接口降低运行优先级并发起第 11 步的停用。PE0 从中得不到工作已经完成的回执。假如第 9 步只是把任务交给一个稍后运行的线程，SGI 5 已经停用时，那项工作可能还没开始。
+
+> 确认与可见性见 [IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb) §12.1.6（12-195～12-196）、附录 A.4.1～A.4.2（A-896）和 [GIC Stream Protocol Interface，版本 B](https://documentation-service.arm.com/static/5f2aceb660a93e65927bbf01) §4.2 图 3 及其说明（PDF 第 16～17 页）。
 
 #### (1)\_工作结果需要自己的完成记录
 
