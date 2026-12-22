@@ -191,7 +191,7 @@ IRM 为 1 时，四个 Aff 字段的值是 UNKNOWN，读回也无法借它们推
 
 ### 12.2.3\_多个PE上的同号PPI\_为什么不是广播
 
-假设调试记录显示，PE0、PE1、PE2 都读到了 INTID 27。难道 GIC 又能把一次请求广播给三颗 PE 了？
+事后汇总三颗 PE 的中断日志，发现 PE0、PE1、PE2 的入口都曾读到 INTID 27。难道 GIC 又能把一次请求广播给三颗 PE 了？
 
 27 落在 **私有外设中断（Private Peripheral Interrupt，PPI）** 的范围。让三个 PE 的本地定时器恰好都接到 PPI 27，就能得到这样的记录。这里假设的是三路独立事件，编号用于说明私有实例，不代表具体芯片接线。
 
@@ -199,11 +199,11 @@ IRM 为 1 时，四个 Aff 字段的值是 UNKNOWN，读回也无法借它们推
 
 ![PE0、PE1、PE2 的 PPI 27 各有独立的来源状态、CPU 接口和确认完成路径](../../../../assets/images/gic/gicv3_cpu_ppi_instances.svg)
 
-这里用边沿触发、合并完成模式举例，并假定没有后续边沿。三路都按前文非安全 EL1 接收 Non-secure Group 1 的条件呈现 IRQ。每行都画出从请求到完成的路径，框中的状态取自同一示例时刻。顺着 PE2 的绿色虚线回看 RD2，PE2 的退出代码写 EOIR 后，GIC 已把这一路改为 Inactive。此时 RD0 仍可为 Pending，RD1 仍可为 Active。
+这里用边沿触发、合并完成模式举例，并假定没有后续边沿。三路都按前文非安全 EL1 接收 Non-secure Group 1 的条件呈现 IRQ。图中每行都画出了完整路径，状态框取自 **同一时刻的快照**。此时 PE2 已读 IAR 确认并写 EOIR 完成，RD2 的 PPI 27 已回到 Inactive。PE1 已确认，尚未写 EOIR，RD1 的 PPI 27 为 Active。PE0 还没有确认，RD0 的 PPI 27 仍为 Pending。
 
-假设此后只有 PE1 的退出代码为刚才的确认写入 EOIR。GIC 硬件把 PE1 那份状态从 Active 改为 Inactive，PE0 的同号来源仍在等确认。于是日志里相同的数字 27，连同执行读取的 PE 身份，才标出了这三份不同的状态。
+接着让 PE1 写 EOIR，GIC 只把 PE1 那份状态改成 Inactive。再往后，PE0 的入口读 `ICC_IAR1_EL1` 取得 27，日志里才有了 PE0 的那条记录。**这次读取本身就确认了中断**，使 RD0 的 PPI 27 从 Pending 变为 Active。调试时要记录入口已经取得的确认值，额外再读一次 IAR 可能确认另一个中断。
 
-> 官方对照：[规范 IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb)，1.2.1 的 Private Peripheral Interrupt 定义、3.1 The GIC logical components（3-42）及 4.3 Private Peripheral Interrupts（4-59）。图为本专题按“每 PE 私有实例”规则绘制的示意图。
+> [IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb) §1.2.1、§3.1（3-42）和 §4.3（4-59）说明 PPI 的私有归属。确认及完成见 §4.1.1～4.1.2，读 `ICC_IAR1_EL1` 的副作用见 §12.2.14（12-255）。
 
 如果希望同时通知 PE1 和 PE2，既不能靠一次 1-of-N SPI，也不能把本地 PPI 改路由。下一章让 PE0 主动发出一条 SGI，看硬件如何选择多个目标，软件又怎样把待办交给它们。
 
