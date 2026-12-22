@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="930" height="838" viewBox="0 0 930 838" role="img" aria-labelledby="title desc">
 <title id="title">PE0 和 PE1 共用一个 PPI 块时的 SGI 5 传递</title>
-<desc id="desc">PE0 经 CPU Interface 写生成寄存器，上行 Generate SGI 进入 PPI 块，再经 Distributor 路由回同一块，按 PE1 的目标状态和优先级交付候选。发送侧确认单独标出，不表示目标已挂起。</desc>
+<desc id="desc">PE0 经 CPU Interface 写生成寄存器，上行 Generate SGI 进入 PPI 块，本例假设经 Distributor 路由回同一块，按 PE1 的目标状态和优先级交付候选。发送侧确认单独标出，不表示目标已挂起。</desc>
 <defs>
 <marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
 <marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
@@ -36,9 +36,9 @@
 <text x="878" y="100" text-anchor="middle" fill="#143149">异常逻辑</text>
 <path d="M878 114L878 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
 <text x="20" y="734" text-anchor="start" fill="#143149">橙色为软件访问，蓝色为传输与选择，绿色虚线为生成确认，紫色为异常。灰虚线为各列生命线。</text>
-<text x="20" y="761" text-anchor="start" fill="#516679">步骤 2 的应答与步骤 3～8 分开追踪。应答允许 PE0 再发生成命令，未规定与内部转发的先后。</text>
+<text x="20" y="761" text-anchor="start" fill="#516679">步骤 2 的应答可先于目标挂起。步骤 3～4 为同块经分发器转发的示例，手册未规定同块必须折返。</text>
 <path d="M20 795L910 795" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
-<text x="20" y="822" text-anchor="start" fill="#516679">据 IHI0069 H.b §3.1、§4.4、A.4.9～A.4.10、A.4.14  ·  GIC-600 r1p6 TRM §2.1.1、§2.2</text>
+<text x="20" y="822" text-anchor="start" fill="#516679">据 IHI0069 H.b §3.1、§4.4、A.4.9～A.4.10、A.4.14  ·  GIC-600 r1p6 TRM §2.1～§2.2</text>
 <rect x="12" y="167" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
 <text x="28" y="187" text-anchor="middle" fill="#a84c09" font-weight="700">1</text>
 <rect x="91" y="124" width="173" height="50" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
@@ -78,8 +78,8 @@
 <rect x="12" y="552" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="572" text-anchor="middle" fill="#145a9b" font-weight="700">6</text>
 <rect x="261.5" y="537" width="309" height="58" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
-<text x="416" y="560.5" text-anchor="middle" fill="#145a9b" font-weight="700">取 PE1 的 SGI 5 优先级</text>
-<text x="416" y="583.5" text-anchor="middle" fill="#145a9b" font-weight="700">与 SPI 65、PPI 27 比较，5 获选</text>
+<text x="416" y="560.5" text-anchor="middle" fill="#145a9b" font-weight="700">SGI 5 获选  ·  0x20</text>
+<text x="416" y="583.5" text-anchor="middle" fill="#145a9b" font-weight="700">PPI 27 为 0x40，SPI 65 为 0x60</text>
 <rect x="12" y="630" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="650" text-anchor="middle" fill="#145a9b" font-weight="700">7</text>
 <rect x="452" y="609" width="260" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>

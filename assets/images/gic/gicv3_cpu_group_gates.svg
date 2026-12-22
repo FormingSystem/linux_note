@@ -69,7 +69,7 @@
 <text x="332" y="427" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">退出候选。SGI 能否单独关闭</text>
 <text x="332" y="452" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">由实现定义。</text>
 <rect x="16" y="491" width="1030" height="74" rx="7" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
-<text x="31" y="518" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:16px">只关闭 PE0 对该组的接收，且其他条件都允许时，① 还有两种情况。</text>
+<text x="31" y="518" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:16px">PE0 未休眠（ProcessorSleep=0）。只关闭它对该组的接收，观察 ① 会怎样选择。</text>
 <text x="31" y="548" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">1-of-N 不选 PE0。固定目标来源是否仍参加选择由实现定义，若胜出却被 ② 挡住，可能阻挡另一组的低优先级来源。</text>
-<text x="18" y="598" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">蓝色为共享与候选，绿色为本地控制，紫色为异常。依据 IHI 0069H.b §4.7～§4.8、Exception model 1.0 §5。</text>
+<text x="18" y="598" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">蓝色为共享与候选，绿色为本地控制，紫色为异常。依据 IHI 0069H.b §4.7～§4.8、§12.11.2、Exception model 1.0 §5。</text>
 </svg>
