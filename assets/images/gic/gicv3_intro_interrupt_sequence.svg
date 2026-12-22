@@ -102,7 +102,7 @@
 <path d="M727.5 596h30v16H727.5" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
 <circle cx="36" cy="643" r="14" fill="#ac5016"/>
 <text x="36" y="649" text-anchor="middle" font-size="16" font-weight="700" fill="white">14</text>
-<text x="62" y="649" text-anchor="start" font-size="16" fill="#142f48">按设备规则解除请求条件</text>
+<text x="62" y="649" text-anchor="start" font-size="16" fill="#142f48">核实请求，按需清除</text>
 <circle cx="727.5" cy="643" r="3.5" fill="#ac5016"/>
 <path d="M727.5 643H441.5" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
 <circle cx="36" cy="682" r="14" fill="#ac5016"/>
