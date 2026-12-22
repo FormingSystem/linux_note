@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="1196" viewBox="0 0 842 1196" role="img" aria-labelledby="title desc">
+<title id="title">GICv3 物理中断的十八章阅读路线</title>
+<desc id="desc">沿左侧主线从一个字符开始，经过中断控制器、核侧与消息路径，最后回到 UART。第二章可借 RK3588 的集成证据核对第四章的实际连接。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="842" height="1196" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="20" y="31" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">沿章节向下读   /   每解决一个问题，就能追问下一步</text>
+<text x="817" y="31" text-anchor="end" font-size="16" fill="#ac5016">虚线为芯片核对支路</text>
+<rect x="16" y="48" width="810" height="236" rx="8" fill="#eef5fc" stroke="none" stroke-width="1.6"/>
+<text x="88" y="172" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">从外设到芯片</text>
+<path d="M192 92v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="192" cy="76" r="17" fill="#195c9f"/>
+<text x="192" y="82" text-anchor="middle" font-size="16" font-weight="700" fill="white">01</text>
+<text x="225" y="82" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">事件怎样成为请求</text>
+<text x="475" y="82" text-anchor="start" font-size="16" fill="#142f48">控制器要承担什么职责？</text>
+<path d="M192 152v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="192" cy="136" r="17" fill="#195c9f"/>
+<text x="192" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="white">02</text>
+<text x="225" y="142" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">规范、产品与芯片身份</text>
+<text x="475" y="142" text-anchor="start" font-size="16" fill="#142f48">GICv3.0 规定哪些接口？</text>
+<path d="M192 212v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="192" cy="196" r="17" fill="#195c9f"/>
+<text x="192" y="202" text-anchor="middle" font-size="16" font-weight="700" fill="white">03</text>
+<text x="225" y="202" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">逻辑角色与编程接口</text>
+<text x="475" y="202" text-anchor="start" font-size="16" fill="#142f48">逻辑组件落在哪些块？</text>
+<circle cx="192" cy="256" r="17" fill="#195c9f"/>
+<text x="192" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="white">04</text>
+<text x="225" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">GIC-600 物理块与端口</text>
+<text x="475" y="262" text-anchor="start" font-size="16" fill="#142f48">怎样找到配置的实际地址？</text>
+<rect x="16" y="288" width="810" height="296" rx="8" fill="#eaf8f4" stroke="none" stroke-width="1.6"/>
+<text x="88" y="429" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">一次中断</text>
+<text x="88" y="455" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">怎样完成</text>
+<path d="M192 332v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<circle cx="192" cy="316" r="17" fill="#087569"/>
+<text x="192" y="322" text-anchor="middle" font-size="16" font-weight="700" fill="white">05</text>
+<text x="225" y="322" text-anchor="start" font-size="17" font-weight="700" fill="#087569">寄存器位图与编号索引</text>
+<path d="M461 316h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="322" text-anchor="start" font-size="16" fill="#142f48">读写怎样改变中断状态？</text>
+<path d="M192 392v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<circle cx="192" cy="376" r="17" fill="#087569"/>
+<text x="192" y="382" text-anchor="middle" font-size="16" font-weight="700" fill="white">06</text>
+<text x="225" y="382" text-anchor="start" font-size="17" font-weight="700" fill="#087569">确认、处理与完成周期</text>
+<path d="M461 376h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="382" text-anchor="start" font-size="16" fill="#142f48">已挂起的请求谁先获选？</text>
+<path d="M192 452v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<circle cx="192" cy="436" r="17" fill="#087569"/>
+<text x="192" y="442" text-anchor="middle" font-size="16" font-weight="700" fill="white">07</text>
+<text x="225" y="442" text-anchor="start" font-size="17" font-weight="700" fill="#087569">优先级与门槛</text>
+<path d="M461 436h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="442" text-anchor="start" font-size="16" fill="#142f48">不同候选怎样逐段传递？</text>
+<path d="M192 512v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<circle cx="192" cy="496" r="17" fill="#087569"/>
+<text x="192" y="502" text-anchor="middle" font-size="16" font-weight="700" fill="white">08</text>
+<text x="225" y="502" text-anchor="start" font-size="17" font-weight="700" fill="#087569">候选传递与拥挤仲裁</text>
+<path d="M461 496h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="502" text-anchor="start" font-size="16" fill="#142f48">送到核侧就会进入异常吗？</text>
+<circle cx="192" cy="556" r="17" fill="#087569"/>
+<text x="192" y="562" text-anchor="middle" font-size="16" font-weight="700" fill="white">09</text>
+<text x="225" y="562" text-anchor="start" font-size="17" font-weight="700" fill="#087569">PE 屏蔽与嵌套恢复</text>
+<path d="M461 556h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="562" text-anchor="start" font-size="16" fill="#142f48">谁有权配置，由谁接收？</text>
+<rect x="16" y="588" width="810" height="236" rx="8" fill="#f6f2fd" stroke="none" stroke-width="1.6"/>
+<text x="88" y="712" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">谁能接收</text>
+<path d="M192 632v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="192" cy="616" r="17" fill="#6940a6"/>
+<text x="192" y="622" text-anchor="middle" font-size="16" font-weight="700" fill="white">10</text>
+<text x="225" y="622" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">权限、安全组与异常路由</text>
+<path d="M461 616h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="622" text-anchor="start" font-size="16" fill="#142f48">各入口按什么顺序准备？</text>
+<path d="M192 692v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="192" cy="676" r="17" fill="#6940a6"/>
+<text x="192" y="682" text-anchor="middle" font-size="16" font-weight="700" fill="white">11</text>
+<text x="225" y="682" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">初始化与硬件完成握手</text>
+<path d="M461 676h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="682" text-anchor="start" font-size="16" fill="#142f48">怎样更换接收者？</text>
+<path d="M192 752v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="192" cy="736" r="17" fill="#6940a6"/>
+<text x="192" y="742" text-anchor="middle" font-size="16" font-weight="700" fill="white">12</text>
+<text x="225" y="742" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">SPI 目标与每 PE 状态</text>
+<path d="M461 736h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="742" text-anchor="start" font-size="16" fill="#142f48">如何通知多个核，目标下线怎么办？</text>
+<circle cx="192" cy="796" r="17" fill="#6940a6"/>
+<text x="192" y="802" text-anchor="middle" font-size="16" font-weight="700" fill="white">13</text>
+<text x="225" y="802" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">SGI 通知与电源交接</text>
+<path d="M461 796h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="802" text-anchor="start" font-size="16" fill="#142f48">设备事件变多，状态放在哪里？</text>
+<rect x="16" y="828" width="810" height="176" rx="8" fill="#eef5fc" stroke="none" stroke-width="1.6"/>
+<text x="88" y="909" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">设备消息</text>
+<text x="88" y="935" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">怎样翻译</text>
+<path d="M192 872v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="192" cy="856" r="17" fill="#195c9f"/>
+<text x="192" y="862" text-anchor="middle" font-size="16" font-weight="700" fill="white">14</text>
+<text x="225" y="862" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">LPI 的内存状态</text>
+<path d="M461 856h35" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="513" y="862" text-anchor="start" font-size="16" fill="#142f48">怎样区分不同设备的同号事件？</text>
+<path d="M192 932v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="192" cy="916" r="17" fill="#195c9f"/>
+<text x="192" y="922" text-anchor="middle" font-size="16" font-weight="700" fill="white">15</text>
+<text x="225" y="922" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">设备身份与 ITS 实现</text>
+<path d="M461 916h35" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="513" y="922" text-anchor="start" font-size="16" fill="#142f48">翻译规则由谁维护？</text>
+<circle cx="192" cy="976" r="17" fill="#195c9f"/>
+<text x="192" y="982" text-anchor="middle" font-size="16" font-weight="700" fill="white">16</text>
+<text x="225" y="982" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">翻译表、命令队列与完成</text>
+<path d="M461 976h35" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="513" y="982" text-anchor="start" font-size="16" fill="#142f48">怎样把系统交给运行软件？</text>
+<rect x="16" y="1008" width="810" height="116" rx="8" fill="#eaf8f4" stroke="none" stroke-width="1.6"/>
+<text x="88" y="1072" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">交接与复盘</text>
+<path d="M192 1052v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<circle cx="192" cy="1036" r="17" fill="#087569"/>
+<text x="192" y="1042" text-anchor="middle" font-size="16" font-weight="700" fill="white">17</text>
+<text x="225" y="1042" text-anchor="start" font-size="17" font-weight="700" fill="#087569">软件交接与分层排障</text>
+<path d="M461 1036h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="1042" text-anchor="start" font-size="16" fill="#142f48">能沿同一次事件定位故障吗？</text>
+<circle cx="192" cy="1096" r="17" fill="#087569"/>
+<text x="192" y="1102" text-anchor="middle" font-size="16" font-weight="700" fill="white">18</text>
+<text x="225" y="1102" text-anchor="start" font-size="17" font-weight="700" fill="#087569">UART 全流程复盘</text>
+<path d="M461 1096h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="513" y="1102" text-anchor="start" font-size="16" fill="#142f48">从接收缓冲区追到异常返回。</text>
+<rect x="688" y="102" width="124" height="166" rx="7" fill="#fff9ee" stroke="#ac5016" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="750" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">RK3588</text>
+<text x="750" y="154" text-anchor="middle" font-size="16" fill="#142f48">核对集成身份</text>
+<text x="750" y="180" text-anchor="middle" font-size="16" fill="#142f48">表 11-1</text>
+<text x="750" y="206" text-anchor="middle" font-size="16" fill="#142f48">图 11-1</text>
+<text x="750" y="232" text-anchor="middle" font-size="16" fill="#142f48">实例与连接</text>
+<path d="M661 136H687" fill="none" stroke="#ac5016" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arr_o)"/>
+<path d="M688 256H668" fill="none" stroke="#ac5016" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arr_o)"/>
+<path d="M192 272v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<path d="M192 572v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<path d="M192 812v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<path d="M192 992v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="20" y="1164" text-anchor="start" font-size="16" fill="#546b80">主线编号对应正文。第 02 章确认采用的产品，第 04 章结合芯片手册核对块数与接口。</text>
+</svg>

@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="760" viewBox="0 0 820 760" role="img" aria-labelledby="title desc">
+<title id="title">从串口接收问题到物理中断应用，再到虚拟化</title>
+<desc id="desc">A 至 H 是 RK3588 的物理中断学习主线。只有需要虚拟机时才继续 V，在理解转发成本后另选平台研究 X。字母表示学习依赖。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="820" height="760" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="12" y="10" width="796" height="489" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="24" y="23" width="5" height="19" rx="2" fill="#195c9f" stroke="none" stroke-width="1.6"/>
+<text x="38" y="39" text-anchor="start" font-size="18" font-weight="700" fill="#195c9f">物理中断主线   /   从同一个串口接收问题出发</text>
+<rect x="12" y="532" width="796" height="154" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="24" y="545" width="5" height="19" rx="2" fill="#6940a6" stroke="none" stroke-width="1.6"/>
+<text x="38" y="561" text-anchor="start" font-size="18" font-weight="700" fill="#6940a6">扩展方向   /   需要运行虚拟机时再进入</text>
+<circle cx="54" cy="76" r="18" fill="#195c9f"/>
+<text x="54" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">A</text>
+<text x="91" y="82" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">外设事件与运行中的程序</text>
+<text x="414" y="82" text-anchor="start" font-size="16" fill="#142f48">轮询能发现数据，等待和开销怎样平衡？</text>
+<path d="M54 94v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="130" r="18" fill="#195c9f"/>
+<text x="54" y="136" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">B</text>
+<text x="91" y="136" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">推演请求与控制器职责</text>
+<text x="414" y="136" text-anchor="start" font-size="16" fill="#142f48">来源和处理器增多，谁选择服务对象？</text>
+<path d="M54 148v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="184" r="18" fill="#195c9f"/>
+<text x="54" y="190" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">C</text>
+<text x="91" y="190" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">GICv3.0 逻辑与 GIC-600 实现</text>
+<text x="414" y="190" text-anchor="start" font-size="16" fill="#142f48">沿一次请求，哪些状态会改变？</text>
+<path d="M54 202v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="238" r="18" fill="#195c9f"/>
+<text x="54" y="244" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">D</text>
+<text x="91" y="244" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">确认、处理、完成与再次触发</text>
+<text x="414" y="244" text-anchor="start" font-size="16" fill="#142f48">并发、优先级和启动条件怎样影响接收？</text>
+<path d="M54 256v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="292" r="18" fill="#195c9f"/>
+<text x="54" y="298" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">E</text>
+<text x="91" y="298" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">初始化、核间通知与电源交接</text>
+<text x="414" y="298" text-anchor="start" font-size="16" fill="#142f48">这些条件由芯片和软件怎样落实？</text>
+<path d="M54 310v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="346" r="18" fill="#195c9f"/>
+<text x="54" y="352" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">F</text>
+<text x="91" y="352" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">RK3588 集成与 Linux 接口</text>
+<text x="414" y="352" text-anchor="start" font-size="16" fill="#142f48">设备改用一次写事务，如何确定目标？</text>
+<path d="M54 364v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="400" r="18" fill="#195c9f"/>
+<text x="54" y="406" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">G</text>
+<text x="91" y="406" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">从消息翻译到目标中断</text>
+<text x="414" y="406" text-anchor="start" font-size="16" fill="#142f48">能把故障定位到具体的交接环节吗？</text>
+<path d="M54 418v17" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="54" cy="454" r="18" fill="#087569"/>
+<text x="54" y="460" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">H</text>
+<text x="91" y="460" text-anchor="start" font-size="17" font-weight="700" fill="#087569">RK3588 常规物理中断应用</text>
+<text x="414" y="460" text-anchor="start" font-size="16" fill="#142f48">沿串口接收、分发、清源和返回复盘。</text>
+<path d="M54 472V518H18V598H35" fill="none" stroke="#6940a6" stroke-width="2.1" stroke-dasharray="5 5" marker-end="url(#arr_v)"/>
+<text x="68" y="524" text-anchor="start" font-size="16" font-weight="700" fill="#6940a6">选读</text>
+<circle cx="54" cy="598" r="18" fill="#6940a6"/>
+<text x="54" y="604" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">V</text>
+<text x="91" y="604" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">GICv3 虚拟化能力</text>
+<text x="414" y="604" text-anchor="start" font-size="16" fill="#142f48">虚拟机上线后，软件转发付出哪些代价？</text>
+<path d="M54 616v17" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="54" cy="652" r="18" fill="#6940a6"/>
+<text x="54" y="658" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">X</text>
+<text x="91" y="658" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">GICv4.0 与后续 v4.1</text>
+<text x="414" y="658" text-anchor="start" font-size="16" fill="#142f48">换用支持相应功能的平台，再比较实现。</text>
+<path d="M18 714H802" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="744" text-anchor="start" font-size="16" fill="#546b80">字母与下方阶段表对应。箭头只表示学习依赖，A～H 可以独立学习，V、X 分别扩展。</text>
+</svg>
