@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1068" height="542" viewBox="0 0 1068 542" role="img" aria-labelledby="title desc">
+<title id="title">UART 非空通知和字节搬运的两条路径</title>
+<desc id="desc">A 先进入 UART 的 FIFO 并触发电平请求。公共入口确认后，B 和 C 到达。串口 ISR 每次从数据寄存器读出队首，再写入普通内存的软件接收队列。GIC 只记录通知状态。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="1068" height="542" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="30" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:18px">UART 教学模型  ·  A 先到并触发中断，入口确认后 B、C 也到达。图示 ISR 第一次读之前。</text>
+<rect x="16" y="55" width="255" height="319" rx="10" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="143" y="85" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:18px">UART 接收硬件</text>
+<rect x="35" y="104" width="217" height="58" rx="8" fill="#ffffff" stroke="#a4520c" stroke-width="1.5"/>
+<text x="143.5" y="126.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">S1  串口输入</text>
+<text x="143.5" y="150.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">接收逻辑写入队尾</text>
+<path d="M143 162V203" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="199" y="189" text-anchor="middle" style="fill:#155b9f;font-weight:400;font-size:16px">依次入队</text>
+<rect x="35" y="203" width="217" height="151" rx="6" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="143" y="229" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">硬件 FIFO</text>
+<rect x="51" y="242" width="56" height="43" rx="4" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="79" y="270" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:18px">C</text>
+<rect x="115" y="242" width="56" height="43" rx="4" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="143" y="270" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:18px">B</text>
+<rect x="179" y="242" width="56" height="43" rx="4" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="207" y="270" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:18px">A</text>
+<text x="79" y="306" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">尾</text>
+<text x="207" y="306" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">首</text>
+<text x="143" y="339" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">读数据寄存器弹出队首</text>
+<rect x="356" y="55" width="226" height="210" rx="10" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="469" y="83" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:18px">S2  ·  GIC</text>
+<text x="469" y="111" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">SPI 来源状态</text>
+<rect x="373" y="128" width="192" height="40" rx="5" fill="#ffffff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="469" y="154" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Pending / Active</text>
+<text x="469" y="192" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">接收侧检查递送条件</text>
+<text x="469" y="222" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">CPU Interface</text>
+<text x="469" y="248" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">确认后返回 INTID</text>
+<path d="M252 218H296V143H356" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="313" y="109" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">FIFO 非空</text>
+<text x="313" y="131" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">保持电平</text>
+<rect x="683" y="55" width="206" height="369" rx="10" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="786" y="84" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:18px">目标 PE</text>
+<rect x="697" y="99" width="178" height="88" rx="8" fill="#ffffff" stroke="#006f66" stroke-width="1.5"/>
+<text x="786.0" y="124.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">异常硬件</text>
+<text x="786.0" y="148.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">路由与屏蔽允许</text>
+<text x="786.0" y="172.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">保存返回状态</text>
+<path d="M582 143H697" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="639" y="130" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">呈现 IRQ</text>
+<path d="M786 187V225" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="797" y="212" text-anchor="start" style="fill:#6941ae;font-weight:400;font-size:16px">转向量</text>
+<rect x="697" y="225" width="178" height="72" rx="8" fill="#ffffff" stroke="#006f66" stroke-width="1.5"/>
+<text x="786.0" y="254.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">S3  公共入口软件</text>
+<text x="786.0" y="278.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">保存软件现场</text>
+<path d="M697 242H582" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="634" y="228" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">读 IAR 确认</text>
+<path d="M582 254H602V279H697" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="649" y="269" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">INTID</text>
+<path d="M786 297V341" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="798" y="325" text-anchor="start" style="fill:#6941ae;font-weight:400;font-size:16px">分派</text>
+<rect x="697" y="341" width="178" height="67" rx="8" fill="#ffffff" stroke="#006f66" stroke-width="1.5"/>
+<text x="786.0" y="367.5" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">S4  串口 ISR</text>
+<text x="786.0" y="391.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">本 PE 执行读写</text>
+<path d="M697 359H271" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="473" y="347" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">①  读同一 UART 数据寄存器，每次取一个字节</text>
+<path d="M252 262H260V395H697" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="455" y="421" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">②  队首依次返回 A、B、C，最后撤销非空请求</text>
+<path d="M875 375H944" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="916" y="360" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">③ 写</text>
+<rect x="944" y="227" width="108" height="197" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="998" y="255" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">普通内存</text>
+<text x="998" y="284" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">接收队列</text>
+<rect x="967" y="298" width="62" height="32" rx="4" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="998" y="320" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:17px">A</text>
+<rect x="967" y="334" width="62" height="32" rx="4" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="998" y="356" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:17px">B</text>
+<rect x="967" y="370" width="62" height="32" rx="4" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="998" y="392" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:17px">C</text>
+<text x="998" y="212" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">搬运后</text>
+<path d="M18 449H1050" fill="none" stroke="#c5d3df" stroke-width="1"/>
+<path d="M18 476h34" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="62" y="481" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">通知或执行转移</text>
+<path d="M236 476h34" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="280" y="481" text-anchor="start" style="fill:#a4520c;font-weight:700;font-size:16px">软件发起访问</text>
+<path d="M459 476h34" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="503" y="481" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">返回确认值</text>
+<path d="M665 476h34" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="709" y="481" text-anchor="start" style="fill:#155b9f;font-weight:700;font-size:16px">字节移动  ·  每个字节重复 ①～③</text>
+<text x="18" y="517" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">依据 IHI 0069H.b §3.1、§4.1 及 Arm Exception model 1.0 §5。非空电平、逐字节弹出与队列空间充足均为例设。</text>
+</svg>

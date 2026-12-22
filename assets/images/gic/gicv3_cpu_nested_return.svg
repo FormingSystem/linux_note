@@ -1,0 +1,198 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="884" height="896" viewBox="0 0 884 896" role="img" aria-labelledby="title desc">
+<title id="title">同一 PE 上 A 抢占 B 后的两次恢复</title>
+<desc id="desc">外层保存 B 之前的返回状态，内层保护被打断的 B。先后确认 B、A，按 A、B 的逆序各写一次 EOIR。每层由软件恢复现场，再由 ERET 恢复该层返回状态。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="884" height="896" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="29" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:17px">PE0  ·  同一 EL1 的 IRQ 嵌套，EOImode = 0。已确认 B，外层栈帧已保存，入口已允许嵌套。</text>
+<rect x="16" y="45" width="356" height="54" rx="6" fill="#15304b" stroke="none" stroke-width="1.5"/>
+<text x="30" y="78" text-anchor="start" style="fill:#ffffff;font-weight:700;font-size:17px">步骤 ↓    动作与可观察结果</text>
+<rect x="383.0" y="45" width="116.0" height="54" rx="6" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="441" y="66" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE0</text>
+<text x="441" y="89" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">CPU 接口</text>
+<rect x="505.0" y="45" width="116.0" height="54" rx="6" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="563" y="66" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE0</text>
+<text x="563" y="89" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">异常硬件</text>
+<rect x="627.0" y="45" width="116.0" height="54" rx="6" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="685" y="66" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE0 软件</text>
+<text x="685" y="89" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">入口与退出</text>
+<rect x="749.0" y="45" width="116.0" height="54" rx="6" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="807" y="66" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE0 软件</text>
+<text x="807" y="89" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">设备 ISR</text>
+<path d="M441 105v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 105v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 105v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 105v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="125" r="13" fill="#155b9f"/>
+<text x="36" y="130" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">1</text>
+<text x="61" y="131" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S4  设备 ISR 正在处理 B</text>
+<circle cx="807" cy="117" r="4" fill="#155b9f"/>
+<path d="M807 117h31v16h-31" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<rect x="16" y="145" width="852" height="31" rx="4" fill="#fff2df" stroke="none" stroke-width="1.5"/>
+<rect x="16" y="145" width="5" height="31" rx="1" fill="#a4520c" stroke="none" stroke-width="1.5"/>
+<text x="30" y="166" text-anchor="start" style="fill:#a4520c;font-weight:700;font-size:16px">A 打断 B  ·  内层保护 B，外层仍保留进入 B 之前的现场</text>
+<rect x="16" y="179" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 179v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 179v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 179v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 179v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="199" r="13" fill="#6941ae"/>
+<text x="36" y="204" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">2</text>
+<text x="61" y="205" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S2  A 满足抢占等条件，呈现 IRQ</text>
+<circle cx="441" cy="199" r="4" fill="#6941ae"/>
+<path d="M441 199H563" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<path d="M441 219v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 219v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 219v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 219v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="239" r="13" fill="#a4520c"/>
+<text x="36" y="244" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">3</text>
+<text x="61" y="245" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S3  写 ELR/SPSR，更新入口状态</text>
+<circle cx="563" cy="231" r="4" fill="#a4520c"/>
+<path d="M563 231h31v16h-31" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<rect x="16" y="259" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 259v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 259v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 259v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 259v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="279" r="13" fill="#155b9f"/>
+<text x="36" y="284" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">4</text>
+<text x="61" y="285" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">转到向量，执行公共入口</text>
+<circle cx="563" cy="279" r="4" fill="#155b9f"/>
+<path d="M563 279H685" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<path d="M441 299v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 299v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 299v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 299v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="319" r="13" fill="#a4520c"/>
+<text x="36" y="324" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">5</text>
+<text x="61" y="325" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">内层栈帧保存 B 的寄存器和返回状态</text>
+<circle cx="685" cy="311" r="4" fill="#a4520c"/>
+<path d="M685 311h31v16h-31" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<rect x="16" y="339" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 339v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 339v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 339v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 339v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="359" r="13" fill="#155b9f"/>
+<text x="36" y="364" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">6</text>
+<text x="61" y="365" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">读 IAR 确认 A</text>
+<circle cx="685" cy="359" r="4" fill="#155b9f"/>
+<path d="M685 359H441" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<path d="M441 379v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 379v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 379v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 379v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="399" r="13" fill="#006f66"/>
+<text x="36" y="404" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">7</text>
+<text x="61" y="405" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">返回 A 的确认值，入口完整保存</text>
+<circle cx="441" cy="399" r="4" fill="#006f66"/>
+<path d="M441 399H685" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<rect x="16" y="419" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 419v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 419v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 419v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 419v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="439" r="13" fill="#155b9f"/>
+<text x="36" y="444" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">8</text>
+<text x="61" y="445" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S4  根据 INTID 调用 A 的 ISR</text>
+<circle cx="685" cy="439" r="4" fill="#155b9f"/>
+<path d="M685 439H807" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<path d="M441 459v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 459v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 459v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 459v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="479" r="13" fill="#006f66"/>
+<text x="36" y="484" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">9</text>
+<text x="61" y="485" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">处理 A 的设备条件后，函数返回</text>
+<circle cx="807" cy="479" r="4" fill="#006f66"/>
+<path d="M807 479H685" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<rect x="16" y="499" width="852" height="31" rx="4" fill="#e3f6f1" stroke="none" stroke-width="1.5"/>
+<rect x="16" y="499" width="5" height="31" rx="1" fill="#006f66" stroke="none" stroke-width="1.5"/>
+<text x="30" y="520" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">先回到 B，再回到 B 之前  ·  两次 EOIR 与两次确认次序相反</text>
+<rect x="16" y="533" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 533v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 533v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 533v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 533v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="553" r="13" fill="#155b9f"/>
+<text x="36" y="558" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">10</text>
+<text x="61" y="559" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S5  写 A 的 EOIR，降优先级并停用 A</text>
+<circle cx="685" cy="553" r="4" fill="#155b9f"/>
+<path d="M685 553H441" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<path d="M441 573v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 573v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 573v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 573v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="593" r="13" fill="#006f66"/>
+<text x="36" y="598" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">11</text>
+<text x="61" y="599" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">由内层栈帧恢复 B 的寄存器及返回状态</text>
+<circle cx="685" cy="585" r="4" fill="#006f66"/>
+<path d="M685 585h31v16h-31" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<rect x="16" y="613" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 613v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 613v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 613v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 613v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="633" r="13" fill="#006f66"/>
+<text x="36" y="638" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">12</text>
+<text x="61" y="639" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S6  执行 ERET</text>
+<circle cx="685" cy="633" r="4" fill="#006f66"/>
+<path d="M685 633H563" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<path d="M441 653v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 653v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 653v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 653v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="673" r="13" fill="#006f66"/>
+<text x="36" y="678" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">13</text>
+<text x="61" y="679" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">恢复进入 A 之前的执行状态，继续 B</text>
+<circle cx="563" cy="673" r="4" fill="#006f66"/>
+<path d="M563 673H807" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<rect x="16" y="693" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 693v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 693v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 693v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 693v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="713" r="13" fill="#006f66"/>
+<text x="36" y="718" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">14</text>
+<text x="61" y="719" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">B 的设备处理函数返回</text>
+<circle cx="807" cy="713" r="4" fill="#006f66"/>
+<path d="M807 713H685" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<path d="M441 733v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 733v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 733v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 733v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="753" r="13" fill="#155b9f"/>
+<text x="36" y="758" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">15</text>
+<text x="61" y="759" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S5  写 B 的 EOIR，降优先级并停用 B</text>
+<circle cx="685" cy="753" r="4" fill="#155b9f"/>
+<path d="M685 753H441" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<rect x="16" y="773" width="852" height="40" rx="0" fill="#f8fafc" stroke="none" stroke-width="1.5"/>
+<path d="M441 773v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M563 773v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M685 773v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<path d="M807 773v40" fill="none" stroke="#98aabc" stroke-width="1.3" stroke-dasharray="3 5"/>
+<circle cx="36" cy="793" r="13" fill="#006f66"/>
+<text x="36" y="798" text-anchor="middle" style="fill:#ffffff;font-weight:700;font-size:16px">16</text>
+<text x="61" y="799" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">S6  恢复外层栈帧，执行 ERET 返回</text>
+<circle cx="685" cy="793" r="4" fill="#006f66"/>
+<path d="M685 793H563" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<path d="M16 818H868" fill="none" stroke="#c5d3df" stroke-width="1"/>
+<path d="M18 840h34" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="62" y="845" text-anchor="start" style="fill:#155b9f;font-weight:700;font-size:16px">调用或 GIC 访问</text>
+<path d="M236 840h34" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="280" y="845" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">IRQ 通知</text>
+<path d="M410 840h34" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="454" y="845" text-anchor="start" style="fill:#a4520c;font-weight:700;font-size:16px">现场保存</text>
+<path d="M588 840h34" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<text x="632" y="845" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">返回或恢复</text>
+<text x="18" y="873" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">灰虚线为生命线，向下只表先后。依据 IHI 0069H.b 图 4-2、§4.8.5 及 Exception model 1.0 §5。</text>
+</svg>

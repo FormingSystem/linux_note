@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1148" height="566" viewBox="0 0 1148 566" role="img" aria-labelledby="title desc">
+<title id="title">电平撤销和停用的三种先后关系</title>
+<desc id="desc">A 表示 GIC 观察到外设撤销电平。B 表示第一次停用生效。先 A 时走 B2、E1，先 B 且没有再次确认时走 E2、B1。若再次有效确认则走 E2、D、B2、E1，另欠一次完成。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="1148" height="566" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="30" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:18px">电平 SPI  ·  仅有电平维持 Pending，无软件置挂起，无新事件。沿箭头追踪同一来源。</text>
+<rect x="189" y="57" width="942" height="130" rx="9" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="205" y="84" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:17px">①  先观察到电平撤销</text>
+<rect x="189" y="202" width="942" height="130" rx="9" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="205" y="229" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:17px">②  先停用，期间没有再次确认</text>
+<rect x="189" y="347" width="942" height="130" rx="9" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="205" y="374" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:17px">③  先停用，随后再次确认</text>
+<rect x="996" y="96" width="120" height="74" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="1056.0" y="126.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">Inactive</text>
+<text x="1056.0" y="150.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">无活动义务</text>
+<rect x="996" y="241" width="120" height="74" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="1056.0" y="271.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">Inactive</text>
+<text x="1056.0" y="295.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">无活动义务</text>
+<rect x="996" y="386" width="120" height="74" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="1056.0" y="416.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">Inactive</text>
+<text x="1056.0" y="440.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">无活动义务</text>
+<rect x="18" y="182" width="134" height="108" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="85.0" y="205.0" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Active and</text>
+<text x="85.0" y="229.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">Pending</text>
+<text x="85.0" y="253.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">旧实例已确认</text>
+<text x="85.0" y="277.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">电平仍有效</text>
+<path d="M152 236H173" fill="none" stroke="#155b9f" stroke-width="2.3"/>
+<path d="M173 236V133H261" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<path d="M173 236V278H261" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)"/>
+<circle cx="173" cy="236" r="4" fill="#155b9f"/>
+<text x="222" y="119" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">A · B2</text>
+<text x="222" y="264" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">B · E2</text>
+<rect x="261" y="96" width="130" height="74" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="326.0" y="126.0" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Active</text>
+<text x="326.0" y="150.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">旧实例未停用</text>
+<rect x="261" y="241" width="130" height="74" rx="8" fill="#f3edff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="326.0" y="271.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">Pending</text>
+<text x="326.0" y="295.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">电平仍有效</text>
+<path d="M391 133H996" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)"/>
+<text x="683" y="120" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">B · E1    停用旧实例</text>
+<path d="M391 278H996" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="683" y="264" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">A · B1    此时观察到撤销</text>
+<path d="M414 278V423H508" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<circle cx="414" cy="278" r="4" fill="#6941ae"/>
+<text x="461" y="412" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">D · 读 IAR</text>
+<rect x="508" y="386" width="176" height="74" rx="8" fill="#f3edff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="596.0" y="416.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">Active and Pending</text>
+<text x="596.0" y="440.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">第二次确认生效</text>
+<path d="M684 423H753" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="718" y="408" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">A · B2</text>
+<rect x="753" y="386" width="123" height="74" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="814.5" y="416.0" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Active</text>
+<text x="814.5" y="440.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">新实例未停用</text>
+<path d="M876 423H996" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)"/>
+<text x="936" y="410" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">E1 · 再停用</text>
+<text x="936" y="451" text-anchor="middle" style="fill:#006f66;font-weight:400;font-size:16px">配对降优先级</text>
+<path d="M18 504h34" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="62" y="509" text-anchor="start" style="fill:#a4520c;font-weight:700;font-size:16px">A 观察到电平撤销</text>
+<path d="M264 504h34" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)"/>
+<text x="308" y="509" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">停用生效（B 指第一次停用）</text>
+<path d="M600 504h34" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="644" y="509" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">再递送并有效确认</text>
+<text x="18" y="544" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">依据 IHI 0069H.b §4.1.2 图 4-3。B1、B2、D、E1、E2 为原图标记。各线表示状态变化，长度不代表时间。</text>
+</svg>

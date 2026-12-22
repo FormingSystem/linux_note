@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1064" height="623" viewBox="0 0 1064 623" role="img" aria-labelledby="title desc">
+<title id="title">使能与异常路由的判断依赖</title>
+<desc id="desc">GIC 选择候选受来源使能和全局组许可约束。ICC 组使能决定能否呈现并影响部分来源的候选资格。优先级控制作用于呈现，处理器路由和屏蔽决定能否进入向量。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="1064" height="623" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="30" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:18px">以目标 PE0 为例  ·  只看使能、优先级与异常接收的依赖，虚线不表示硬件请求通路。</text>
+<rect x="16" y="63" width="259" height="90" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="145.5" y="89.0" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">全实例  ·  GICD_CTLR</text>
+<text x="145.5" y="113.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">对应安全组的全局使能</text>
+<text x="145.5" y="137.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">组关闭时该组来源退出候选</text>
+<rect x="16" y="190" width="259" height="107" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="145.5" y="224.5" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">每个 SPI 的使能位</text>
+<text x="145.5" y="248.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">GICD_ISENABLER&lt;n&gt;</text>
+<text x="145.5" y="272.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">GICD_ICENABLER&lt;n&gt;</text>
+<rect x="16" y="334" width="259" height="107" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="145.5" y="368.5" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE0 的 SGI / PPI 使能位</text>
+<text x="145.5" y="392.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">GICR_ISENABLER0</text>
+<text x="145.5" y="416.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">GICR_ICENABLER0</text>
+<rect x="332" y="205" width="202" height="162" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="433.0" y="243.0" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">①  选择候选</text>
+<text x="433.0" y="267.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">来源已 Pending</text>
+<text x="433.0" y="291.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">该来源和全局组开放</text>
+<text x="433.0" y="315.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">在合格来源中选出</text>
+<text x="433.0" y="339.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">优先级最高者</text>
+<path d="M275 108H302V228H332" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)" stroke-dasharray="6 5"/>
+<path d="M275 243H302V278H332" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)" stroke-dasharray="6 5"/>
+<path d="M275 387H302V336H332" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<rect x="332" y="63" width="446" height="88" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="555.0" y="100.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE0 的组接收使能  ·  ICC_IGRPEN*</text>
+<text x="555.0" y="124.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">关闭时不向本 PE 呈现该组中断</text>
+<path d="M433 151V205" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<text x="447" y="184" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">分情况影响选择</text>
+<path d="M684 151V205" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<text x="696" y="184" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">约束呈现</text>
+<rect x="604" y="205" width="174" height="162" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="691.0" y="243.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">②  CPU Interface</text>
+<text x="691.0" y="267.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">核对组接收许可</text>
+<text x="691.0" y="291.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">检查优先级条件</text>
+<text x="691.0" y="315.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">决定是否呈现</text>
+<text x="691.0" y="339.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">IRQ 或 FIQ</text>
+<path d="M534 285H604" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)" stroke-dasharray="6 5"/>
+<text x="569" y="270" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">候选</text>
+<rect x="851" y="205" width="195" height="162" rx="8" fill="#f3edff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="948.5" y="255.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">③  PE0 异常硬件</text>
+<text x="948.5" y="279.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">检查路由与屏蔽</text>
+<text x="948.5" y="303.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">决定本 PE 是否</text>
+<text x="948.5" y="327.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">转入相应异常向量</text>
+<path d="M778 285H851" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)" stroke-dasharray="6 5"/>
+<text x="815" y="270" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">输入</text>
+<rect x="838" y="63" width="208" height="88" rx="8" fill="#f3edff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="942.0" y="100.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">PE0 的异常状态</text>
+<text x="942.0" y="124.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">目标 EL、适用的 I / F 位</text>
+<path d="M945 151V205" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)" stroke-dasharray="6 5"/>
+<text x="957" y="184" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">仅约束 PE</text>
+<rect x="604" y="412" width="442" height="66" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="825.0" y="438.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE0 的优先级控制</text>
+<text x="825.0" y="462.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PMR 门槛，BPR 分组及运行优先级决定抢占条件</text>
+<path d="M690 412V367" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 5"/>
+<text x="332" y="402" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">单个中断关闭时，仅该来源</text>
+<text x="332" y="427" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">退出候选。SGI 能否单独关闭</text>
+<text x="332" y="452" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">由实现定义。</text>
+<rect x="16" y="491" width="1030" height="74" rx="7" fill="#f4f7fa" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="31" y="518" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:16px">只关闭 PE0 对该组的接收，且其他条件都允许时，① 还有两种情况。</text>
+<text x="31" y="548" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">1-of-N 不选 PE0。固定目标来源是否仍参加选择由实现定义，若胜出却被 ② 挡住，可能阻挡另一组的低优先级来源。</text>
+<text x="18" y="598" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">蓝色为共享与候选，绿色为本地控制，紫色为异常。依据 IHI 0069H.b §4.7～§4.8、Exception model 1.0 §5。</text>
+</svg>

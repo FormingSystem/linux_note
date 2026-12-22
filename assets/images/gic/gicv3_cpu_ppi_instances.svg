@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="594" viewBox="0 0 868 594" role="img" aria-labelledby="title desc">
+<title id="title">三个 PPI 27 独立触发、确认和完成</title>
+<desc id="desc">三个本地来源都用 PPI 27。对应的来源状态在各自的逻辑 Redistributor 中。一个 PE 的确认或停用只作用于自己的私有实例。示例采用边沿触发和合并模式。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="868" height="594" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="29" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:17px">PPI 27  ·  三个独立来源，本例均为边沿触发，EOImode = 0，无新边沿。</text>
+<rect x="16" y="46" width="836" height="142" rx="8" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<rect x="31" y="77" width="98" height="80" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="80.0" y="110.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">本地源 0</text>
+<text x="80.0" y="134.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">产生边沿</text>
+<path d="M129 117H209" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="169" y="103" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">PPI 27</text>
+<rect x="209" y="59" width="184" height="116" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="301" y="85" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">逻辑 RD0  ·  GICR</text>
+<text x="301" y="111" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PPI 27 的当前状态</text>
+<rect x="225" y="123" width="152" height="38" rx="5" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="301" y="148" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:17px">Pending</text>
+<rect x="469" y="77" width="129" height="80" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="533.5" y="110.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">CPU 接口 0</text>
+<text x="533.5" y="134.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">呈现与确认</text>
+<rect x="658" y="65" width="179" height="104" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="747.5" y="98.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE0</text>
+<text x="747.5" y="122.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">本核处理软件</text>
+<text x="747.5" y="146.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">尚未确认</text>
+<path d="M393 97H469" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="431" y="85" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">候选</text>
+<path d="M598 97H658" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="628" y="85" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">IRQ</text>
+<path d="M658 140H598" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<path d="M469 140H393" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="431" y="166" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">更新</text>
+<text x="628" y="166" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">读／写</text>
+<rect x="16" y="200" width="836" height="142" rx="8" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<rect x="31" y="231" width="98" height="80" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="80.0" y="264.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">本地源 1</text>
+<text x="80.0" y="288.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">产生边沿</text>
+<path d="M129 271H209" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="169" y="257" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">PPI 27</text>
+<rect x="209" y="213" width="184" height="116" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="301" y="239" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">逻辑 RD1  ·  GICR</text>
+<text x="301" y="265" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PPI 27 的当前状态</text>
+<rect x="225" y="277" width="152" height="38" rx="5" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="301" y="302" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:17px">Active</text>
+<rect x="469" y="231" width="129" height="80" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="533.5" y="264.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">CPU 接口 1</text>
+<text x="533.5" y="288.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">呈现与确认</text>
+<rect x="658" y="219" width="179" height="104" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="747.5" y="252.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE1</text>
+<text x="747.5" y="276.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">本核处理软件</text>
+<text x="747.5" y="300.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">已确认，待完成</text>
+<path d="M393 251H469" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="431" y="239" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">候选</text>
+<path d="M598 251H658" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="628" y="239" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">IRQ</text>
+<path d="M658 294H598" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<path d="M469 294H393" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="431" y="320" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">更新</text>
+<text x="628" y="320" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">读／写</text>
+<rect x="16" y="354" width="836" height="142" rx="8" fill="#f8fafc" stroke="#c5d3df" stroke-width="1.5"/>
+<rect x="31" y="385" width="98" height="80" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="80.0" y="418.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">本地源 2</text>
+<text x="80.0" y="442.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">产生边沿</text>
+<path d="M129 425H209" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="169" y="411" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">PPI 27</text>
+<rect x="209" y="367" width="184" height="116" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="301" y="393" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">逻辑 RD2  ·  GICR</text>
+<text x="301" y="419" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PPI 27 的当前状态</text>
+<rect x="225" y="431" width="152" height="38" rx="5" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="301" y="456" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:17px">Inactive</text>
+<rect x="469" y="385" width="129" height="80" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="533.5" y="418.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">CPU 接口 2</text>
+<text x="533.5" y="442.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">呈现与确认</text>
+<rect x="658" y="373" width="179" height="104" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="747.5" y="406.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE2</text>
+<text x="747.5" y="430.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">本核处理软件</text>
+<text x="747.5" y="454.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">已写 EOIR</text>
+<path d="M393 405H469" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="431" y="393" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">候选</text>
+<path d="M598 405H658" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="628" y="393" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">IRQ</text>
+<path d="M658 448H598" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<path d="M469 448H393" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="431" y="474" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">更新</text>
+<text x="628" y="474" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">读／写</text>
+<path d="M18 526h34" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="62" y="531" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">请求或异常</text>
+<path d="M199 526h34" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="243" y="531" text-anchor="start" style="fill:#155b9f;font-weight:700;font-size:16px">递送候选</text>
+<path d="M356 526h34" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="6 4"/>
+<text x="400" y="531" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">读 IAR 确认、写 EOIR 完成，分别更新本行状态</text>
+<text x="18" y="558" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">各行画出完整职责，状态取自同一示例时刻。PE2 已完成，PE0、PE1 的实例保持各自进度。</text>
+<text x="18" y="583" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">依据 IHI 0069H.b 图 3-1、§4.1、§4.3。编号为教学假设，RD 数量不代表物理 PPI 块数量。</text>
+</svg>

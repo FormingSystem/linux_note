@@ -62,29 +62,11 @@ GICv3 用 **亲和性（Affinity）** 标识处理器在硬件层次中的位置
 
 下面是依据架构语义绘制的两种路由结果。为突出目标数量，接收侧把 **再分发器（Redistributor，简称 RD）** 的逻辑职责、**处理器接口（CPU Interface）** 与 PE 异常接收折叠成一个分支；这不表示三个物理盒子在核外串联。完整映射已在第四章建立。
 
-```mermaid
-flowchart LR
-    subgraph fixed["固定目标：GICD_IROUTER40.IRM=0"]
-        direction TB
-        fixed_source["共享外设"] -->|"提出 SPI 40"| fixed_d["Distributor<br/>目标坐标 0.0.0.1"]
-        fixed_d -->|"本次只交付这一支"| fixed_pe1["PE1 接收分支<br/>折叠逻辑 RD、CPU Interface 与异常接收"]
-        fixed_pe0["PE0：不是目标"]
-        fixed_pe2["PE2：不是目标"]
-    end
-    subgraph one_of_n["1-of-N：GICD_IROUTER40.IRM=1"]
-        direction TB
-        choice_source["同一个共享外设"] -->|"提出 SPI 40"| choice_d["Distributor<br/>从 PE0、PE1、PE2 候选中选一个"]
-        choice_d -->|"假设本次选择 PE1"| choice_pe1["PE1 接收分支<br/>折叠逻辑 RD、CPU Interface 与异常接收"]
-        choice_pe0["PE0：本次未选中"]
-        choice_pe2["PE2：本次未选中"]
-    end
-    classDef selected fill:#dcfce7,stroke:#15803d,color:#14532d;
-    classDef unselected fill:#f1f5f9,stroke:#64748b,color:#334155;
-    class fixed_pe1,choice_pe1 selected;
-    class fixed_pe0,fixed_pe2,choice_pe0,choice_pe2 unselected;
-```
+![SPI 40 分别按固定目标和 1-of-N 选择 PE1，另外两个 PE 的资格不同](../../../../assets/images/gic/gicv3_spi_target_selection.svg)
 
-两幅图的差别在于 **谁决定这个目标**：固定目标由软件给定，1-of-N 由硬件选择；它们都没有把本次 SPI 复制为三个 PE 的私有实例。1-of-N 也不保证轮转或平均负载，更不表示等三个 PE 都完成后才结束一次 SPI。目标可能在以后发生变化，但“目标可变”与“一次广播给多个目标”是两回事。
+两条紫色箭头都指向 PE1。沿箭头反查 `GICD_IROUTER40`，就能看出 **谁决定这个目标**。在 ① 中，软件写入的亲和性字段已经指定 PE1。在 ② 中，PE1 是硬件从三个参与者中选出的本次接收者。
+
+两种方式都没有把本次 SPI 复制为三个 PE 的私有实例。1-of-N 也不保证轮转或平均负载，更不表示等三个 PE 都完成后才结束一次 SPI。目标可能在以后发生变化，但“目标可变”与“一次广播给多个目标”是两回事。
 
 把固定目标从 PE0 改为 PE1，可以进一步检验配置归属。软件修改的是同一个 `GICD_IROUTER40` 的目标字段；若没有另行改写优先级，SPI 40 仍使用 Distributor 中原来的优先级值。等新路由生效后，它与 PE1 的本地候选比较，并接受 PE1 的 CPU Interface 门槛约束。改变的是接收者及接收环境，并没有为“PE1 接收的 SPI 40”新建一份私有优先级配置。这与前面每 PE 各有一份的 SGI/PPI 配置不同。
 
@@ -205,15 +187,9 @@ flowchart LR
 
 图中的 RD0、RD1、RD2 分别表示三个 PE 对应的 Redistributor 逻辑职责，状态身份彼此独立。映射到 GIC-600 时，这三份状态可以由同一个 PPI 块按 PE 分别维护，也可以按已确定的硬件集成分布到不同 PPI 块。
 
-```mermaid
-flowchart LR
-    source_pe0["PE0 的本地源"] -->|"自己的 PPI 27 请求"| rd_pe0["逻辑 RD0<br/>PE0 的 PPI 27 状态"]
-    rd_pe0 -->|"经 CPU Interface0 递送"| ppi_pe0["PE0 确认并完成自身实例"]
-    source_pe1["PE1 的本地源"] -->|"自己的 PPI 27 请求"| rd_pe1["逻辑 RD1<br/>PE1 的 PPI 27 状态"]
-    rd_pe1 -->|"经 CPU Interface1 递送"| ppi_pe1["PE1 确认并完成自身实例"]
-    source_pe2["PE2 的本地源"] -->|"自己的 PPI 27 请求"| rd_pe2["逻辑 RD2<br/>PE2 的 PPI 27 状态"]
-    rd_pe2 -->|"经 CPU Interface2 递送"| ppi_pe2["PE2 确认并完成自身实例"]
-```
+![PE0、PE1、PE2 的 PPI 27 各有独立的来源状态、CPU 接口和确认完成路径](../../../../assets/images/gic/gicv3_cpu_ppi_instances.svg)
+
+这里用边沿触发、合并完成模式举例，并假定没有后续边沿。三路都按前文非安全 EL1 接收 Non-secure Group 1 的条件呈现 IRQ。每行都画出从请求到完成的路径，框中的状态取自同一示例时刻。顺着 PE2 的绿色虚线回看 RD2，写 EOIR 后这一路已是 Inactive。此时 RD0 仍可为 Pending，RD1 仍可为 Active。
 
 图中是三条私有路径：即使三个事件同时发生，也不是 Distributor 把一个请求广播了三份。PE1 完成自己的实例，不会代替 PE0 清除它的本地事件或完成义务。由此也能看出，只观察到“几个核都报告同一个编号”，还不足以判定是广播；必须同时核对来源类型与状态归属。
 

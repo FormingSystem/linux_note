@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="726" viewBox="0 0 1640 726" role="img" aria-labelledby="title desc">
+<title id="title">三类请求的归属与 CPU 接口边界</title>
+<desc id="desc">PE0 生成 SGI，经本端 CPU 接口与 Redistributor 进入 Distributor。共享 UART 经 SPI 输入，私有外设直接送往 PE1 的 Redistributor。三者到达 PE1 的 CPU 接口，PE1 执行异常入口。以 UART 为例画出确认、数据访问和结束协议。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-size:16px;fill:#15304b}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_blue" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#155b9f"/></marker>
+<marker id="arr_teal" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#006f66"/></marker>
+<marker id="arr_amber" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a4520c"/></marker>
+<marker id="arr_purple" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6941ae"/></marker>
+<marker id="arr_red" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#a82d3b"/></marker>
+<marker id="arr_muted" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#465f75"/></marker>
+<marker id="arr_ink" viewBox="0 0 10 10" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="9.7" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#15304b"/></marker>
+</defs>
+<rect x="0" y="0" width="1640" height="726" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="18" y="29" text-anchor="start" style="fill:#15304b;font-weight:700;font-size:18px">GICv3 亲和性路由  ·  三条输入分别推演，均以 PE1 为例。仅 SPI 分支展开 UART 设备访问。</text>
+<text x="793" y="89" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">UART 分支  ·  由 PE1 的 ISR 读设备寄存器并按设备规则清源</text>
+<text x="1257" y="45" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">设备返回数据与状态，读值交给 PE1 上的 ISR</text>
+<rect x="230" y="127" width="1074" height="429" rx="10" fill="#f7faff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="246" y="155" text-anchor="17" style="fill:#155b9f;font-weight:700;font-size:16px">GIC 架构功能  ·  图中边界只表示职责归属</text>
+<rect x="16" y="157" width="160" height="98" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="96.0" y="187.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">共享外设 UART</text>
+<text x="96.0" y="211.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">设备数据</text>
+<text x="96.0" y="235.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">请求条件</text>
+<rect x="16" y="296" width="160" height="104" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="96.0" y="329.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">PE0 发送软件</text>
+<text x="96.0" y="353.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">写 SGI 生成接口</text>
+<text x="96.0" y="377.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">指定目标与编号</text>
+<rect x="16" y="439" width="160" height="98" rx="8" fill="#fff2df" stroke="#a4520c" stroke-width="1.5"/>
+<text x="96.0" y="469.0" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">PE1 私有外设</text>
+<text x="96.0" y="493.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">本地 PPI 请求</text>
+<text x="96.0" y="517.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">固定接收 PE</text>
+<path d="M176 206H622" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="390" y="193" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">SPI 请求输入</text>
+<rect x="246" y="298" width="146" height="100" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="319.0" y="329.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">CPU Interface</text>
+<text x="319.0" y="353.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">发送端 PE0</text>
+<text x="319.0" y="377.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">SGI 生成请求</text>
+<path d="M176 348H246" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="211" y="336" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">MSR</text>
+<rect x="445" y="298" width="140" height="100" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="515.0" y="329.0" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">Redistributor</text>
+<text x="515.0" y="353.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PE0 的 RD0</text>
+<text x="515.0" y="377.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">转交目标信息</text>
+<path d="M392 348H445" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="418" y="336" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">SGI</text>
+<path d="M585 348H622" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<rect x="622" y="173" width="168" height="240" rx="8" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
+<text x="706" y="203" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:17px">Distributor</text>
+<text x="706" y="230" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">GICD 接口</text>
+<rect x="633" y="247" width="146" height="100" rx="5" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="706" y="274" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">共享 SPI</text>
+<text x="706" y="303" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">配置与目标路由</text>
+<text x="706" y="330" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">Pending / Active</text>
+<text x="706" y="376" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">按目标分发 SGI</text>
+<text x="706" y="400" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">可选多个接收者</text>
+<path d="M790 236H876" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="833" y="223" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">SPI</text>
+<path d="M790 374H876" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="833" y="361" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">SGI</text>
+<path d="M176 488H876" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="520" y="475" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">PPI 直接进入本地 RD1，无需 SPI 的目标路由</text>
+<rect x="876" y="173" width="178" height="359" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="965" y="203" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:17px">Redistributor</text>
+<text x="965" y="231" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE1 的 RD1</text>
+<text x="965" y="258" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">转交 SPI 候选</text>
+<text x="965" y="283" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">SPI 状态仍归 GICD</text>
+<rect x="887" y="316" width="156" height="166" rx="6" fill="#ffffff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="965" y="345" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">PE1 的 GICR</text>
+<text x="965" y="375" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">SGI / PPI</text>
+<text x="965" y="403" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">私有配置</text>
+<text x="965" y="431" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">Pending / Active</text>
+<text x="965" y="459" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">按本 PE 独立保存</text>
+<path d="M1054 260H1127" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="1090" y="247" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">候选</text>
+<path d="M1127 437H1054" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="1090" y="425" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">确认与</text>
+<text x="1090" y="458" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">停用</text>
+<path d="M876 398H790" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="833" y="420" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">SPI 更新</text>
+<rect x="1127" y="173" width="161" height="359" rx="8" fill="#e3f6f1" stroke="#006f66" stroke-width="1.5"/>
+<text x="1208" y="203" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:17px">CPU Interface</text>
+<text x="1208" y="231" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">PE1 的 ICC 接口</text>
+<text x="1208" y="266" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">安全组接收许可</text>
+<text x="1208" y="293" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">PMR、BPR</text>
+<text x="1208" y="320" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">运行优先级</text>
+<path d="M1140 343H1275" fill="none" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="1208" y="376" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">按组别与当前</text>
+<text x="1208" y="402" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">执行状态呈现</text>
+<text x="1208" y="450" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">确认与结束协议</text>
+<text x="1208" y="477" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">由本 PE 发起</text>
+<rect x="1384" y="127" width="180" height="508" rx="10" fill="#fbf9ff" stroke="#c5d3df" stroke-width="1.5"/>
+<text x="1474" y="155" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:17px">PE1 异常与执行</text>
+<rect x="1395" y="175" width="158" height="97" rx="8" fill="#ffffff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="1474.0" y="204.5" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">异常硬件</text>
+<text x="1474.0" y="228.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">路由、屏蔽</text>
+<text x="1474.0" y="252.5" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">保存返回状态</text>
+<path d="M1288 221H1395" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="1341" y="208" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">IRQ / FIQ</text>
+<path d="M1474 272V319" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="1486" y="302" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">向量</text>
+<rect x="1395" y="319" width="158" height="84" rx="8" fill="#ffffff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="1474.0" y="342.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">公共入口软件</text>
+<text x="1474.0" y="366.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">保存软件现场</text>
+<text x="1474.0" y="390.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">按 INTID 分派</text>
+<path d="M1395 344H1288" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="1341" y="330" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">读 IAR</text>
+<path d="M1288 391H1395" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="7 5"/>
+<text x="1341" y="377" text-anchor="middle" style="fill:#006f66;font-weight:700;font-size:16px">INTID</text>
+<path d="M1474 403V449" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="1486" y="431" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">UART</text>
+<rect x="1395" y="449" width="158" height="72" rx="8" fill="#ffffff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="1474.0" y="478.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">UART 的 ISR</text>
+<text x="1474.0" y="502.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">处理设备条件</text>
+<path d="M1553 466H1576V101H116V157" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<path d="M62 157V57H1618V505H1553" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="7 5"/>
+<path d="M1474 521V563" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="1486" y="548" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">返回</text>
+<rect x="1395" y="563" width="158" height="58" rx="8" fill="#ffffff" stroke="#6941ae" stroke-width="1.5"/>
+<text x="1474.0" y="585.0" text-anchor="middle" style="fill:#6941ae;font-weight:700;font-size:16px">公共退出软件</text>
+<text x="1474.0" y="609.0" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">完成协议后返回</text>
+<path d="M1395 592H1208V532" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="1300" y="579" text-anchor="middle" style="fill:#a4520c;font-weight:700;font-size:16px">写 EOIR</text>
+<path d="M18 660h34" fill="none" stroke="#155b9f" stroke-width="2.3" marker-end="url(#arr_blue)"/>
+<text x="62" y="665" text-anchor="start" style="fill:#155b9f;font-weight:700;font-size:16px">请求与状态交接</text>
+<path d="M233 660h34" fill="none" stroke="#6941ae" stroke-width="2.3" marker-end="url(#arr_purple)"/>
+<text x="277" y="665" text-anchor="start" style="fill:#6941ae;font-weight:700;font-size:16px">异常通知或执行转移</text>
+<path d="M545 660h34" fill="none" stroke="#a4520c" stroke-width="2.3" marker-end="url(#arr_amber)"/>
+<text x="589" y="665" text-anchor="start" style="fill:#a4520c;font-weight:700;font-size:16px">软件访问</text>
+<path d="M727 660h34" fill="none" stroke="#006f66" stroke-width="2.3" marker-end="url(#arr_teal)" stroke-dasharray="7 5"/>
+<text x="771" y="665" text-anchor="start" style="fill:#006f66;font-weight:700;font-size:16px">返回值</text>
+<text x="950" y="665" text-anchor="start" style="fill:#15304b;font-weight:400;font-size:16px">UART 示例使用合并模式，退出路径执行 EOIR 写入。</text>
+<text x="18" y="701" text-anchor="start" style="fill:#465f75;font-weight:400;font-size:16px">依据 IHI 0069H.b 图 3-1、图 3-2 及 §4.1、§4.6～§4.8，Arm Exception model 1.0 §5。省略 ITS 与 LPI，图中未指定芯片内总线和物理分块。</text>
+</svg>
