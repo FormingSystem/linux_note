@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="854" height="640" viewBox="0 0 854 640" role="img" aria-labelledby="title desc">
+<title id="title">两项请求共用一个出口的教学仲裁时序</title>
+<desc id="desc">假设出口能取得目标配置的同步副本且具备接收额度。SGI 5 的优先级 0x20 小于 SPI 65 的 0x60，先占出口。SPI 记录保留至可再发。这是教学设计，GIC-600 实际内部算法未由公开手册确定。</desc>
+<defs>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+</defs>
+<rect width="854" height="640" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">教学假设  /  共享出口按数值选取，有额度才发送</text>
+<text x="834" y="31" text-anchor="end" fill="#516679">时间向下  ↓  间隔不按比例</text>
+<rect x="47.5" y="50" width="135" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="115" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">请求入口</text>
+<text x="115" y="100" text-anchor="middle" fill="#143149">同一目标 PE1</text>
+<path d="M115 114L115 505" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="213" y="50" width="194" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="310" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">模型的配置路径</text>
+<text x="310" y="100" text-anchor="middle" fill="#143149">含目标优先级副本</text>
+<path d="M310 114L310 505" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="436.5" y="50" width="211" height="64" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="542" y="76" text-anchor="middle" fill="#145a9b" font-weight="700">Distributor</text>
+<text x="542" y="100" text-anchor="middle" fill="#143149">假设的出口仲裁器</text>
+<path d="M542 114L542 505" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="690.5" y="50" width="143" height="64" rx="6" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="762" y="76" text-anchor="middle" fill="#007569" font-weight="700">PE1 接收块</text>
+<text x="762" y="100" text-anchor="middle" fill="#143149">模型接收端</text>
+<path d="M762 114L762 505" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="536" text-anchor="start" fill="#143149">橙色追踪请求和配置，绿色虚线标示可接收，蓝色表示仲裁与发送。灰虚线为各列生命线。</text>
+<text x="20" y="563" text-anchor="start" fill="#516679">教学模型只推演出口占用。假设同步副本已更新、配置稳定，两条记录在第一次仲裁前均已就绪。</text>
+<path d="M20 597L834 597" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="624" text-anchor="start" fill="#516679">实际资料仅供对照  ·  GIC-600 r1p6 TRM §1.1、§2.1.1 说明信用与保序，未给出本例算法。</text>
+<rect x="12" y="149" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="169" text-anchor="middle" fill="#a84c09" font-weight="700">1</text>
+<rect x="179.5" y="128" width="298" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="328.5" y="152" text-anchor="middle" fill="#a84c09" font-weight="700">SPI 65 与 SGI 5 同时等待同一出口</text>
+<path d="M115 163L542 163" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<rect x="111.5" y="159.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="198" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="218" text-anchor="middle" fill="#a84c09" font-weight="700">2</text>
+<text x="426" y="201" text-anchor="middle" fill="#a84c09" font-weight="700">按来源和目标取优先级</text>
+<path d="M542 212L310 212" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<rect x="538.5" y="208.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="258" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="278" text-anchor="middle" fill="#a84c09" font-weight="700">3</text>
+<text x="426" y="239" text-anchor="middle" fill="#a84c09" font-weight="700">SPI 65   →   0x60</text>
+<text x="426" y="261" text-anchor="middle" fill="#a84c09" font-weight="700">PE1 的 SGI 5   →   0x20</text>
+<path d="M310 272L542 272" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#aa84c09)"/>
+<rect x="306.5" y="268.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="309" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="329" text-anchor="middle" fill="#007569" font-weight="700">4</text>
+<text x="652" y="312" text-anchor="middle" fill="#007569" font-weight="700">接收额度可用</text>
+<path d="M762 323L542 323" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="758.5" y="319.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="360" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="380" text-anchor="middle" fill="#145a9b" font-weight="700">5</text>
+<text x="652" y="363" text-anchor="middle" fill="#145a9b" font-weight="700">0x20 &lt; 0x60，先发 SGI 5</text>
+<path d="M542 374L762 374" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="538.5" y="370.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="407" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="427" text-anchor="middle" fill="#145a9b" font-weight="700">6</text>
+<rect x="387" y="403.5" width="310" height="35" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
+<text x="542" y="427" text-anchor="middle" fill="#145a9b" font-weight="700">SPI 65 的记录保持有效，继续等待</text>
+<rect x="12" y="483" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="503" text-anchor="middle" fill="#145a9b" font-weight="700">7</text>
+<text x="652" y="464" text-anchor="middle" fill="#145a9b" font-weight="700">出口再次空闲且有额度</text>
+<text x="652" y="486" text-anchor="middle" fill="#145a9b" font-weight="700">再发 SPI 65</text>
+<path d="M542 497L762 497" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="538.5" y="493.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>

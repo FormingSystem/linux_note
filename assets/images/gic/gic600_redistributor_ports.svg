@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="746" viewBox="0 0 850 746" role="img" aria-labelledby="title desc">
+<title id="title">GIC-600 r1p6 的 Redistributor 端口与核侧双向通路</title>
+<desc id="desc">按 100336 图 2-2 的方位展开各端口。上接 Distributor、下接三个示例核簇；左侧 PPI 输入与返回线、Q-Channel；右侧接 cpu_active、ppi_id。块间 AXI4-Stream 与核侧 GIC Stream 的上下行分开标示。</desc>
+<defs>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+<marker id="a6744a7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6744a7"/></marker>
+</defs>
+<rect width="850" height="746" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="32" text-anchor="start" fill="#143149" font-weight="700" font-size="18">GIC-600 r1p6  /  一个 PPI 块与三个示例核簇</text>
+<text x="517" y="32" text-anchor="start" fill="#516679">按图 2-2 的端口方位展开各方向</text>
+<rect x="248" y="55" width="354" height="70" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="425" y="84" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="17">Distributor 物理块</text>
+<text x="425" y="108" text-anchor="middle" fill="#143149">块间 AXI4-Stream</text>
+<!-- ICPD 上行，ICDP 下行 -->
+<path d="M395 218L395 125" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<path d="M455 125L455 218" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<text x="309" y="164" text-anchor="middle" fill="#007569" font-weight="700">ICPD  ↑</text>
+<text x="309" y="190" text-anchor="middle" fill="#143149">上行响应等</text>
+<text x="537" y="164" text-anchor="middle" fill="#145a9b" font-weight="700">ICDP  ↓</text>
+<text x="537" y="190" text-anchor="middle" fill="#143149">下行配置与中断等</text>
+<!-- 私有中断功能按 PE 维护 -->
+<rect x="248" y="218" width="354" height="253" rx="7" fill="#e5f8f3" stroke="#007569" stroke-width="2"/>
+<text x="425" y="255" text-anchor="middle" fill="#007569" font-weight="700" font-size="19">Redistributor 物理块</text>
+<text x="425" y="282" text-anchor="middle" fill="#007569">又称 PPI block</text>
+<path d="M269 300L581 300" stroke="#007569" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="291" y="331" text-anchor="start" fill="#143149">监测 PPI，按需同步或捕获</text>
+<text x="291" y="360" text-anchor="start" fill="#143149">逐核维护 SGI/PPI 配置与状态</text>
+<text x="291" y="389" text-anchor="start" fill="#143149">将本地与已路由的候选一起比较</text>
+<rect x="261" y="420" width="328" height="40" rx="5" fill="#fff" stroke="#007569" stroke-width="1.5"/>
+<text x="425" y="446" text-anchor="middle" fill="#007569" font-weight="700">GIC Stream  ·  每个方向 16 位</text>
+<!-- 集成侧的连接角色 -->
+<rect x="18" y="201" width="120" height="71" rx="6" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="78" y="230.5" text-anchor="middle" fill="#516679" font-weight="700" font-size="17">返回线用途</text>
+<text x="78" y="254.5" text-anchor="middle" fill="#143149">如脉冲展宽</text>
+<rect x="18" y="306" width="120" height="71" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="78" y="335.5" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">本地来源</text>
+<text x="78" y="359.5" text-anchor="middle" fill="#143149">逐核输入</text>
+<rect x="18" y="406" width="120" height="74" rx="6" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="78" y="437" text-anchor="middle" fill="#6744a7" font-weight="700" font-size="17">时钟控制</text>
+<text x="78" y="461" text-anchor="middle" fill="#143149">静止握手</text>
+<path d="M248 239L147 239" stroke="#007569" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path d="M138 339L239 339" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path d="M248 244L138 244" stroke="#007569" stroke-width="1.6" fill="none" stroke-linejoin="round" marker-end="url(#a007569)"/>
+<path d="M138 344L248 344" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<path d="M248 249L147 249" stroke="#007569" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path d="M138 349L239 349" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="192" y="229" text-anchor="middle" fill="#007569" font-weight="700">PPI_r</text>
+<text x="192" y="329" text-anchor="middle" fill="#a84c09" font-weight="700">PPIs</text>
+<text x="193" y="420" text-anchor="middle" fill="#6744a7" font-weight="700">Q-Channel</text>
+<path d="M138 433L248 433" stroke="#6744a7" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
+<path d="M248 458L138 458" stroke="#6744a7" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a6744a7)"/>
+<rect x="718" y="236" width="114" height="76" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="775" y="268" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">核活动状态</text>
+<text x="775" y="292" text-anchor="middle" fill="#143149">跨域先同步</text>
+<rect x="718" y="354" width="114" height="76" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="775" y="386" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">集成常量</text>
+<text x="775" y="410" text-anchor="middle" fill="#143149">唯一块标识</text>
+<path d="M718 286L602 286" stroke="#a84c09" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<text x="660" y="271" text-anchor="middle" fill="#a84c09" font-weight="700">cpu_active</text>
+<path d="M718 403L602 403" stroke="#a84c09" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<text x="660" y="388" text-anchor="middle" fill="#a84c09" font-weight="700">ppi_id[15:0]</text>
+<!-- 核侧 GIC Stream，iri 下行，icc 上行 -->
+<path d="M274 471V498H128V563" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<path d="M166 563V521H312V471" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="22" y="563" width="250" height="71" rx="6" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="147" y="592.5" text-anchor="middle" fill="#516679" font-weight="700" font-size="17">核簇 A</text>
+<text x="147" y="616.5" text-anchor="middle" fill="#143149">各核内的 CPU Interface</text>
+<path d="M406 471V498H406V563" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<path d="M444 563V521H444V471" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="300" y="563" width="250" height="71" rx="6" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="425" y="592.5" text-anchor="middle" fill="#516679" font-weight="700" font-size="17">核簇 B</text>
+<text x="425" y="616.5" text-anchor="middle" fill="#143149">各核内的 CPU Interface</text>
+<path d="M538 471V521H684V563" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<path d="M722 563V498H576V471" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="578" y="563" width="250" height="71" rx="6" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="703" y="592.5" text-anchor="middle" fill="#516679" font-weight="700" font-size="17">核簇 C</text>
+<text x="703" y="616.5" text-anchor="middle" fill="#143149">各核内的 CPU Interface</text>
+<text x="20" y="661" text-anchor="start" fill="#145a9b" font-weight="700">蓝色实线 ↓  iri 下行交付，iritdest 选核</text>
+<text x="430" y="661" text-anchor="start" fill="#007569" font-weight="700">绿色虚线 ↑  icc 上行响应，icctid 标识来源核</text>
+<text x="20" y="688" text-anchor="start" fill="#516679">橙色为输入，绿色实线为 PPI 返回线。紫色实线发出静止请求，虚线反馈接受或拒绝。</text>
+<path d="M20 703L830 703" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="730" text-anchor="start" fill="#516679">据 GIC-600 r1p6 TRM 图 2-2、表 2-1、表 2-2、表 2-7、表 2-8  ·  核簇数量为连接示例</text>
+</g>
+</svg>

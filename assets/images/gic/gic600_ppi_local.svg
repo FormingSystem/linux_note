@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="834" height="376" viewBox="0 0 834 376" role="img" aria-labelledby="title desc">
+<title id="title">就近接收时，跨区连接承载块间事务</title>
+<desc id="desc">教学算例。两簇各八核，每核十六根 PPI 输入，两块各自接收附近的一百二十八根输入，均与共享 Distributor 双向通信。</desc>
+<defs>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+</defs>
+<rect width="834" height="376" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">按簇接收   /   两个 PPI 块各服务 8 核</text>
+<text x="492" y="31" text-anchor="start" fill="#516679">教学算例   ·   两簇各 8 核，每核 16 根 PPI</text>
+<rect x="458" y="49" width="356" height="215" rx="8" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="475" y="76" text-anchor="start" fill="#516679" font-weight="700">Distributor 所在区域</text>
+<rect x="648" y="92" width="152" height="152" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="724" y="150" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="17">Distributor</text>
+<text x="724" y="174" text-anchor="middle" fill="#143149">两簇共享</text>
+<text x="724" y="198" text-anchor="middle" fill="#143149">块间事务</text>
+<rect x="20" y="49" width="404" height="99" rx="8" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="34" y="74" text-anchor="start" fill="#516679" font-weight="700">簇 A 附近</text>
+<rect x="34" y="83" width="137" height="55" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="102.5" y="104.5" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">本地来源</text>
+<text x="102.5" y="128.5" text-anchor="middle" fill="#143149">8 × 16 根</text>
+<rect x="281" y="83" width="129" height="55" rx="6" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="345.5" y="104.5" text-anchor="middle" fill="#007569" font-weight="700" font-size="17">PPI 块 A</text>
+<text x="345.5" y="128.5" text-anchor="middle" fill="#143149">只服务 A 簇</text>
+<path d="M171 109L272 109" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path d="M171 114L281 114" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<path d="M171 119L272 119" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="226" y="99" text-anchor="middle" fill="#a84c09" font-weight="700">128 根</text>
+<path d="M410 112H533V119H648" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-start="url(#a145a9b)" marker-end="url(#a145a9b)"/>
+<text x="536" y="107" text-anchor="middle" fill="#145a9b" font-weight="700">AXI4-Stream</text>
+<rect x="20" y="165" width="404" height="99" rx="8" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="34" y="190" text-anchor="start" fill="#516679" font-weight="700">簇 B 附近</text>
+<rect x="34" y="199" width="137" height="55" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="102.5" y="220.5" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">本地来源</text>
+<text x="102.5" y="244.5" text-anchor="middle" fill="#143149">8 × 16 根</text>
+<rect x="281" y="199" width="129" height="55" rx="6" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="345.5" y="220.5" text-anchor="middle" fill="#007569" font-weight="700" font-size="17">PPI 块 B</text>
+<text x="345.5" y="244.5" text-anchor="middle" fill="#143149">只服务 B 簇</text>
+<path d="M171 225L272 225" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<path d="M171 230L281 230" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<path d="M171 235L272 235" stroke="#a84c09" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="226" y="215" text-anchor="middle" fill="#a84c09" font-weight="700">128 根</text>
+<path d="M410 228H533V212H648" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-start="url(#a145a9b)" marker-end="url(#a145a9b)"/>
+<text x="536" y="201" text-anchor="middle" fill="#145a9b" font-weight="700">AXI4-Stream</text>
+<text x="20" y="291" text-anchor="start" fill="#516679">橙色线束代表 PPI 输入，蓝色双箭头表示 AXI4-Stream 块间事务。虚框划分位置，未按比例。</text>
+<text x="20" y="314" text-anchor="start" fill="#143149" font-weight="700">256 根 PPI 输入都留在簇附近。每簇与远端共享块交换事务，关电前仍需交接。</text>
+<path d="M20 333L814 333" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="360" text-anchor="start" fill="#516679">布置选择据 GIC-600 r1p6 TRM §1.2、§2.2、表 2-9  ·  此处只比较输入与块间连接</text>
+</g>
+</svg>

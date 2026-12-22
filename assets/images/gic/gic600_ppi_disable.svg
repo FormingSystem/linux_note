@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="862" height="469" viewBox="0 0 862 469" role="img" aria-labelledby="title desc">
+<title id="title">写 PE0 的 GICR_ICENABLER0，单独关闭 PPI 27</title>
+<desc id="desc">亲和路由和权限允许。地址选 PE0，数据在 bit 27 写 1，经 Distributor 的 ACE-Lite 从端口和块间接口到达 PPI 块。PE0 的 PPI 27 使能清零，PE1 的同号中断不变。</desc>
+<defs>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+</defs>
+<rect width="862" height="469" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">GICR_ICENABLER0   /   32 位写入值</text>
+<text x="418" y="31" text-anchor="start" fill="#516679">0x08000000   ·   仅 bit 27 写 1，其余位写 0 无作用</text>
+<text x="43.5" y="62" text-anchor="middle" fill="#516679">31</text>
+<rect x="31" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="43.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="56" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="68.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="81" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="93.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="106" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="118.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<text x="143.5" y="62" text-anchor="middle" fill="#145a9b" font-weight="700">27</text>
+<rect x="131" y="70" width="25" height="34" rx="0" fill="#145a9b" stroke="#145a9b" stroke-width="1"/>
+<text x="143.5" y="93" text-anchor="middle" fill="#fff" font-weight="700">1</text>
+<rect x="156" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="168.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="181" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="193.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="206" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="218.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="231" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="243.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="256" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="268.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="281" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="293.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="306" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="318.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="331" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="343.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="356" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="368.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="381" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="393.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<text x="418.5" y="62" text-anchor="middle" fill="#516679">16</text>
+<rect x="406" y="70" width="25" height="34" rx="0" fill="#eaf4ff" stroke="#bacbd8" stroke-width="1"/>
+<text x="418.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<text x="443.5" y="62" text-anchor="middle" fill="#516679">15</text>
+<rect x="431" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="443.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="456" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="468.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="481" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="493.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="506" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="518.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="531" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="543.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="556" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="568.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="581" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="593.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="606" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="618.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="631" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="643.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="656" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="668.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="681" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="693.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="706" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="718.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="731" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="743.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="756" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="768.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<rect x="781" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="793.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<text x="818.5" y="62" text-anchor="middle" fill="#516679">0</text>
+<rect x="806" y="70" width="25" height="34" rx="0" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1"/>
+<text x="818.5" y="93" text-anchor="middle" fill="#143149">0</text>
+<path d="M431 70L431 104" stroke="#516679" stroke-width="1.6" fill="none" stroke-linejoin="round"/>
+<text x="231" y="129" text-anchor="middle" fill="#145a9b" font-weight="700">PPI   ·   31 … 16</text>
+<text x="631" y="129" text-anchor="middle" fill="#516679" font-weight="700">SGI   ·   15 … 0</text>
+<!-- 本例已开启亲和路由且访问获准 -->
+<rect x="20" y="185" width="190" height="127" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="115" y="218.5" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">发起访问的 PE</text>
+<text x="115" y="242.5" text-anchor="middle" fill="#143149">PE0 的 SGI_base</text>
+<text x="115" y="266.5" text-anchor="middle" fill="#143149">+ 0x0180</text>
+<text x="115" y="290.5" text-anchor="middle" fill="#143149">写入 0x08000000</text>
+<rect x="308" y="185" width="186" height="127" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="401" y="214" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="18">Distributor</text>
+<text x="401" y="248" text-anchor="middle" fill="#143149">ACE-Lite 从端口</text>
+<text x="401" y="283" text-anchor="middle" fill="#143149">按地址定位 PE0</text>
+<path d="M210 234L308 234" stroke="#a84c09" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<text x="259" y="220" text-anchor="middle" fill="#a84c09" font-weight="700">MMIO 写</text>
+<rect x="605" y="147" width="236" height="238" rx="8" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="723" y="175" text-anchor="middle" fill="#143149" font-weight="700" font-size="18">一个 PPI 物理块</text>
+<rect x="619" y="191" width="208" height="90" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="723" y="218" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="17">PE0  ·  PPI 27</text>
+<text x="723" y="242" text-anchor="middle" fill="#143149">使能位  1 → 0</text>
+<text x="723" y="266" text-anchor="middle" fill="#143149">生效后读 bit 27 得 0</text>
+<rect x="619" y="299" width="208" height="72" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="723" y="329" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">PE1  ·  PPI 27</text>
+<text x="723" y="353" text-anchor="middle" fill="#143149">未选中，保持原值</text>
+<path d="M494 234L619 234" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<text x="552" y="221" text-anchor="middle" fill="#145a9b" font-weight="700">配置事务</text>
+<text x="552" y="258" text-anchor="middle" fill="#516679">ICDP</text>
+<path d="M619 270H564V355H401V312" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a007569)"/>
+<path d="M308 280H210" stroke="#007569" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#a007569)"/>
+<text x="259" y="303" text-anchor="middle" fill="#007569" font-weight="700">读结果</text>
+<text x="20" y="360" text-anchor="start" fill="#007569" font-weight="700">虚线为后续读回时的响应方向</text>
+<text x="488" y="343" text-anchor="middle" fill="#007569" font-weight="700">ICPD</text>
+<text x="20" y="408" text-anchor="start" fill="#516679">实线追踪写入。假定访问获准、亲和路由已启用，且此前 PE0 的 PPI 27 已使能。</text>
+<path d="M20 426L842 426" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="453" text-anchor="start" fill="#516679">据 GIC-600 r1p6 TRM 表 2-1、表 2-2、§2.1.2、§2.2  ·  IHI0069 H.b §12.11.5</text>
+</g>
+</svg>

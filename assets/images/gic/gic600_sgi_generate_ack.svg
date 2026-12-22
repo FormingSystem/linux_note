@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="503" viewBox="0 0 800 503" role="img" aria-labelledby="title desc">
+<title id="title">一次只能有一条在途 Generate SGI 的发送侧时序</title>
+<desc id="desc">PE0 的 CPU Interface 上行发出 Generate SGI，等待对应的 Generate SGI Acknowledge，收到后才允许下一条生成命令。其他命令按各自规则判断。</desc>
+<defs>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+</defs>
+<rect width="800" height="503" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">放大步骤 2   /   一条生成命令占用多久</text>
+<text x="780" y="31" text-anchor="end" fill="#516679">时间向下  ↓  间隔不按比例</text>
+<rect x="63" y="50" width="260" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="193" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">PE0 的 CPU Interface</text>
+<text x="193" y="100" text-anchor="middle" fill="#143149">同一个发送接口</text>
+<path d="M193 114L193 368" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="507" y="50" width="258" height="64" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="636" y="76" text-anchor="middle" fill="#145a9b" font-weight="700">发送侧 Redistributor</text>
+<text x="636" y="100" text-anchor="middle" fill="#143149">PE0 对应的接收端点</text>
+<path d="M636 114L636 368" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="399" text-anchor="start" fill="#143149">蓝色实线表示上行生成，绿色虚线是下行确认。橙色条为等待区间，灰虚线为生命线。</text>
+<text x="20" y="426" text-anchor="start" fill="#516679">本图只画发送侧。目标合法且权限满足时，确认保证效果将可见，未规定 PE1 何时挂起。</text>
+<path d="M20 460L780 460" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="487" text-anchor="start" fill="#516679">据 IHI0069 H.b A.3.2、A.4.9～A.4.10  ·  GIC Stream Protocol interface B 图 10</text>
+<rect x="12" y="153" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="173" text-anchor="middle" fill="#145a9b" font-weight="700">1</text>
+<text x="414.5" y="156" text-anchor="middle" fill="#145a9b" font-weight="700">Generate SGI  ·  INTID 5，目标 PE1</text>
+<path d="M193 167L636 167" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="189.5" y="163.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="187" y="171" width="12" height="105" rx="1" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="215" y="205" text-anchor="start" fill="#a84c09" font-weight="700">在途 1 条，下一条生成命令须等待</text>
+<text x="215" y="232" text-anchor="start" fill="#516679">其他命令仍按各自规则判断</text>
+<rect x="12" y="266" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="286" text-anchor="middle" fill="#007569" font-weight="700">2</text>
+<text x="414.5" y="269" text-anchor="middle" fill="#007569" font-weight="700">Generate SGI Acknowledge</text>
+<path d="M636 280L193 280" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="632.5" y="276.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="337" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="357" text-anchor="middle" fill="#145a9b" font-weight="700">3</text>
+<text x="414.5" y="340" text-anchor="middle" fill="#145a9b" font-weight="700">在途数归零后，可再发 Generate SGI</text>
+<path d="M193 351L636 351" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="189.5" y="347.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>

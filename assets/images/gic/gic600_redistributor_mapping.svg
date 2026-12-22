@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+<title id="title">两个逻辑 Redistributor 在 GIC-600 中的功能归属</title>
+<desc id="desc">两个 PE 共用一个 PPI 物理块。每个 PE 的 GICR 控制页功能在 Distributor，SGI/PPI 页功能在 PPI 块。逐行虚线仅表示逻辑归属。</desc>
+<rect width="800" height="360" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="30" text-anchor="start" fill="#143149" font-weight="700" font-size="18">GIC-600 r1p6   /   两个 PE 共用一个 PPI 块</text>
+<text x="495" y="30" text-anchor="start" fill="#516679">外框为物理块，虚线只表示逻辑归属</text>
+<rect x="20" y="48" width="268" height="224" rx="8" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="154" y="80" text-anchor="middle" fill="#143149" font-weight="700" font-size="18">Distributor 物理块</text>
+<rect x="493" y="48" width="287" height="224" rx="8" fill="#f5f8fb" stroke="#516679" stroke-width="1.5"/>
+<text x="636.5" y="80" text-anchor="middle" fill="#143149" font-weight="700" font-size="18">PPI 物理块  × 1</text>
+<!-- PE0 的逻辑 Redistributor -->
+<rect x="34" y="96" width="240" height="72" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="154" y="126" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="17">PE0  ·  GICR 控制页</text>
+<text x="154" y="150" text-anchor="middle" fill="#143149">RD_base  起的 64 KiB</text>
+<path d="M274 132L507 132" stroke="#145a9b" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="391" y="120" text-anchor="middle" fill="#145a9b" font-weight="700">PE0 逻辑 Redistributor</text>
+<text x="391" y="157" text-anchor="middle" fill="#516679">同一 PE 的两页</text>
+<rect x="507" y="96" width="259" height="72" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="636.5" y="126" text-anchor="middle" fill="#145a9b" font-weight="700" font-size="17">PE0  ·  SGI/PPI 页</text>
+<text x="636.5" y="150" text-anchor="middle" fill="#143149">SGI_base  起的 64 KiB</text>
+<!-- PE1 的逻辑 Redistributor -->
+<rect x="34" y="184" width="240" height="72" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="154" y="214" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">PE1  ·  GICR 控制页</text>
+<text x="154" y="238" text-anchor="middle" fill="#143149">RD_base  起的 64 KiB</text>
+<path d="M274 220L507 220" stroke="#a84c09" stroke-width="2.1" fill="none" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<text x="391" y="208" text-anchor="middle" fill="#a84c09" font-weight="700">PE1 逻辑 Redistributor</text>
+<text x="391" y="245" text-anchor="middle" fill="#516679">同一 PE 的两页</text>
+<rect x="507" y="184" width="259" height="72" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="636.5" y="214" text-anchor="middle" fill="#a84c09" font-weight="700" font-size="17">PE1  ·  SGI/PPI 页</text>
+<text x="636.5" y="238" text-anchor="middle" fill="#143149">SGI_base  起的 64 KiB</text>
+<text x="20" y="301" text-anchor="start" fill="#143149">同一行按 PE 配对。两块分担不同功能，每个 PE 的 SGI/PPI 配置与状态都由右侧维护。</text>
+<path d="M20 317L780 317" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="344" text-anchor="start" fill="#516679">功能划分据 GIC-600 TRM §1.2、§2.2  ·  GICv3.0 帧布局据 IHI0069 H.b §12.10</text>
+</g>
+</svg>

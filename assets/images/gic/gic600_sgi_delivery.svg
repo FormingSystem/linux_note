@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="838" viewBox="0 0 930 838" role="img" aria-labelledby="title desc">
+<title id="title">PE0 和 PE1 共用一个 PPI 块时的 SGI 5 传递</title>
+<desc id="desc">PE0 经 CPU Interface 写生成寄存器，上行 Generate SGI 进入 PPI 块，再经 Distributor 路由回同一块，按 PE1 的目标状态和优先级交付候选。发送侧确认单独标出，不表示目标已挂起。</desc>
+<defs>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+<marker id="a6744a7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6744a7"/></marker>
+</defs>
+<rect width="930" height="838" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">GIC-600 r1p6  /  PE0 发 SGI 5 给 PE1</text>
+<text x="910" y="31" text-anchor="end" fill="#516679">时间向下  ↓  间隔不按比例</text>
+<rect x="50" y="50" width="110" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="105" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">PE0</text>
+<text x="105" y="100" text-anchor="middle" fill="#143149">发送软件</text>
+<path d="M105 114L105 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="172" y="50" width="156" height="64" rx="6" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="250" y="76" text-anchor="middle" fill="#007569" font-weight="700">PE0 核内</text>
+<text x="250" y="100" text-anchor="middle" fill="#143149">CPU Interface</text>
+<path d="M250 114L250 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="340" y="50" width="152" height="64" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="416" y="76" text-anchor="middle" fill="#145a9b" font-weight="700">同一 PPI 块</text>
+<text x="416" y="100" text-anchor="middle" fill="#143149">服务两个 PE</text>
+<path d="M416 114L416 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="507" y="50" width="148" height="64" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="581" y="76" text-anchor="middle" fill="#145a9b" font-weight="700">Distributor</text>
+<text x="581" y="100" text-anchor="middle" fill="#143149">物理块</text>
+<path d="M581 114L581 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="670" y="50" width="156" height="64" rx="6" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="748" y="76" text-anchor="middle" fill="#007569" font-weight="700">PE1 核内</text>
+<text x="748" y="100" text-anchor="middle" fill="#143149">CPU Interface</text>
+<path d="M748 114L748 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="832" y="50" width="92" height="64" rx="6" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="878" y="76" text-anchor="middle" fill="#6744a7" font-weight="700">PE1</text>
+<text x="878" y="100" text-anchor="middle" fill="#143149">异常逻辑</text>
+<path d="M878 114L878 703" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="734" text-anchor="start" fill="#143149">橙色为软件访问，蓝色为传输与选择，绿色虚线为生成确认，紫色为异常。灰虚线为各列生命线。</text>
+<text x="20" y="761" text-anchor="start" fill="#516679">步骤 2 的应答与步骤 3～8 分开追踪。应答允许 PE0 再发生成命令，未规定与内部转发的先后。</text>
+<path d="M20 795L910 795" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="822" text-anchor="start" fill="#516679">据 IHI0069 H.b §3.1、§4.4、A.4.9～A.4.10、A.4.14  ·  GIC-600 r1p6 TRM §2.1.1、§2.2</text>
+<rect x="12" y="167" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="187" text-anchor="middle" fill="#a84c09" font-weight="700">1</text>
+<rect x="91" y="124" width="173" height="50" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="177.5" y="148" text-anchor="middle" fill="#a84c09" font-weight="700">写 ICC_SGI1R_EL1</text>
+<text x="177.5" y="170" text-anchor="middle" fill="#a84c09" font-weight="700">5 → PE1</text>
+<path d="M105 181L250 181" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<rect x="101.5" y="177.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="228" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="248" text-anchor="middle" fill="#145a9b" font-weight="700">2</text>
+<text x="333" y="209" text-anchor="middle" fill="#145a9b" font-weight="700">上行 Generate SGI</text>
+<text x="333" y="231" text-anchor="middle" fill="#145a9b" font-weight="700">5，目标 PE1</text>
+<path d="M250 242L416 242" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="246.5" y="238.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="296" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="316" text-anchor="middle" fill="#007569" font-weight="700">↳</text>
+<rect x="211" y="253" width="244" height="50" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="333" y="277" text-anchor="middle" fill="#007569" font-weight="700">生成确认</text>
+<text x="333" y="299" text-anchor="middle" fill="#007569" font-weight="700">Generate SGI Acknowledge</text>
+<path d="M416 310L250 310" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="412.5" y="306.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="368" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="388" text-anchor="middle" fill="#145a9b" font-weight="700">3</text>
+<text x="498.5" y="349" text-anchor="middle" fill="#145a9b" font-weight="700">ICPD 转发请求</text>
+<text x="498.5" y="371" text-anchor="middle" fill="#145a9b" font-weight="700">含目标信息</text>
+<path d="M416 382L581 382" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="412.5" y="378.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="435" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="455" text-anchor="middle" fill="#145a9b" font-weight="700">4</text>
+<text x="498.5" y="416" text-anchor="middle" fill="#145a9b" font-weight="700">ICDP 路由至原块</text>
+<text x="498.5" y="438" text-anchor="middle" fill="#145a9b" font-weight="700">目标 PE1</text>
+<path d="M581 449L416 449" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="577.5" y="445.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="482" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="502" text-anchor="middle" fill="#145a9b" font-weight="700">5</text>
+<rect x="275.5" y="478.5" width="281" height="35" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
+<text x="416" y="502" text-anchor="middle" fill="#145a9b" font-weight="700">更新 PE1 的 SGI 5 挂起状态</text>
+<rect x="12" y="552" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="572" text-anchor="middle" fill="#145a9b" font-weight="700">6</text>
+<rect x="261.5" y="537" width="309" height="58" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
+<text x="416" y="560.5" text-anchor="middle" fill="#145a9b" font-weight="700">取 PE1 的 SGI 5 优先级</text>
+<text x="416" y="583.5" text-anchor="middle" fill="#145a9b" font-weight="700">与 SPI 65、PPI 27 比较，5 获选</text>
+<rect x="12" y="630" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="650" text-anchor="middle" fill="#145a9b" font-weight="700">7</text>
+<rect x="452" y="609" width="260" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="582" y="633" text-anchor="middle" fill="#145a9b" font-weight="700">下行 Set  ·  INTID 5、优先级、组</text>
+<path d="M416 644L748 644" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="412.5" y="640.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="680" width="32" height="28" rx="5" fill="#f4efff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="700" text-anchor="middle" fill="#6744a7" font-weight="700">8</text>
+<text x="813" y="683" text-anchor="middle" fill="#6744a7" font-weight="700">获准提出异常</text>
+<path d="M748 694L878 694" stroke="#6744a7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
+<rect x="744.5" y="690.5" width="7" height="7" rx="3.5" fill="#6744a7" stroke="none" stroke-width="1.5"/>
+</g>
+</svg>
