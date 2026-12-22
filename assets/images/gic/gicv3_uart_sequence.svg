@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="886" height="1214" viewBox="0 0 886 1214" role="img" aria-labelledby="title desc">
+<title id="title">S0 至 S6 的单字节接收与异常返回时间线</title>
+<desc id="desc">用十四个编号区分 UART 置位和清源、GIC 递送和认领、异常保存与恢复。入口、框架与驱动是同一个 PE2 的软件阶段。确认时电平仍有效，清源先于停用被观察到。</desc>
+<defs>
+<marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
+<marker id="a6744a7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#6744a7"/></marker>
+<marker id="a007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#007569"/></marker>
+<marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
+</defs>
+<rect width="886" height="1214" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="20" y="31" text-anchor="start" fill="#143149" font-weight="700" font-size="18">从字节 A 到 PE2 返回  /  电平撤销先被观察到</text>
+<text x="866" y="31" text-anchor="end" fill="#516679">时间向下  ↓  间隔不按比例</text>
+<rect x="50" y="50" width="144" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="122" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">UART</text>
+<text x="122" y="100" text-anchor="middle" fill="#143149">FIFO 与电平</text>
+<path d="M122 114L122 1079" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="206" y="50" width="186" height="64" rx="6" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="299" y="76" text-anchor="middle" fill="#145a9b" font-weight="700">GIC</text>
+<text x="299" y="100" text-anchor="middle" fill="#143149">SPI 64 与 PE2 接口</text>
+<path d="M299 114L299 1079" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="407.5" y="50" width="157" height="64" rx="6" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="486" y="76" text-anchor="middle" fill="#6744a7" font-weight="700">PE2 硬件</text>
+<text x="486" y="100" text-anchor="middle" fill="#143149">异常逻辑</text>
+<path d="M486 114L486 1079" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="574" y="50" width="166" height="64" rx="6" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="657" y="76" text-anchor="middle" fill="#6744a7" font-weight="700">PE2 软件</text>
+<text x="657" y="100" text-anchor="middle" fill="#143149">公共入口与框架</text>
+<path d="M657 114L657 1079" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<rect x="756" y="50" width="118" height="64" rx="6" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="815" y="76" text-anchor="middle" fill="#a84c09" font-weight="700">PE2 软件</text>
+<text x="815" y="100" text-anchor="middle" fill="#143149">UART 驱动</text>
+<path d="M815 114L815 1079" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="20" y="1110" text-anchor="start" fill="#143149">橙色为设备动作，蓝色为 GIC 交接，紫色为异常与调用，绿色为撤销、恢复或返回。灰虚线为生命线。</text>
+<text x="20" y="1137" text-anchor="start" fill="#516679">假设只有 A 到达。确认时电平有效，步骤 9 先于步骤 11 被 GIC 观察到。两列软件均在 PE2 执行。</text>
+<path d="M20 1171L866 1171" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
+<text x="20" y="1198" text-anchor="start" fill="#516679">据 IHI0069 H.b §4.1.1、图 4-3  ·  Arm Exception model v1.0 §5.2、§5.5、第 6 章  ·  教学时序</text>
+<rect x="53" y="127" width="820" height="35" rx="6" fill="#f5f8fb" stroke="#bacbd8" stroke-width="1.5"/>
+<text x="78" y="151" text-anchor="start" fill="#143149" font-weight="700">S0    已定向 PE2，当前与目标均为 NS EL1，来源、组和接收均放行，EOImode = 0。</text>
+<rect x="12" y="184" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="204" text-anchor="middle" fill="#a84c09" font-weight="700">1</text>
+<path d="M122 198L168 198" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round"/>
+<rect x="60" y="180.5" width="216" height="35" rx="4" fill="#fff3e2" stroke="#a84c09" stroke-width="1.35"/>
+<text x="168" y="204" text-anchor="middle" fill="#a84c09" font-weight="700">S1   写入 A，FIFO 非空</text>
+<rect x="118.5" y="194.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="262" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="282" text-anchor="middle" fill="#145a9b" font-weight="700">2</text>
+<text x="210.5" y="243" text-anchor="middle" fill="#145a9b" font-weight="700">S2   电平有效</text>
+<text x="210.5" y="265" text-anchor="middle" fill="#145a9b" font-weight="700">SPI 64 挂起</text>
+<path d="M122 276L299 276" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="118.5" y="272.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="329" width="32" height="28" rx="5" fill="#f4efff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="349" text-anchor="middle" fill="#6744a7" font-weight="700">3</text>
+<text x="392.5" y="310" text-anchor="middle" fill="#6744a7" font-weight="700">组、目标、优先级通过</text>
+<text x="392.5" y="332" text-anchor="middle" fill="#6744a7" font-weight="700">呈现 IRQ</text>
+<path d="M299 343L486 343" stroke="#6744a7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
+<rect x="295.5" y="339.5" width="7" height="7" rx="3.5" fill="#6744a7" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="396" width="32" height="28" rx="5" fill="#f4efff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="416" text-anchor="middle" fill="#6744a7" font-weight="700">4</text>
+<text x="571.5" y="377" text-anchor="middle" fill="#6744a7" font-weight="700">S3   保存 ELR/SPSR</text>
+<text x="571.5" y="399" text-anchor="middle" fill="#6744a7" font-weight="700">执行 EL1 IRQ 向量</text>
+<path d="M486 410L657 410" stroke="#6744a7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
+<rect x="482.5" y="406.5" width="7" height="7" rx="3.5" fill="#6744a7" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="441" width="32" height="28" rx="5" fill="#f4efff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="461" text-anchor="middle" fill="#6744a7" font-weight="700">5</text>
+<rect x="547" y="437.5" width="220" height="35" rx="4" fill="#f4efff" stroke="#6744a7" stroke-width="1.35"/>
+<text x="657" y="461" text-anchor="middle" fill="#6744a7" font-weight="700">保存通用寄存器等现场</text>
+<rect x="12" y="504" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="524" text-anchor="middle" fill="#145a9b" font-weight="700">6</text>
+<rect x="389" y="483" width="178" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="478" y="507" text-anchor="middle" fill="#145a9b" font-weight="700">读 ICC_IAR1_EL1</text>
+<path d="M657 518L299 518" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="653.5" y="514.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="567" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="587" text-anchor="middle" fill="#007569" font-weight="700">↳</text>
+<rect x="340" y="524" width="276" height="50" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="478" y="548" text-anchor="middle" fill="#007569" font-weight="700">返回 64，建立优先级占用</text>
+<text x="478" y="570" text-anchor="middle" fill="#007569" font-weight="700">SPI 64 变为 Active and Pending</text>
+<path d="M299 581L657 581" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="295.5" y="577.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="622" width="32" height="28" rx="5" fill="#f4efff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="642" text-anchor="middle" fill="#6744a7" font-weight="700">7</text>
+<text x="736" y="625" text-anchor="middle" fill="#6744a7" font-weight="700">S4   查映射并调用</text>
+<path d="M657 636L815 636" stroke="#6744a7" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a6744a7)"/>
+<rect x="653.5" y="632.5" width="7" height="7" rx="3.5" fill="#6744a7" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="676" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
+<text x="28" y="696" text-anchor="middle" fill="#a84c09" font-weight="700">8</text>
+<rect x="316.5" y="655" width="304" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="468.5" y="679" text-anchor="middle" fill="#a84c09" font-weight="700">核对接收状态，读 UART 数据寄存器</text>
+<path d="M815 690L122 690" stroke="#a84c09" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#aa84c09)"/>
+<rect x="811.5" y="686.5" width="7" height="7" rx="3.5" fill="#a84c09" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="722" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="742" text-anchor="middle" fill="#007569" font-weight="700">↳</text>
+<rect x="337" y="701" width="263" height="28" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="468.5" y="725" text-anchor="middle" fill="#007569" font-weight="700">返回 A，驱动写入软件队列</text>
+<path d="M122 736L815 736" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="118.5" y="732.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="788" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="808" text-anchor="middle" fill="#007569" font-weight="700">9</text>
+<text x="210.5" y="769" text-anchor="middle" fill="#007569" font-weight="700">电平撤销</text>
+<text x="210.5" y="791" text-anchor="middle" fill="#007569" font-weight="700">仅剩 Active</text>
+<path d="M122 802L299 802" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="118.5" y="798.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="832" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="852" text-anchor="middle" fill="#007569" font-weight="700">10</text>
+<text x="736" y="835" text-anchor="middle" fill="#007569" font-weight="700">驱动函数返回</text>
+<path d="M815 846L657 846" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" stroke-dasharray="7 4" marker-end="url(#a007569)"/>
+<rect x="811.5" y="842.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="896" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
+<text x="28" y="916" text-anchor="middle" fill="#145a9b" font-weight="700">11</text>
+<rect x="314" y="853" width="328" height="50" rx="0" fill="#fff" stroke="none" stroke-width="1.5"/>
+<text x="478" y="877" text-anchor="middle" fill="#145a9b" font-weight="700">S5   写 ICC_EOIR1_EL1 = 64，降优先级</text>
+<text x="478" y="899" text-anchor="middle" fill="#145a9b" font-weight="700">同时停用，SPI 64 回到 Inactive</text>
+<path d="M657 910L299 910" stroke="#145a9b" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a145a9b)"/>
+<rect x="653.5" y="906.5" width="7" height="7" rx="3.5" fill="#145a9b" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="945" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="965" text-anchor="middle" fill="#007569" font-weight="700">12</text>
+<rect x="511" y="941.5" width="292" height="35" rx="4" fill="#e5f8f3" stroke="#007569" stroke-width="1.35"/>
+<text x="657" y="965" text-anchor="middle" fill="#007569" font-weight="700">S6   恢复软件现场和 ELR/SPSR</text>
+<rect x="12" y="1000" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="1020" text-anchor="middle" fill="#007569" font-weight="700">13</text>
+<text x="571.5" y="1003" text-anchor="middle" fill="#007569" font-weight="700">执行 ERET</text>
+<path d="M657 1014L486 1014" stroke="#007569" stroke-width="2" fill="none" stroke-linejoin="round" marker-end="url(#a007569)"/>
+<rect x="653.5" y="1010.5" width="7" height="7" rx="3.5" fill="#007569" stroke="none" stroke-width="1.5"/>
+<rect x="12" y="1047" width="32" height="28" rx="5" fill="#e5f8f3" stroke="none" stroke-width="1.5"/>
+<text x="28" y="1067" text-anchor="middle" fill="#007569" font-weight="700">14</text>
+<rect x="336" y="1043.5" width="300" height="35" rx="4" fill="#e5f8f3" stroke="#007569" stroke-width="1.35"/>
+<text x="486" y="1067" text-anchor="middle" fill="#007569" font-weight="700">恢复原状态，继续被打断的执行路径</text>
+</g>
+</svg>

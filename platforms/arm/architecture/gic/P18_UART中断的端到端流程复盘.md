@@ -83,21 +83,11 @@ GIC 观察到有效输入后形成 **挂起（Pending）** 条件。GIC 没有�
 
 因此图中的 Redistributor → CPU Interface 是架构交付关系。换成 GIC-600 r1p6 的物理图时，要把第三章建立的逻辑职责重新映射到产品功能块：其名为 Redistributor、也称 PPI block 的块可以服务一组核，不能用这里“PE2 Redistributor”一个逻辑对象推算它独占一个物理块。对应模块、每核状态与接口连接见[第四章的 GIC-600 映射](P04_GIC600的物理实现_从逻辑映射到输入输出.md#4.1_从GICv3到GIC600_逻辑角色怎样落到物理块)。下面保持架构与教学软件的范围，不在这条链上额外插入一个 PPI 物理块。
 
-```mermaid
-flowchart TD
-    input["串口输入"] -->|"接收硬件保存 A"| fifo["UART FIFO 与状态<br/>真实数据留在设备"]
-    fifo -->|"非空且设备允许请求"| spi["GICD 中的 SPI 64<br/>Pending / Active / 配置"]
-    spi -->|"目标 PE2 的 SPI 64 候选<br/>沿用该来源的优先级"| redist["PE2 Redistributor<br/>与本地候选按共同规则比较"]
-    redist -->|"获选后交付 SPI 64"| cpu_if["PE2 CPU Interface<br/>接收门槛、确认与运行优先级"]
-    cpu_if -->|"呈现 IRQ"| pe["PE2 异常逻辑<br/>硬件保存最小返回状态并选择向量"]
-    pe -->|"从向量地址开始执行指令"| entry["PE2 执行公共入口与框架代码<br/>软件保存现场、确认来源、查映射"]
-    entry -->|"按确认的来源调用设备处理动作"| handler["PE2 执行设备驱动代码"]
-    handler -->|"读走 A，消除设备条件"| fifo
-    handler -->|"设备处理返回"| entry
-    entry -->|"框架按模式执行结束协议"| cpu_if
-```
+![UART 到 PE2 的全景图，通知沿 SPI 64 递送，字节经设备读回进入软件队列，另列来源状态与异常返回](../../../../assets/images/gic/gicv3_uart_paths.svg)
 
-箭头依据 IHI0069 H.b 3.1 的 SPI 逻辑路径描述交付职责。向量入口先确定从哪里开始执行，软件随后确认来源并分派处理动作；设备处理返回后，由承担结束责任的框架路径操作 CPU Interface。返回设备取数据与向控制器结束交接是两条不同的路径，不能从上到下读成“字符穿过所有节点后自动被处理”。
+先放大看上半部。沿 S1～S3 的蓝线和紫线向右，电平触发 SPI 64，处理器进入向量，公共入口读 `ICC_IAR1_EL1` 得到 64，才知道该调用哪个驱动。再从最右侧的软件队列反查 A 的来处。S4 的橙色虚线是驱动发出的设备读请求，橙色实线是字节返回路径。绿色虚线标出确认结果、函数返回、S5 结束与 S6 异常返回。
+
+图底的 A1、D、B2、E1 对应 [IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb) 图 4-3 的转换标记。假定确认时电平仍有效，SPI 64 经 D 进入 **Active and Pending**。本例再假定控制器先观察到电平撤销，B2 去掉 Pending，随后处理停用，E1 才去掉 Active。先后条件变化会改变这条状态路径，18.7 节再对照。图上半部的递送职责依据同一规范 §3.1、§4.1.1，处理器进入与返回依据 Arm《Exception model》v1.0 §5.2、§5.5 和第 6 章。
 
 来源使能为 0 时，普通 SPI 仍然可能挂起，使能控制的是后续递送资格。因此“关了来源但看到 Pending”不是自相矛盾。不过“仍然可以挂起”也不等于电平被永远锁存：若唯一的电平条件在确认前撤销，挂起状态会按电平规则改变；边沿锁存与软件置挂起则要分别分析。排障应记录观察时刻和触发类型，不能拿两次不同时刻的快照拼成同一个瞬间。
 
@@ -250,30 +240,9 @@ S6 才是处理器返回。公共退出代码恢复软件保存的通用寄存�
 
 先固定一条没有新事件、请求撤销先被 GIC 观察到的正常路径，不在时间线中同时切换结束模式与异常级。图中的观察顺序是这次推演的条件，不是软件先清源就天然建立的硬件传播保证；另一顺序及再次确认的分支已经在第六章展开。
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant uart as UART FIFO 与请求条件
-    participant gic as GIC SPI 64 与 PE2 接口
-    participant pe as PE2 异常硬件
-    participant entry as PE2 上的软件入口与框架阶段
-    participant driver as PE2 上的 UART 驱动阶段
-    Note over uart,driver: S0 已准备完成，定向 PE2，当前与目标均为 NS EL1，EOImode=0
-    uart->>uart: S1 保存 A，非空条件成立
-    uart->>gic: S2 有效电平使来源 Pending
-    gic-->>pe: 来源、组、目标与优先级满足，呈现 IRQ
-    pe->>entry: S3 保存 ELR/SPSR，执行 EL1 IRQ 向量
-    entry->>entry: 保存软件现场
-    entry->>gic: 读 IAR，取得 64 并承担 Active 与优先级义务
-    entry->>driver: S4 依据软件映射调用设备处理动作
-    driver->>uart: 读取 A，按设备协议处理状态
-    uart-->>gic: 请求电平撤销
-    driver-->>entry: 本次设备处理返回
-    entry->>gic: S5 写匹配 EOIR，下降优先级并停用
-    entry->>entry: S6 恢复软件现场及异常返回状态
-    entry->>pe: 执行 ERET
-    pe->>pe: 继续被打断的执行路径
-```
+![单字节接收的十四步时序，分开 IAR 确认、设备撤销、EOIR 停用和 ERET 异常返回](../../../../assets/images/gic/gicv3_uart_sequence.svg)
+
+列头分别标出设备、GIC、PE2 异常硬件和两段软件。橙色表示设备动作，蓝色表示 GIC 交接，紫色表示异常与调用，绿色表示撤销、返回或恢复。灰色虚线为各列生命线。带 `↳` 的行给出上一行读取的结果，纵向间距不表示耗时。
 
 步骤 4 不包含步骤 6 的确认，步骤 9 不包含步骤 11 的停用，步骤 10 的设备函数返回也不包含步骤 13 的异常返回。能把这三对动作说清，才有办法根据证据判断失败发生在哪层。
 
@@ -325,9 +294,11 @@ LPI 没有 Active，却仍占用接收侧运行优先级，所以不能把“两
 
 ### 18.11.1\_与正文一致的导出图
 
-需要单独查看或导出时，可以打开[请求路径架构图](../../../../assets/images/gic/gicv3_中断传递架构图.png)、[UART 中断完整流程图](../../../../assets/images/gic/gic3中断产生流程.png)及[可缩放请求路径图](../../../../assets/images/gic/gicv3_interrupt_edraw_spacious_zfixed.svg)。这些附件从当前正文的 Mermaid 图生成：架构图组合[含 ITS 的接收关系](P15_设备事件身份与ITS实现映射.md#15.2.1_把消息翻译放回完整硬件关系)与[SGI 完整发送路径](P03_多核角色与架构编程接口.md#3.3.4_SGI的发送侧和接收侧都要画出来)，UART 图组合本章的角色图与 S0～S6 时序图。
+单独查看或导出时，直接打开正文使用的矢量原图。用 [UART 请求与数据通路全景](../../../../assets/images/gic/gicv3_uart_paths.svg) 追踪接线和状态归属，用 [S0～S6 时序](../../../../assets/images/gic/gicv3_uart_sequence.svg) 核对确认、清源、停用和返回的先后。换成消息中断或核间通知时，分别对照[含 ITS 的接收关系](P15_设备事件身份与ITS实现映射.md#15.2.1_把消息翻译放回完整硬件关系)与[SGI 完整发送路径](P03_多核角色与架构编程接口.md#3.3.4_SGI的发送侧和接收侧都要画出来)。
 
-维护时以对应正文为图源，同步重新导出附件。图中的组件表示硬件逻辑职责，入口、框架和驱动表示同一 PE 上的软件阶段；物理功能块的具体组合另查第四章与 RK3588 集成图，不从逻辑框图推断芯片布线或块数量。
+图中的组件表示硬件逻辑职责，入口、框架和驱动表示同一 PE 上的软件阶段。物理功能块的具体组合另查第四章与 RK3588 集成图，不从逻辑框图推断芯片布线或块数量。
+
+> 旧版导出附件仅供追溯原有组合方式。旧版[请求路径架构图](../../../../assets/images/gic/gicv3_中断传递架构图.png)和[可缩放请求路径图](../../../../assets/images/gic/gicv3_interrupt_edraw_spacious_zfixed.svg)合并了接收侧与 SGI 发送侧，旧版 [UART 中断完整流程图](../../../../assets/images/gic/gic3中断产生流程.png)合并了角色图与时序图。
 
 上一篇：[软件交接_部署与分层排障](P17_软件交接_部署与分层排障.md#17.1_硬件模型闭合后_软件该接管哪一段)
 
