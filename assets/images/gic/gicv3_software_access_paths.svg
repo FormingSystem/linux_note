@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="535" viewBox="0 0 850 535" role="img" aria-labelledby="title desc">
+<title id="title">同一个 PE 怎样选中 GICD、GICR 和自己的 CPU 接口</title>
+<desc id="desc">三条访问示例分别读取 GICD_CTLR、置位 PE1 私有使能、读取本 PE 的 ICC_IAR1_EL1。虚线表示返回值。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="850" height="535" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="14" y="12" width="822" height="285" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="26" y="25" width="5" height="19" rx="2" fill="#195c9f" stroke="none" stroke-width="1.6"/>
+<text x="40" y="41" text-anchor="start" font-size="18" font-weight="700" fill="#195c9f">访存指令 LDR / STR   ·   映射基址与偏移共同选择寄存器</text>
+<rect x="31" y="67" width="227" height="85" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="144.5" y="91.5" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE0 执行 LDR</text>
+<text x="144.5" y="115.5" text-anchor="middle" font-size="16" fill="#142f48">X0 = Dist_base</text>
+<text x="144.5" y="139.5" text-anchor="middle" font-size="16" fill="#142f48">LDR W1, [X0, #0x0000]</text>
+<rect x="319" y="67" width="202" height="85" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="420" y="103.5" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">MMIO 读地址</text>
+<text x="420" y="127.5" text-anchor="middle" font-size="16" fill="#142f48">Dist_base + 0x0000</text>
+<rect x="584" y="67" width="236" height="85" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="702" y="91.5" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">Distributor · GICD</text>
+<text x="702" y="115.5" text-anchor="middle" font-size="16" fill="#142f48">GICD_CTLR</text>
+<text x="702" y="139.5" text-anchor="middle" font-size="16" fill="#142f48">按安全视图返回控制值</text>
+<path d="M258 108H318" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<path d="M521 108H583" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<path d="M702 152V179H145V153" fill="none" stroke="#195c9f" stroke-width="2.1" stroke-dasharray="6 5" marker-end="url(#arr_b)"/>
+<rect x="310" y="167" width="220" height="22" rx="2" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="420" y="184" text-anchor="middle" font-size="16" fill="#195c9f">32 位 → W1，可检查 RWP</text>
+<rect x="31" y="208" width="227" height="69" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="144.5" y="236.5" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE0 执行 STR</text>
+<text x="144.5" y="260.5" text-anchor="middle" font-size="16" fill="#142f48">写值 0x08000000</text>
+<rect x="319" y="208" width="202" height="69" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="420" y="236.5" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">MMIO 写地址</text>
+<text x="420" y="260.5" text-anchor="middle" font-size="16" fill="#142f48">SGI_base1 + 0x0100</text>
+<rect x="584" y="208" width="236" height="69" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="702" y="236.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">Redistributor 1 · GICR</text>
+<text x="702" y="260.5" text-anchor="middle" font-size="16" fill="#142f48">ISENABLER0 的位 27 置 1</text>
+<path d="M258 242H318" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<path d="M521 242H583" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<rect x="14" y="313" width="822" height="161" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="26" y="326" width="5" height="19" rx="2" fill="#6940a6" stroke="none" stroke-width="1.6"/>
+<text x="40" y="342" text-anchor="start" font-size="18" font-weight="700" fill="#6940a6">系统寄存器指令 MRS / MSR   ·   指令编码选择本 PE 的 CPU Interface</text>
+<rect x="31" y="358" width="227" height="72" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="144.5" y="388" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE0 执行 MRS</text>
+<text x="144.5" y="412" text-anchor="middle" font-size="16" fill="#142f48">MRS X2, ICC_IAR1_EL1</text>
+<rect x="319" y="358" width="202" height="72" rx="7" fill="#f3eeff" stroke="#6940a6" stroke-width="1.6"/>
+<text x="420" y="388" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">指令字段</text>
+<text x="420" y="412" text-anchor="middle" font-size="16" fill="#142f48">S3_0_C12_C12_0</text>
+<rect x="584" y="358" width="236" height="72" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="702" y="388" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">CPU Interface 0 · ICC</text>
+<text x="702" y="412" text-anchor="middle" font-size="16" fill="#142f48">有效普通来源被确认</text>
+<path d="M258 393H318" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<path d="M521 393H583" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<path d="M702 430V453H145V431" fill="none" stroke="#6940a6" stroke-width="2.1" stroke-dasharray="6 5" marker-end="url(#arr_v)"/>
+<rect x="264" y="442" width="308" height="22" rx="2" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="418" y="459" text-anchor="middle" font-size="16" fill="#6940a6">64 位 → X2，检查 INTID 或特殊编号</text>
+<path d="M18 489H832" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="519" text-anchor="start" font-size="16" fill="#546b80">依据 IHI 0069H.b §§12.1、12.2.14、12.9.4、12.11.25。实线为获准访问，虚线为读回。</text>
+</svg>

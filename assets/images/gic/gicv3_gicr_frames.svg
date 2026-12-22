@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="683" viewBox="0 0 828 683" role="img" aria-labelledby="title desc">
+<title id="title">选择目标的是帧基址，功能块由实现决定</title>
+<desc id="desc">在允许跨 PE 的访问中，PE0 写 SGI_base1 加 0x0100 的位 27，只有 PE1 的 PPI 27 被使能。图示 GICv3.0 两个帧对及 GIC-600 的实际功能落点。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="828" height="683" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="20" y="31" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">同一个系统地址空间   /   每个 PE 对应两个连续的 64 KiB 帧</text>
+<text x="25" y="66" text-anchor="start" font-size="16" font-weight="700" fill="#546b80">架构地址从低到高 ↓</text>
+<text x="606" y="66" text-anchor="middle" font-size="16" font-weight="700" fill="#546b80">GIC-600 r1p6 功能落点</text>
+<rect x="18" y="80" width="346" height="165" rx="7" fill="#fff" stroke="#546b80" stroke-width="1.6"/>
+<rect x="19" y="81" width="344" height="65" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.6"/>
+<text x="32" y="107" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">RD_base0    ·    PE0 控制页</text>
+<text x="32" y="131" text-anchor="start" font-size="16" fill="#142f48">整体控制、LPI 表描述</text>
+<path d="M19 146H363" fill="none" stroke="#546b80" stroke-width="1.3"/>
+<text x="32" y="173" text-anchor="start" font-size="17" font-weight="700" fill="#087569">SGI_base0    ·    PE0 的 SGI/PPI 页</text>
+<text x="32" y="200" text-anchor="start" font-size="16" fill="#142f48">+ 0x0100   GICR_ISENABLER0</text>
+<text x="32" y="226" text-anchor="start" font-size="16" fill="#142f48">bit 27    PPI 27 的使能位</text>
+<rect x="479" y="80" width="331" height="65" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="644.5" y="106.5" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">Distributor 内的控制页功能</text>
+<text x="644.5" y="130.5" text-anchor="middle" font-size="16" fill="#142f48">对应 PE0 的控制状态</text>
+<rect x="479" y="160" width="331" height="85" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="644.5" y="184.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">同一 PPI 块中的 PE0 私有功能</text>
+<text x="644.5" y="208.5" text-anchor="middle" font-size="16" fill="#142f48">本例只观察 PPI 27 的使能位</text>
+<text x="644.5" y="232.5" text-anchor="middle" font-size="16" fill="#142f48">0 → 0   本次没有写这里</text>
+<path d="M364 114H478" fill="none" stroke="#195c9f" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_b)"/>
+<path d="M364 205H478" fill="none" stroke="#087569" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_g)"/>
+<rect x="18" y="272" width="346" height="165" rx="7" fill="#fff" stroke="#546b80" stroke-width="1.6"/>
+<rect x="19" y="273" width="344" height="65" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.6"/>
+<text x="32" y="299" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">RD_base1    ·    PE1 控制页</text>
+<text x="32" y="323" text-anchor="start" font-size="16" fill="#142f48">整体控制、LPI 表描述</text>
+<path d="M19 338H363" fill="none" stroke="#546b80" stroke-width="1.3"/>
+<text x="32" y="365" text-anchor="start" font-size="17" font-weight="700" fill="#087569">SGI_base1    ·    PE1 的 SGI/PPI 页</text>
+<text x="32" y="392" text-anchor="start" font-size="16" fill="#142f48">+ 0x0100   GICR_ISENABLER0</text>
+<text x="32" y="418" text-anchor="start" font-size="16" fill="#142f48">bit 27    PPI 27 的使能位</text>
+<rect x="479" y="272" width="331" height="65" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="644.5" y="298.5" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">Distributor 内的控制页功能</text>
+<text x="644.5" y="322.5" text-anchor="middle" font-size="16" fill="#142f48">对应 PE1 的控制状态</text>
+<rect x="479" y="352" width="331" height="85" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="644.5" y="376.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">同一 PPI 块中的 PE1 私有功能</text>
+<text x="644.5" y="400.5" text-anchor="middle" font-size="16" fill="#142f48">本例只观察 PPI 27 的使能位</text>
+<text x="644.5" y="424.5" text-anchor="middle" font-size="16" fill="#142f48">0 → 1   写 1 置位</text>
+<path d="M364 306H478" fill="none" stroke="#195c9f" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_b)"/>
+<path d="M364 397H478" fill="none" stroke="#087569" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_g)"/>
+<text x="417" y="264" text-anchor="middle" font-size="16" fill="#546b80">虚线表示页功能归属，两个 PE 的帧对之间未假定固定步长。</text>
+<rect x="18" y="459" width="792" height="157" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="30" y="472" width="5" height="19" rx="2" fill="#ac5016" stroke="none" stroke-width="1.6"/>
+<text x="44" y="488" text-anchor="start" font-size="18" font-weight="700" fill="#ac5016">一次获准的跨核 MMIO 写入   /   假定 PPI 27 已实现且起初均禁止</text>
+<rect x="34" y="512" width="208" height="82" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="138" y="547" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE0 执行 STR</text>
+<text x="138" y="571" text-anchor="middle" font-size="16" fill="#142f48">写入 0x08000000</text>
+<rect x="293" y="512" width="234" height="82" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="410" y="547" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">Distributor 编程入口</text>
+<text x="410" y="571" text-anchor="middle" font-size="16" fill="#142f48">SGI_base1 + 0x0100</text>
+<rect x="580" y="512" width="213" height="82" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="686.5" y="547" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">PPI 块 · PE1</text>
+<text x="686.5" y="571" text-anchor="middle" font-size="16" fill="#142f48">位 27 置 1</text>
+<path d="M242 554H292" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<path d="M527 554H579" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<path d="M686 512V438" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<path d="M18 637H810" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="667" text-anchor="start" font-size="16" fill="#546b80">依据 IHI 0069H.b §§12.10、12.11.25 和 GIC-600 r1p6 §§1.2、2.2。橙线为写操作，虚线为实现映射。</text>
+</svg>
