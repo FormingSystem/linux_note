@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1320" height="1139" viewBox="0 0 1320 1139" role="img" aria-labelledby="title desc">
+<title id="title">RK3588 的 GIC-600 功能连接与电源域</title>
+<desc id="desc">依据 RK3588 TRM 表 11-1、图 11-1。Cluster0 的八个 PE 通过一个核侧桥与一个 GICR 块连接，各核本地 PPI 信号单独进入 GICR。两个 ITS 实例所属的功能块连接另一处桥，再到 GICD。SPI 汇聚、唤醒信号和两个电源域分开表示。</desc>
+<defs>
+<marker id="arrow_a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#a34d07"/></marker>
+<marker id="arrow_p" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#6a47a0"/></marker>
+<marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
+<marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
+<marker id="arrow_n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#52677d"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="18" y="29" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">RK3588  ·  消息经两处桥到达目标核，本地 PPI 另有入口</text>
+<text x="1302" y="29" text-anchor="end" fill="#52677d">按芯片手册图 11-1 的位置读图，补入表 11-1 的数量</text>
+<rect x="94" y="48" width="1132" height="214" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="110" y="74" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">Cluster0   ·   8 个 PE，各有自己的 CPU Interface</text>
+<text x="1208" y="75" text-anchor="end" fill="#52677d">橙色向下为 MRS / MSR 访问，紫色向上为 IRQ / FIQ 请求</text>
+<rect x="110" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="116" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="173.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE0 执行侧</text>
+<path d="M155 127 L155 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M192 164 L192 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="116" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="173.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="249" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="255" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="312.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE1 执行侧</text>
+<path d="M294 127 L294 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M331 164 L331 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="255" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="312.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="388" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="394" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="451.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE2 执行侧</text>
+<path d="M433 127 L433 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M470 164 L470 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="394" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="451.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="527" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="533" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="590.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE3 执行侧</text>
+<path d="M572 127 L572 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M609 164 L609 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="533" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="590.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="666" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="672" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="729.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE4 执行侧</text>
+<path d="M711 127 L711 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M748 164 L748 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="672" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="729.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="805" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="811" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="868.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE5 执行侧</text>
+<path d="M850 127 L850 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M887 164 L887 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="811" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="868.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="944" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="950" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1007.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE6 执行侧</text>
+<path d="M989 127 L989 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M1026 164 L1026 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="950" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1007.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<rect x="1083" y="89" width="127" height="115" rx="6" fill="#f4fbf9" stroke="#7ebbb6" stroke-width="1.5"/>
+<rect x="1089" y="95" width="115" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1146.5" y="117" text-anchor="middle" fill="#a34d07" font-weight="700">PE7 执行侧</text>
+<path d="M1128 127 L1128 164" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M1165 164 L1165 127" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<rect x="1089" y="164" width="115" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1146.5" y="186" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<text x="114" y="240" text-anchor="start" fill="#087465" font-weight="600">本例只展开 PE3 的交付与反馈，其余核也按身份区分。</text>
+<rect x="977" y="218" width="231" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1092.5" y="240" text-anchor="middle" fill="#a34d07" font-weight="700">各核本地来源，如定时器</text>
+<rect x="217" y="349" width="886" height="469" rx="11" fill="#f5faff" stroke="#5989b4" stroke-width="1.7"/>
+<text x="237" y="382" text-anchor="start" fill="#175d9e" font-weight="700" font-size="18">GIC Domain   ·   pd_bus</text>
+<rect x="418" y="818" width="484" height="197" rx="10" fill="#faf8ff" stroke="#8b73ad" stroke-width="1.7"/>
+<rect x="498" y="300" width="324" height="90" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="660" y="339" text-anchor="middle" fill="#52677d" font-weight="700">核侧 ADB400</text>
+<text x="660" y="363" text-anchor="middle" fill="#16324f">AXI Stream 桥</text>
+<path d="M566 300 L566 196" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="552" y="286" text-anchor="end" fill="#175d9e" font-weight="600">交付到 PE3</text>
+<path d="M615 196 L615 300" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="629" y="286" text-anchor="start" fill="#087465" font-weight="600">PE3 的确认等上行消息</text>
+<rect x="446" y="448" width="428" height="99" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="660" y="479.5" text-anchor="middle" fill="#087465" font-weight="700">GICR   ·   1 个 Redistributor 物理块</text>
+<text x="660" y="503.5" text-anchor="middle" fill="#16324f">PPI block 保存 8 份 SGI / PPI 状态</text>
+<text x="660" y="527.5" text-anchor="middle" fill="#16324f">按目标 PE 选择并向对应的核内接口交付</text>
+<path d="M582 448 L582 390" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="569" y="425" text-anchor="end" fill="#175d9e" font-weight="600">下行中断交付</text>
+<path d="M738 390 L738 448" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="751" y="425" text-anchor="start" fill="#087465" font-weight="600">上行协议反馈</text>
+<path d="M1208 234 L1251 234 L1251 496 L874 496" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="986" y="485" text-anchor="middle" fill="#a34d07" font-weight="700">各核 PPI 信号</text>
+<text x="986" y="520" text-anchor="middle" fill="#52677d">按 PE 进入私有状态</text>
+<rect x="484" y="625" width="352" height="106" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="660" y="660" text-anchor="middle" fill="#175d9e" font-weight="700">GICD   ·   Distributor 物理块</text>
+<text x="660" y="684" text-anchor="middle" fill="#16324f">SPI 及路由、逐 PE 控制页</text>
+<text x="660" y="708" text-anchor="middle" fill="#16324f">集中 LPI 功能与缓存</text>
+<path d="M582 625 L582 547" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="568" y="582" text-anchor="end" fill="#175d9e" font-weight="600">SPI / LPI 候选</text>
+<text x="568" y="605" text-anchor="end" fill="#175d9e" font-weight="600">SGI 分发</text>
+<path d="M738 547 L738 625" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="751" y="582" text-anchor="start" fill="#087465" font-weight="600">SGI 生成请求</text>
+<text x="751" y="605" text-anchor="start" fill="#087465" font-weight="600">状态反馈</text>
+<rect x="18" y="644" width="117" height="68" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="76.5" y="672" text-anchor="middle" fill="#a34d07" font-weight="700">共享外设</text>
+<text x="76.5" y="696" text-anchor="middle" fill="#16324f">SPI 来源</text>
+<rect x="237" y="632" width="142" height="92" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="308" y="672" text-anchor="middle" fill="#175d9e" font-weight="700">SPI Collator</text>
+<text x="308" y="696" text-anchor="middle" fill="#16324f">汇聚 SPI</text>
+<path d="M135 678 L237 678" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="176" y="667" text-anchor="middle" fill="#a34d07" font-weight="600">SPI 信号</text>
+<path d="M379 678 L484 678" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="432" y="667" text-anchor="middle" fill="#175d9e" font-weight="600">SPI 消息</text>
+<rect x="928" y="632" width="156" height="92" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="1006" y="672" text-anchor="middle" fill="#175d9e" font-weight="700">Wakeup Request</text>
+<text x="1006" y="696" text-anchor="middle" fill="#16324f">输出唤醒请求</text>
+<path d="M836 678 L928 678" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="882" y="667" text-anchor="middle" fill="#175d9e" font-weight="600">唤醒连接</text>
+<rect x="1184" y="632" width="118" height="92" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="1243" y="672" text-anchor="middle" fill="#52677d" font-weight="700">平台</text>
+<text x="1243" y="696" text-anchor="middle" fill="#16324f">电源管理</text>
+<path d="M1084 678 L1184 678" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1144" y="667" text-anchor="middle" fill="#6a47a0" font-weight="600">唤醒请求</text>
+<path d="M1243 724 L1243 974 L902 974" fill="none" stroke="#52677d" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_n)"/>
+<path d="M1243 778 L1103 778" fill="none" stroke="#52677d" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_n)"/>
+<circle cx="1243" cy="778" r="4" fill="#52677d"/>
+<text x="1174" y="765" text-anchor="middle" fill="#52677d" font-weight="600">管理 pd_bus</text>
+<text x="1072" y="961" text-anchor="middle" fill="#52677d" font-weight="600">管理 pd_php</text>
+<rect x="498" y="777" width="324" height="82" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="660" y="812" text-anchor="middle" fill="#52677d" font-weight="700">ITS 侧 ADB400</text>
+<text x="660" y="836" text-anchor="middle" fill="#16324f">AXI Stream 桥</text>
+<path d="M582 777 L582 731" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="568" y="757" text-anchor="end" fill="#6a47a0" font-weight="600">翻译后的 LPI 与目标</text>
+<path d="M738 731 L738 777" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="751" y="757" text-anchor="start" fill="#087465" font-weight="600">管理与完成相关消息</text>
+<text x="437" y="883" text-anchor="start" fill="#6a47a0" font-weight="700" font-size="18">ITS Domain</text>
+<text x="765" y="883" text-anchor="start" fill="#6a47a0" font-weight="700" font-size="18">pd_php</text>
+<path d="M582 923 L582 859" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<path d="M738 859 L738 923" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="523" y="911" text-anchor="middle" fill="#6a47a0" font-weight="600">翻译结果</text>
+<text x="812" y="911" text-anchor="middle" fill="#087465" font-weight="600">管理与完成</text>
+<rect x="439" y="923" width="442" height="75" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="452" y="951" text-anchor="start" fill="#6a47a0" font-weight="700">ITS 功能</text>
+<text x="452" y="979" text-anchor="start" fill="#16324f">2 个实例</text>
+<rect x="569" y="944" width="136" height="32" rx="4" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="637" y="966" text-anchor="middle" fill="#6a47a0" font-weight="700">ITS 0</text>
+<rect x="721" y="944" width="136" height="32" rx="4" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="789" y="966" text-anchor="middle" fill="#6a47a0" font-weight="700">ITS 1</text>
+<rect x="18" y="923" width="170" height="75" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="103" y="954.5" text-anchor="middle" fill="#a34d07" font-weight="700">设备消息来源</text>
+<text x="103" y="978.5" text-anchor="middle" fill="#16324f">事件与设备身份</text>
+<path d="M188 960 L439 960" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="300" y="950" text-anchor="middle" fill="#a34d07" font-weight="600">写 GITS_TRANSLATER</text>
+<text x="300" y="987" text-anchor="middle" fill="#52677d">按地址选中一个实例</text>
+<text x="18" y="1045" text-anchor="start" fill="#52677d">图 11-1 的唤醒双箭头概括块间连接。产品的 ICDW 请求从 GICD 指向 Wakeup Request。两座桥的位置不表示供电归属。</text>
+<path d="M18 1065 L1302 1065" fill="none" stroke="#52677d" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20 1084 L55 1084" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="64" y="1090" text-anchor="start" fill="#a34d07" font-weight="600">外部信号或访问</text>
+<path d="M255 1084 L290 1084" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="299" y="1090" text-anchor="start" fill="#175d9e" font-weight="600">中断交付或块间连接</text>
+<path d="M554 1084 L589 1084" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="598" y="1090" text-anchor="start" fill="#6a47a0" font-weight="600">翻译结果或异常、唤醒通知</text>
+<path d="M874 1084 L909 1084" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="918" y="1090" text-anchor="start" fill="#087465" font-weight="600">反馈或管理</text>
+<path d="M1082 1084 L1117 1084" fill="none" stroke="#52677d" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_n)"/>
+<text x="1126" y="1090" text-anchor="start" fill="#52677d" font-weight="600">平台管理范围</text>
+<text x="20" y="1120" text-anchor="start" fill="#52677d">RK3588 TRM V1.0 Part1 §11.1–11.2 表 11-1、图 11-1   ·   Arm 100336 r1p6 §1.2、表 2-1 / 2-2、§2.2   ·   PE 编号为教学标签，省略时钟与内存端口。</text>
+</g>
+</svg>

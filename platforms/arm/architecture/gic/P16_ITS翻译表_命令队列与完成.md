@@ -24,15 +24,9 @@ domains:
 
 沿用上一章的教学值：设备身份 DeviceID 为 5，事件号 EventID 为 3，对应的 LPI INTID 为 9000，集合号为 2，接收者为甲。先以 DeviceID 5 找到它的 ITT，在其中以 EventID 3 找到 INTID 9000 与集合 2，最后由集合 2 找到甲。三个查找职责依次闭合，目标再分发器才知道应为哪个 LPI 建立挂起状态。
 
-```mermaid
-flowchart TD
-    device["设备消息<br/>DeviceID 与 EventID"] -->|"按设备身份查找"| device_table["设备表"]
-    device_table -->|"选出该设备的 ITT"| translation["中断翻译表"]
-    translation -->|"输出 INTID 与 Collection"| collection["集合表"]
-    collection -->|"解析目标并递送 LPI"| redistributor["目标再分发器<br/>建立挂起状态"]
-```
+![事务身份 5 选 ITT，事件 3 给出 INTID 9000 和集合 2，集合表把目标解析为甲](../../../../assets/images/gic/gicv3_its_translation_tables.svg)
 
-图中的映射结构是由内存支持或实现内部保存的硬件表结构。下表把已经走过的输入、输出逐项对齐：
+从图的右端反查，绿色线上的 9000 来自 ② 的 ITT 表项，紫色线上的甲来自 ③ 的集合表。① 则决定了事件 3 到底在哪张 ITT 中解释。图中的映射结构是由内存支持或实现内部保存的硬件表结构。下表把已经走过的输入、输出逐项对齐：
 
 | 结构 | 索引与输出 | 解决的问题 |
 | --- | --- | --- |
@@ -46,7 +40,7 @@ flowchart TD
 
 这放大了 [S1～S2 的请求形成与目标选择](P06_一次中断的状态转换与完成协议.md#6.4_用同一组阶段闭合正常周期)；到达再分发器后，继续使用[第十四章的 LPI 状态](P14_从消息请求到内存中的中断状态.md#14.2_确认LPI后_为什么仍要结束优先级)，而不是再发明第三套确认协议。
 
-> 官方对照：[规范 IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb)，5.2.1 The ITS tables、5.2.3 The Device table、5.2.4 The Interrupt translation table、5.2.5 The Collection table，以及 5.2.10 Restrictions for INTID mapping rules（5-100）；[消息指南 102923，1.0-01](https://developer.arm.com/documentation/102923/0100) 4.3 The sizes and layout of Collection and Device tables（第 14～15 页）。图中箭头是逻辑查找关系，不承诺每次请求都发生三次外部内存读取。
+> 官方对照：[规范 IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb)，5.2.1 The ITS tables、5.2.3 The Device table、5.2.4 The Interrupt translation table、5.2.5 The Collection table，以及 5.2.10 Restrictions for INTID mapping rules（5-100）；[消息指南 102923，1.0-01](https://developer.arm.com/documentation/102923/0100) 第 4 章图 4-1（第 12 页）与 4.3 The sizes and layout of Collection and Device tables（第 14～15 页）。图中箭头是逻辑查找关系，不承诺每次请求都发生三次外部内存读取。
 
 ## 16.2\_为什么用命令队列管理映射
 
@@ -116,26 +110,13 @@ ITS 按顺序读取命令，但命令对再分发器的副作用可能异步完�
 
 **SYNC** 是协议定义的同步命令名称（Synchronize，同步；保留规范命令拼写，不另造全称），用于等待相关先前命令对指定目标再分发器的效果完成。它不是对所有硬件和所有设备的全局屏障，也不表示设备工作已经完成。需要相应完成保证时，软件提交 SYNC，并等待消费进度越过该同步点。
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant software as 软件命令生产者
-    participant memory as 共享命令队列
-    participant its as ITS 命令执行者
-    participant rd as 目标再分发器
-    software->>memory: 写入映射或失效命令及所需 SYNC
-    software->>memory: 完成内容对 ITS 的可见性与发布顺序
-    software->>its: 更新 CWRITER 发布命令
-    its->>memory: 依次读取完整命令
-    its->>rd: 推进相关目标状态
-    rd-->>its: 满足该同步点要求的完成条件
-    software->>its: 轮询 CREADR，检查消费进度
-    its-->>software: 读回值越过同步点，可继续依赖该效果
-```
+把第十四章的属性更新放到已启用的空队列中。设备 5 的事件 3 已经映射到甲的 LPI 9000，新配置字节已对控制器可见。软件要让旧配置失效，先放入失效命令 `INV(5, 3)`，再放入 `SYNC(甲)`。两个命令各占 32 字节，软件读回偏移 32 和 64 时分别能证明什么？
 
-步骤 2 解决内存内容发布，步骤 6～8 解决协议副作用完成与软件观察。步骤 7～8 是软件主动读取进度，不是 ITS 自动回调通知软件。两类完成不是同一个屏障。多目标更新要依据命令契约选择对应的同步目标，不能把“执行过一次 SYNC”当作万能证明。
+![软件发布 INV 和目标甲的 SYNC，按读偏移确认相关效果已生效](../../../../assets/images/gic/gicv3_its_sync_progress.svg)
 
-**讲解层次：概念到实现的映射。** 在上一章已经建立的 GIC-600 r1p6 组织中，软件发布 CWRITER 或读取 CREADR，经系统互连进入 Distributor 的编程从接口，再选中所需 ITS；ITS 对命令内存的读取从它的主接口发出。若命令影响目标 PE 的 LPI 配置缓存，实际需要推进的是 Distributor 中的 LPI 功能，并非另一个完整的外置 Redistributor。ITS 与 Distributor 完成有关协议交互后，软件仍须读到越过对应 SYNC 的进度，才能继续依赖其保证。这里没有增加新的完成协议，只是把概念图的参与者放回[15.2.3 节确定的载体与访问路径](P15_设备事件身份与ITS实现映射.md#15.4_同一组功能块可以怎样互连)。
+偏移 32 指向 SYNC 本身，这时还不能依赖更新效果。本例没有回绕、停滞或其他命令，偏移 64 才表明已越过 SYNC。步骤 2 解决内存内容发布，步骤 6～8 解决协议副作用完成与软件观察。步骤 7～8 是软件主动读取进度，不是 ITS 自动回调通知软件。两类完成不是同一个屏障。多目标更新要依据命令契约选择对应的同步目标，不能把“执行过一次 SYNC”当作万能证明。
+
+**讲解层次：概念到实现的映射。** 在上一章已经建立的 GIC-600 r1p6 组织中，软件发布 CWRITER 或读取 CREADR，经系统互连进入 Distributor 的编程从接口，再选中所需 ITS；ITS 对命令内存的读取从它的主接口发出。若命令影响目标 PE 的 LPI 配置缓存，实际需要推进的是 Distributor 中的 LPI 功能，并非另一个完整的外置 Redistributor。ITS 与 Distributor 完成有关协议交互后，软件仍须读到越过对应 SYNC 的进度，才能继续依赖其保证。这里没有增加新的完成协议，只是把概念图的参与者放回[15.4 节确定的载体与访问路径](P15_设备事件身份与ITS实现映射.md#15.4_同一组功能块可以怎样互连)。
 
 > 官方对照：[规范 IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb)，5.3.15 SYNC（5-119～5-120）及 5.2.8 The ITS command interface。SYNC 约束指定再分发器相关的先前操作，原文也说明后续翻译必须受这些效果影响；不能从 CREADR 一次追平推出没有相应同步命令保证的结论。
 

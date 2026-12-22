@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="748" viewBox="0 0 1370 748" role="img" aria-labelledby="title desc">
+<title id="title">GICv3 带 ITS 的中断路由基础设施和两个接收侧</title>
+<desc id="desc">两个教学 PE 都有自己的 Redistributor 和 CPU Interface。Distributor 路由 SPI 与 SGI，PPI 进入本地 Redistributor，ITS 将翻译的 LPI 送给目标 Redistributor。图以 PE0 发送至 PE1 的 SGI 和设备 5 的事件 3 为例。</desc>
+<defs>
+<marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
+<marker id="arrow_p" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#6a47a0"/></marker>
+<marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
+<marker id="arrow_a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#a34d07"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="18" y="30" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">GICv3   ·   带 ITS 的物理中断逻辑组织</text>
+<text x="1352" y="30" text-anchor="end" fill="#52677d">两核教学例   ·   甲为 PE1，橙色 SGI 由 PE0 发给 PE1</text>
+<rect x="240" y="98" width="657" height="467" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="256" y="124" text-anchor="start" fill="#175d9e" font-weight="700" font-size="18">IRI   ·   中断路由基础设施</text>
+<rect x="18" y="170" width="145" height="83" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="90.5" y="205.5" text-anchor="middle" fill="#a34d07" font-weight="700">共享外设</text>
+<text x="90.5" y="229.5" text-anchor="middle" fill="#16324f">SPI 来源</text>
+<rect x="258" y="158" width="200" height="137" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="358" y="208.5" text-anchor="middle" fill="#175d9e" font-weight="700">Distributor</text>
+<text x="358" y="232.5" text-anchor="middle" fill="#16324f">管理 SPI</text>
+<text x="358" y="256.5" text-anchor="middle" fill="#16324f">路由 SPI 与 SGI</text>
+<path d="M163 213 L258 213" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="206" y="201" text-anchor="middle" fill="#175d9e" font-weight="700">SPI</text>
+<rect x="18" y="371" width="145" height="139" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="90.5" y="422.5" text-anchor="middle" fill="#a34d07" font-weight="700">消息设备</text>
+<text x="90.5" y="446.5" text-anchor="middle" fill="#16324f">DeviceID 5</text>
+<text x="90.5" y="470.5" text-anchor="middle" fill="#16324f">EventID 3</text>
+<rect x="258" y="327" width="200" height="208" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="358" y="389" text-anchor="middle" fill="#6a47a0" font-weight="700">ITS</text>
+<text x="358" y="413" text-anchor="middle" fill="#16324f">GITS_TRANSLATER</text>
+<text x="358" y="437" text-anchor="middle" fill="#16324f">设备 5 选 ITT</text>
+<text x="358" y="461" text-anchor="middle" fill="#16324f">事件 3 → 9000</text>
+<text x="358" y="485" text-anchor="middle" fill="#16324f">集合 2 → 甲</text>
+<path d="M163 445 L258 445" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="206" y="433" text-anchor="middle" fill="#6a47a0" font-weight="600">消息写</text>
+<rect x="703" y="19" width="166" height="66" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="786" y="46" text-anchor="middle" fill="#a34d07" font-weight="700">PE0 本地来源</text>
+<text x="786" y="70" text-anchor="middle" fill="#16324f">PPI 信号</text>
+<rect x="703" y="574" width="166" height="55" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="786" y="595.5" text-anchor="middle" fill="#a34d07" font-weight="700">PE1 本地来源</text>
+<text x="786" y="619.5" text-anchor="middle" fill="#16324f">PPI 信号</text>
+<rect x="693" y="161" width="184" height="150" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="785" y="206" text-anchor="middle" fill="#087465" font-weight="700">Redistributor 0</text>
+<text x="785" y="230" text-anchor="middle" fill="#16324f">PE0 的 SGI / PPI</text>
+<text x="785" y="254" text-anchor="middle" fill="#16324f">及 LPI 接收状态</text>
+<text x="785" y="278" text-anchor="middle" fill="#16324f">交付本 PE 候选</text>
+<rect x="979" y="114" width="373" height="218" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="995" y="140" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">PE0</text>
+<rect x="996" y="161" width="147" height="150" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1069.5" y="218" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<text x="1069.5" y="242" text-anchor="middle" fill="#16324f">本核优先级</text>
+<text x="1069.5" y="266" text-anchor="middle" fill="#16324f">和组使能</text>
+<rect x="1246" y="161" width="91" height="150" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1291.5" y="230" text-anchor="middle" fill="#a34d07" font-weight="700">执行侧</text>
+<text x="1291.5" y="254" text-anchor="middle" fill="#16324f">PE0</text>
+<path d="M877 252 L996 252" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="937" y="241" text-anchor="middle" fill="#087465" font-weight="600">本核请求</text>
+<path d="M1143 252 L1246 252" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1194" y="241" text-anchor="middle" fill="#6a47a0" font-weight="600">IRQ / FIQ</text>
+<rect x="693" y="383" width="184" height="150" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="785" y="428" text-anchor="middle" fill="#087465" font-weight="700">Redistributor 1</text>
+<text x="785" y="452" text-anchor="middle" fill="#16324f">PE1 的 SGI / PPI</text>
+<text x="785" y="476" text-anchor="middle" fill="#16324f">及 LPI 接收状态</text>
+<text x="785" y="500" text-anchor="middle" fill="#16324f">交付本 PE 候选</text>
+<rect x="979" y="336" width="373" height="218" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="995" y="362" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">PE1</text>
+<rect x="996" y="383" width="147" height="150" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1069.5" y="440" text-anchor="middle" fill="#087465" font-weight="700">CPU Interface</text>
+<text x="1069.5" y="464" text-anchor="middle" fill="#16324f">本核优先级</text>
+<text x="1069.5" y="488" text-anchor="middle" fill="#16324f">和组使能</text>
+<rect x="1246" y="383" width="91" height="150" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1291.5" y="452" text-anchor="middle" fill="#a34d07" font-weight="700">执行侧</text>
+<text x="1291.5" y="476" text-anchor="middle" fill="#16324f">PE1</text>
+<path d="M877 474 L996 474" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="937" y="463" text-anchor="middle" fill="#087465" font-weight="600">本核请求</text>
+<path d="M1143 474 L1246 474" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1194" y="463" text-anchor="middle" fill="#6a47a0" font-weight="600">IRQ / FIQ</text>
+<path d="M786 85 L786 161" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M786 574 L786 533" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M1246 194 L1143 194" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="1195" y="183" text-anchor="middle" fill="#a34d07" font-weight="600">写 SGI1R</text>
+<path d="M996 194 L877 194" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="936" y="183" text-anchor="middle" fill="#a34d07" font-weight="600">发起 SGI</text>
+<path d="M693 180 L680 180 L680 139 L420 139 L420 158" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="558" y="127" text-anchor="middle" fill="#a34d07" font-weight="600">SGI 生成请求交给分发器</text>
+<path d="M458 209 L693 209" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="574" y="197" text-anchor="middle" fill="#175d9e" font-weight="600">发往 PE0 的 SPI / SGI</text>
+<path d="M458 268 L504 268 L504 421 L693 421" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="595" y="409" text-anchor="middle" fill="#175d9e" font-weight="600">发往 PE1 的 SPI / SGI</text>
+<rect x="498" y="351" width="12" height="6" rx="0" fill="#fcfdff" stroke="none" stroke-width="0"/>
+<path d="M458 363 H495 Q504 344 513 363 H646 V280 H693" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="576" y="351" text-anchor="middle" fill="#6a47a0" font-weight="600">另例送 PE0</text>
+<path d="M458 488 L693 488" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="573" y="476" text-anchor="middle" fill="#6a47a0" font-weight="700">本例 LPI 9000 → PE1</text>
+<text x="18" y="655" text-anchor="start" fill="#52677d">本例 LPI 只送到 PE1。PE0 的 PPI 仅进本地接收侧。拱桥处两线相交但不连接，确认返回另见第 14 章。</text>
+<path d="M18 671 L1352 671" fill="none" stroke="#52677d" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20 690 L55 690" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="64" y="696" text-anchor="start" fill="#175d9e" font-weight="600">SPI / SGI 路由</text>
+<path d="M305 690 L340 690" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="349" y="696" text-anchor="start" fill="#a34d07" font-weight="600">PPI 或 SGI 发起</text>
+<path d="M583 690 L618 690" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="627" y="696" text-anchor="start" fill="#6a47a0" font-weight="600">消息、翻译或异常通知</text>
+<path d="M934 690 L969 690" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="978" y="696" text-anchor="start" fill="#087465" font-weight="600">按 PE 向核内递交</text>
+<text x="20" y="726" text-anchor="start" fill="#52677d">IHI0069 H.b §3.1 图 3-2、§5.1 图 5-1   ·   Arm 102923 图 4-1   ·   箭头表示逻辑方向，ITS 到接收侧的通信由实现决定。</text>
+</g>
+</svg>

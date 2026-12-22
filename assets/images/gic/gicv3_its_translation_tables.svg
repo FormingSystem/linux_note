@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1310" height="509" viewBox="0 0 1310 509" role="img" aria-labelledby="title desc">
+<title id="title">ITS 按设备、事件、集合三次逻辑查找</title>
+<desc id="desc">从设备 5 的写事务提取 EventID 3。DeviceID 选中该设备的 ITT，EventID 选中 INTID 9000 和集合 2。集合表只查目标，ITS 将 9000 递交给甲。</desc>
+<defs>
+<marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
+<marker id="arrow_a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#a34d07"/></marker>
+<marker id="arrow_p" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#6a47a0"/></marker>
+<marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="18" y="31" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">设备 5 的事件 3   ·   编号来自 ITT，目标来自集合表</text>
+<text x="1291" y="31" text-anchor="end" fill="#52677d">教学映射已生效，目标甲的 EnableLPIs 为 1</text>
+<rect x="246" y="54" width="802" height="321" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="262" y="80" text-anchor="start" fill="#175d9e" font-weight="700" font-size="18">ITS   ·   逻辑查找关系</text>
+<text x="1025" y="81" text-anchor="end" fill="#52677d">列出索引与查找结果，省略硬件表项编码和存储位置</text>
+<rect x="18" y="111" width="192" height="230" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="114" y="140" text-anchor="middle" fill="#a34d07" font-weight="700">设备消息写入</text>
+<text x="114" y="168" text-anchor="middle" fill="#16324f">GITS_TRANSLATER</text>
+<rect x="29" y="188" width="170" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="114" y="210" text-anchor="middle" fill="#a34d07" font-weight="700">事务身份  5</text>
+<rect x="29" y="293" width="170" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="114" y="315" text-anchor="middle" fill="#a34d07" font-weight="700">写入数据  3</text>
+<rect x="283" y="114" width="191" height="144" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="378" y="144" text-anchor="middle" fill="#175d9e" font-weight="700">①   设备表</text>
+<text x="378" y="172" text-anchor="middle" fill="#16324f">按 DeviceID 查</text>
+<rect x="297" y="188" width="163" height="32" rx="4" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="378.5" y="210" text-anchor="middle" fill="#175d9e" font-weight="700">5 → ITT 基址</text>
+<text x="378" y="245" text-anchor="middle" fill="#16324f">同时确定事件范围</text>
+<rect x="546" y="115" width="191" height="218" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="642" y="144" text-anchor="middle" fill="#175d9e" font-weight="700">②   设备 5 的 ITT</text>
+<text x="642" y="172" text-anchor="middle" fill="#16324f">按 EventID 查</text>
+<rect x="558" y="189" width="167" height="32" rx="4" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="641.5" y="211" text-anchor="middle" fill="#a34d07" font-weight="700">事件 3</text>
+<path d="M642 221 L642 229 L559 229 L559 301 L575 301" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<path d="M642 229 L642 241" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<circle cx="642" cy="229" r="4" fill="#175d9e"/>
+<rect x="575" y="241" width="150" height="32" rx="4" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="650" y="263" text-anchor="middle" fill="#6a47a0" font-weight="700">集合 2</text>
+<rect x="575" y="285" width="150" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="650" y="307" text-anchor="middle" fill="#087465" font-weight="700">INTID 9000</text>
+<rect x="811" y="114" width="195" height="155" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="909" y="144" text-anchor="middle" fill="#6a47a0" font-weight="700">③   集合表</text>
+<text x="909" y="172" text-anchor="middle" fill="#16324f">按集合号查</text>
+<rect x="826" y="190" width="165" height="32" rx="4" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="908.5" y="212" text-anchor="middle" fill="#6a47a0" font-weight="700">2 → 目标甲</text>
+<text x="909" y="251" text-anchor="middle" fill="#16324f">给出路由信息</text>
+<path d="M210 204 L283 204" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<path d="M474 174 L546 174" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="510" y="163" text-anchor="middle" fill="#175d9e" font-weight="600">选表</text>
+<path d="M210 309 L507 309 L507 205 L558 205" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="355" y="298" text-anchor="middle" fill="#a34d07" font-weight="600">EventID = 3</text>
+<path d="M725 257 L775 257 L775 206 L811 206" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<path d="M991 206 L1117 206" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1082" y="193" text-anchor="middle" fill="#6a47a0" font-weight="600">目标甲</text>
+<path d="M725 301 L1117 301" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="912" y="291" text-anchor="middle" fill="#087465" font-weight="700">递交 LPI 9000</text>
+<rect x="1117" y="156" width="175" height="191" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1204.5" y="209.5" text-anchor="middle" fill="#087465" font-weight="700">甲的 Redistributor</text>
+<text x="1204.5" y="233.5" text-anchor="middle" fill="#16324f">接收 LPI 9000</text>
+<text x="1204.5" y="257.5" text-anchor="middle" fill="#16324f">建立 Pending</text>
+<text x="1204.5" y="281.5" text-anchor="middle" fill="#16324f">符合递送条件后</text>
+<text x="1204.5" y="305.5" text-anchor="middle" fill="#16324f">交给 CPU Interface</text>
+<text x="18" y="407" text-anchor="start" fill="#16324f">集合 2 完成目标迁移后，新请求改送新目标，编号仍为 9000。设备或事件未映射时，翻译写被忽略。</text>
+<path d="M18 433 L1292 433" fill="none" stroke="#52677d" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20 452 L55 452" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="64" y="458" text-anchor="start" fill="#a34d07" font-weight="600">事务身份与数据</text>
+<path d="M268 452 L303 452" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="312" y="458" text-anchor="start" fill="#175d9e" font-weight="600">设备选表</text>
+<path d="M475 452 L510 452" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="519" y="458" text-anchor="start" fill="#6a47a0" font-weight="600">集合号与目标</text>
+<path d="M715 452 L750 452" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_t)"/>
+<text x="759" y="458" text-anchor="start" fill="#087465" font-weight="600">LPI 编号与递交</text>
+<text x="20" y="488" text-anchor="start" fill="#52677d">Arm 102923 §4 图 4-1   ·   IHI0069 H.b §5.2.1–5.2.5、§12.19.12   ·   箭头表示信息依赖，不规定总线访问次数。</text>
+</g>
+</svg>

@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="953" viewBox="0 0 1560 953" role="img" aria-labelledby="title desc">
+<title id="title">GIC-600 r1p6 图 1-2   ·   专用 GIC 互连</title>
+<desc id="desc">按产品图保留两组核和 PPI 块、PCIe 消息入口、ITS、Distributor、SPI 汇聚器、内存和唤醒。PPI 块和 ITS 各自接入专用消息互连。处理器经系统互连发起编程，ITS 和 Distributor 各有访问内存的主接口。</desc>
+<defs>
+<marker id="arrow_a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#a34d07"/></marker>
+<marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
+<marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
+<marker id="arrow_p" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#6a47a0"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="18" y="31" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">GIC-600 r1p6   ·   块间消息走专用的 16 位 AXI4-Stream 互连</text>
+<text x="1541" y="31" text-anchor="end" fill="#52677d">图 1-2 的分立块示例   ·   两个处理器簇，与 RK3588 集成图分开阅读</text>
+<rect x="73" y="61" width="175" height="67" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="160.5" y="88.5" text-anchor="middle" fill="#a34d07" font-weight="700">PCIe 根复合体</text>
+<text x="160.5" y="112.5" text-anchor="middle" fill="#16324f">设备消息入口</text>
+<rect x="73" y="166" width="175" height="59" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="160.5" y="189.5" text-anchor="middle" fill="#52677d" font-weight="700">SMMU</text>
+<text x="160.5" y="213.5" text-anchor="middle" fill="#16324f">系统内存管理单元</text>
+<rect x="73" y="264" width="175" height="103" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="160.5" y="297.5" text-anchor="middle" fill="#6a47a0" font-weight="700">ITS</text>
+<text x="160.5" y="321.5" text-anchor="middle" fill="#16324f">接收翻译请求</text>
+<text x="160.5" y="345.5" text-anchor="middle" fill="#16324f">处理映射与命令</text>
+<path d="M160 128 L160 166" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="172" y="152" text-anchor="start" fill="#a34d07" font-weight="600">消息写</text>
+<path d="M160 225 L160 264" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="172" y="250" text-anchor="start" fill="#a34d07" font-weight="600">携身份写入</text>
+<path d="M74 587 L31 587 L31 94 L73 94" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<rect x="282" y="61" width="303" height="134" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="298" y="87" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">处理器簇 0   ·   展开一个 PE</text>
+<rect x="294" y="107" width="93" height="69" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="340.5" y="135.5" text-anchor="middle" fill="#a34d07" font-weight="700">本地来源</text>
+<text x="340.5" y="159.5" text-anchor="middle" fill="#16324f">定时器</text>
+<rect x="398" y="107" width="109" height="69" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="452.5" y="135.5" text-anchor="middle" fill="#087465" font-weight="700">核内 CPU</text>
+<text x="452.5" y="159.5" text-anchor="middle" fill="#16324f">Interface</text>
+<rect x="518" y="107" width="56" height="69" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="546" y="147.5" text-anchor="middle" fill="#a34d07" font-weight="700">执行侧</text>
+<rect x="282" y="264" width="231" height="103" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="397.5" y="297.5" text-anchor="middle" fill="#087465" font-weight="700">GICR   ·   PPI block 0</text>
+<text x="397.5" y="321.5" text-anchor="middle" fill="#16324f">逐 PE 的 SGI / PPI 页</text>
+<text x="397.5" y="345.5" text-anchor="middle" fill="#16324f">私有状态与候选选择</text>
+<path d="M340 176 L340 264" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="331" y="233" text-anchor="end" fill="#a34d07" font-weight="600">PPI</text>
+<path d="M453 176 L453 264" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
+<text x="442" y="223" text-anchor="end" fill="#087465" font-weight="600">GIC</text>
+<text x="442" y="245" text-anchor="end" fill="#087465" font-weight="600">Stream</text>
+<path d="M546 176 L546 530" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="535" y="235" text-anchor="end" fill="#a34d07" font-weight="600">MMIO</text>
+<rect x="615" y="61" width="303" height="134" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="631" y="87" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">处理器簇 1   ·   展开一个 PE</text>
+<rect x="627" y="107" width="93" height="69" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="673.5" y="135.5" text-anchor="middle" fill="#a34d07" font-weight="700">本地来源</text>
+<text x="673.5" y="159.5" text-anchor="middle" fill="#16324f">定时器</text>
+<rect x="731" y="107" width="109" height="69" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="785.5" y="135.5" text-anchor="middle" fill="#087465" font-weight="700">核内 CPU</text>
+<text x="785.5" y="159.5" text-anchor="middle" fill="#16324f">Interface</text>
+<rect x="851" y="107" width="56" height="69" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="879" y="147.5" text-anchor="middle" fill="#a34d07" font-weight="700">执行侧</text>
+<rect x="615" y="264" width="231" height="103" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="730.5" y="297.5" text-anchor="middle" fill="#087465" font-weight="700">GICR   ·   PPI block 1</text>
+<text x="730.5" y="321.5" text-anchor="middle" fill="#16324f">逐 PE 的 SGI / PPI 页</text>
+<text x="730.5" y="345.5" text-anchor="middle" fill="#16324f">私有状态与候选选择</text>
+<path d="M673 176 L673 264" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="664" y="233" text-anchor="end" fill="#a34d07" font-weight="600">PPI</text>
+<path d="M786 176 L786 264" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
+<text x="775" y="223" text-anchor="end" fill="#087465" font-weight="600">GIC</text>
+<text x="775" y="245" text-anchor="end" fill="#087465" font-weight="600">Stream</text>
+<path d="M879 176 L879 530" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="868" y="235" text-anchor="end" fill="#a34d07" font-weight="600">MMIO</text>
+<rect x="1121" y="63" width="176" height="70" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="1209" y="92" text-anchor="middle" fill="#a34d07" font-weight="700">共享外设</text>
+<text x="1209" y="116" text-anchor="middle" fill="#16324f">SPI 来源</text>
+<rect x="1121" y="264" width="176" height="103" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="1209" y="309.5" text-anchor="middle" fill="#175d9e" font-weight="700">SPI Collator</text>
+<text x="1209" y="333.5" text-anchor="middle" fill="#16324f">汇聚 SPI 信号</text>
+<path d="M1209 133 L1209 264" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="1221" y="205" text-anchor="start" fill="#a34d07" font-weight="600">SPI 信号</text>
+<rect x="1079" y="530" width="226" height="214" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="1192" y="559" text-anchor="middle" fill="#175d9e" font-weight="700" font-size="18">Distributor</text>
+<text x="1192" y="589" text-anchor="middle" fill="#16324f">消息处理与集中 LPI 功能</text>
+<text x="1192" y="614" text-anchor="middle" fill="#16324f">GICD 与各 PE 控制页</text>
+<text x="1192" y="644" text-anchor="middle" fill="#16324f">统一编程从接口还选中</text>
+<text x="1192" y="669" text-anchor="middle" fill="#16324f">SGI / PPI 页和 ITS 管理页</text>
+<rect x="1093" y="693" width="198" height="32" rx="4" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="1192" y="715" text-anchor="middle" fill="#175d9e" font-weight="700">LPI 表访问主接口</text>
+<path d="M1209 367 L1209 530" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="1221" y="435" text-anchor="start" fill="#175d9e" font-weight="600">SPI 消息</text>
+<text x="1221" y="459" text-anchor="start" fill="#175d9e" font-weight="600">与协议交互</text>
+<rect x="1380" y="546" width="162" height="77" rx="7" fill="#f4effd" stroke="#6a47a0" stroke-width="1.5"/>
+<text x="1461" y="578.5" text-anchor="middle" fill="#6a47a0" font-weight="700">Wake Request</text>
+<text x="1461" y="602.5" text-anchor="middle" fill="#16324f">提出唤醒请求</text>
+<path d="M1305 584 L1380 584" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1342" y="573" text-anchor="middle" fill="#6a47a0" font-weight="600">ICDW</text>
+<rect x="1380" y="699" width="162" height="77" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="1461" y="731.5" text-anchor="middle" fill="#52677d" font-weight="700">平台</text>
+<text x="1461" y="755.5" text-anchor="middle" fill="#16324f">电源管理逻辑</text>
+<path d="M1461 623 L1461 699" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1449" y="663" text-anchor="end" fill="#6a47a0" font-weight="600">唤醒信号</text>
+<rect x="74" y="530" width="839" height="153" rx="8" fill="#f4f8fc" stroke="#748fa8" stroke-width="1.5"/>
+<text x="156" y="592" text-anchor="middle" fill="#a34d07" font-weight="600">访问 PCIe 端</text>
+<text x="494" y="570" text-anchor="middle" fill="#52677d" font-weight="700" font-size="18">系统互连   ·   System interconnect</text>
+<text x="494" y="611" text-anchor="middle" fill="#16324f">普通编程请求到 Distributor，表与命令队列访问到内存</text>
+<text x="494" y="649" text-anchor="middle" fill="#52677d">蓝色消息链路绕过这条普通访问路径</text>
+<path d="M111 367 L111 530" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-start="url(#arrow_a)" marker-end="url(#arrow_a)"/>
+<text x="124" y="433" text-anchor="start" fill="#a34d07" font-weight="600">主接口</text>
+<text x="124" y="456" text-anchor="start" fill="#a34d07" font-weight="600">读写表</text>
+<text x="124" y="479" text-anchor="start" fill="#a34d07" font-weight="600">与队列</text>
+<path d="M221 367 V488 H536 Q546 469 556 488 H869 Q879 469 889 488 H1160 V530" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<path d="M440 367 V446 H536 Q546 427 556 446 H869 Q879 427 889 446 H1129 V530" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<path d="M773 367 V404 H869 Q879 385 889 404 H1098 V530" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="345" y="479" text-anchor="middle" fill="#175d9e" font-weight="600">ITS 消息</text>
+<text x="683" y="438" text-anchor="middle" fill="#175d9e" font-weight="600">PPI 块 0 的消息</text>
+<text x="996" y="395" text-anchor="middle" fill="#175d9e" font-weight="600">PPI 块 1 的消息</text>
+<path d="M913 613 L1079 613" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="996" y="602" text-anchor="middle" fill="#a34d07" font-weight="600">普通寄存器访问</text>
+<path d="M1093 709 L1027 709 L1027 669 L913 669" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-start="url(#arrow_a)" marker-end="url(#arrow_a)"/>
+<text x="978" y="658" text-anchor="middle" fill="#a34d07" font-weight="600">LPI 表访问</text>
+<rect x="300" y="769" width="384" height="70" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="492" y="798" text-anchor="middle" fill="#52677d" font-weight="700">内存控制器与外部内存</text>
+<text x="492" y="822" text-anchor="middle" fill="#16324f">设备表、ITT、集合表、命令队列及 LPI 表</text>
+<path d="M492 683 L492 769" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-start="url(#arrow_a)" marker-end="url(#arrow_a)"/>
+<text x="503" y="731" text-anchor="start" fill="#a34d07" font-weight="600">表与队列的读写事务</text>
+<path d="M1145 744 L1145 806" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<path d="M1190 744 L1190 806" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="1168" y="836" text-anchor="middle" fill="#175d9e" font-weight="600">跨芯片接口</text>
+<text x="20" y="868" text-anchor="start" fill="#52677d">普通编程与设备消息只画请求方向。核内执行侧发起编程，两个硬件主接口发起表访问。拱桥处相交但不连接。</text>
+<path d="M18 885 L1542 885" fill="none" stroke="#52677d" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M20 904 L55 904" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_b)" marker-end="url(#arrow_b)"/>
+<text x="64" y="910" text-anchor="start" fill="#175d9e" font-weight="600">GIC 块间消息</text>
+<path d="M267 904 L302 904" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
+<text x="311" y="910" text-anchor="start" fill="#087465" font-weight="600">核侧 GIC Stream</text>
+<path d="M565 904 L600 904" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="609" y="910" text-anchor="start" fill="#a34d07" font-weight="600">PPI 或 SPI 信号</text>
+<path d="M823 904 L858 904" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="867" y="910" text-anchor="start" fill="#a34d07" font-weight="600">编程、消息写或内存访问</text>
+<path d="M1249 904 L1284 904" fill="none" stroke="#6a47a0" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_p)"/>
+<text x="1293" y="910" text-anchor="start" fill="#6a47a0" font-weight="600">唤醒请求</text>
+<text x="20" y="940" text-anchor="start" fill="#52677d">Arm 100336 r1p6 §1.2 图 1-2、§1.4、§2.1–2.3   ·   省略握手及无关端口，双向箭头概括交互，不表示物理线数。</text>
+</g>
+</svg>

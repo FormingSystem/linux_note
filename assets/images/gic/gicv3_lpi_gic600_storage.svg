@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="568" viewBox="0 0 1180 568" role="img" aria-labelledby="title desc">
+<title id="title">GIC-600 的 LPI 控制页、缓存和表访问</title>
+<desc id="desc">PE0 用普通 MMIO 写 PE1 的挂起表描述符。Distributor 中的 LPI 功能按目标选择挂起状态，经主接口访问共享配置表及各 PE 的挂起表。</desc>
+<defs>
+<marker id="arrow_a" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#a34d07"/></marker>
+<marker id="arrow_b" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#175d9e"/></marker>
+<marker id="arrow_n" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#52677d"/></marker>
+<marker id="arrow_t" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto-start-reverse" viewBox="0 0 10 10"><path d="M0 0 10 5 0 10 2 5Z" fill="#087465"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16">
+<text x="18" y="31" text-anchor="start" fill="#16324f" font-weight="700" font-size="18">GIC-600 r1p6   ·   谁写表地址，谁用它访问内存？</text>
+<text x="1159" y="31" text-anchor="end" fill="#52677d">教学实例   ·   PE0 编程，PE1 接收 LPI 9000</text>
+<rect x="298" y="51" width="503" height="352" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="314" y="77" text-anchor="start" fill="#175d9e" font-weight="700" font-size="18">Distributor 物理块</text>
+<rect x="937" y="51" width="225" height="352" rx="10" fill="#fcfdff" stroke="#97b1c8" stroke-width="1.5"/>
+<text x="953" y="77" text-anchor="start" fill="#52677d" font-weight="700" font-size="18">外部内存</text>
+<rect x="18" y="181" width="153" height="114" rx="7" fill="#fff4e4" stroke="#a34d07" stroke-width="1.5"/>
+<text x="94.5" y="220" text-anchor="middle" fill="#a34d07" font-weight="700">PE0 软件</text>
+<text x="94.5" y="244" text-anchor="middle" fill="#16324f">初始化时</text>
+<text x="94.5" y="268" text-anchor="middle" fill="#16324f">选 PE1 控制页</text>
+<rect x="314" y="99" width="211" height="283" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="420" y="128" text-anchor="middle" fill="#175d9e" font-weight="700">ACE-Lite 编程从接口</text>
+<text x="420" y="156" text-anchor="middle" fill="#16324f">解码控制页地址</text>
+<rect x="325" y="176" width="189" height="32" rx="4" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="419.5" y="198" text-anchor="middle" fill="#175d9e" font-weight="700">共享 PROPBASER</text>
+<rect x="325" y="221" width="189" height="32" rx="4" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="419.5" y="243" text-anchor="middle" fill="#52677d" font-weight="700">PE0  PENDBASER</text>
+<rect x="325" y="266" width="189" height="32" rx="4" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="419.5" y="288" text-anchor="middle" fill="#087465" font-weight="700">PE1  PENDBASER</text>
+<text x="420" y="331" text-anchor="middle" fill="#16324f">挂起表地址逐 PE 保存</text>
+<text x="420" y="357" text-anchor="middle" fill="#16324f">两类访问属性各自共享</text>
+<rect x="602" y="99" width="182" height="283" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="693" y="137" text-anchor="middle" fill="#087465" font-weight="700">集中 LPI 功能</text>
+<text x="693" y="171" text-anchor="middle" fill="#16324f">按 PE 区分状态</text>
+<text x="693" y="197" text-anchor="middle" fill="#16324f">共享一份缓存</text>
+<text x="693" y="237" text-anchor="middle" fill="#16324f">使用目标 PE 的</text>
+<text x="693" y="263" text-anchor="middle" fill="#16324f">表地址与接收控制</text>
+<rect x="614" y="293" width="158" height="77" rx="5" fill="#fff" stroke="#087465" stroke-width="1.5"/>
+<text x="693" y="324" text-anchor="middle" fill="#087465" font-weight="700">ACE-Lite 主接口</text>
+<text x="693" y="349" text-anchor="middle" fill="#16324f">访问外部内存</text>
+<rect x="952" y="99" width="195" height="82" rx="7" fill="#eaf4ff" stroke="#175d9e" stroke-width="1.5"/>
+<text x="1049.5" y="134" text-anchor="middle" fill="#175d9e" font-weight="700">配置表</text>
+<text x="1049.5" y="158" text-anchor="middle" fill="#16324f">9000 的属性字节</text>
+<rect x="952" y="199" width="195" height="82" rx="7" fill="#f4f7fb" stroke="#52677d" stroke-width="1.5"/>
+<text x="1049.5" y="234" text-anchor="middle" fill="#52677d" font-weight="700">PE0 挂起表</text>
+<text x="1049.5" y="258" text-anchor="middle" fill="#16324f">PE0 的挂起位</text>
+<rect x="952" y="299" width="195" height="82" rx="7" fill="#e5f8f3" stroke="#087465" stroke-width="1.5"/>
+<text x="1049.5" y="334" text-anchor="middle" fill="#087465" font-weight="700">PE1 挂起表</text>
+<text x="1049.5" y="358" text-anchor="middle" fill="#16324f">PE1 的挂起位</text>
+<path d="M171 217 L314 217" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="236" y="206" text-anchor="middle" fill="#a34d07" font-weight="600">MMIO 请求</text>
+<path d="M314 277 L171 277" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="236" y="266" text-anchor="middle" fill="#a34d07" font-weight="600">读值或响应</text>
+<path d="M525 242 L602 242" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="564" y="214" text-anchor="middle" fill="#175d9e" font-weight="600">描述符</text>
+<text x="564" y="273" text-anchor="middle" fill="#175d9e" font-weight="600">与控制</text>
+<path d="M784 118 L952 118" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="870" y="108" text-anchor="middle" fill="#175d9e" font-weight="600">读配置</text>
+<path d="M952 170 L784 170" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="870" y="160" text-anchor="middle" fill="#175d9e" font-weight="600">返回属性字节</text>
+<path d="M784 250 L952 250" fill="none" stroke="#52677d" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_n)" marker-end="url(#arrow_n)"/>
+<text x="870" y="240" text-anchor="middle" fill="#52677d" font-weight="600">按需维护 PE0</text>
+<path d="M784 350 L952 350" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
+<text x="870" y="340" text-anchor="middle" fill="#087465" font-weight="700">按需维护 PE1</text>
+<text x="18" y="437" text-anchor="start" fill="#16324f">PE0 在 PE1 的控制页写入 PENDBASER。后来请求选中 PE1，硬件使用 PE1 的描述符，挂起状态归 PE1。</text>
+<text x="18" y="465" text-anchor="start" fill="#52677d">图中省略互连与消息入口。内框区分功能，表访问按需发生，缓存组织和回写时刻由实现决定。</text>
+<path d="M18 493 L1162 493" fill="none" stroke="#52677d" stroke-width="0.8" stroke-linejoin="round"/>
+<path d="M22 512 L57 512" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_a)"/>
+<text x="66" y="518" text-anchor="start" fill="#a34d07" font-weight="600">编程请求</text>
+<path d="M215 512 L250 512" fill="none" stroke="#a34d07" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_a)"/>
+<text x="259" y="518" text-anchor="start" fill="#a34d07" font-weight="600">访问响应</text>
+<path d="M384 512 L419 512" fill="none" stroke="#175d9e" stroke-width="2.1" stroke-linejoin="round" marker-end="url(#arrow_b)"/>
+<text x="428" y="518" text-anchor="start" fill="#175d9e" font-weight="600">表描述或属性</text>
+<path d="M601 512 L636 512" fill="none" stroke="#52677d" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_n)" marker-end="url(#arrow_n)"/>
+<text x="645" y="518" text-anchor="start" fill="#52677d" font-weight="600">PE0 挂起存储</text>
+<path d="M848 512 L883 512" fill="none" stroke="#087465" stroke-width="2.1" stroke-linejoin="round" marker-start="url(#arrow_t)" marker-end="url(#arrow_t)"/>
+<text x="892" y="518" text-anchor="start" fill="#087465" font-weight="600">本次目标 PE1 的挂起存储</text>
+<text x="20" y="548" text-anchor="start" fill="#52677d">Arm 100336 r1p6 §1.2、§2.1.2–2.1.3、§4.1.1、附录 B 表 B-1   ·   控制页 +0x0070 为 PROPBASER，+0x0078 为 PENDBASER。</text>
+</g>
+</svg>
