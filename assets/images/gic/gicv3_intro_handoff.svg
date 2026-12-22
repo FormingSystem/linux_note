@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="815" height="526" viewBox="0 0 815 526" role="img" aria-labelledby="title desc">
+<title id="title">一次接收中，谁改变了哪一份状态</title>
+<desc id="desc">本例按职责合并步骤。跳过第 5 步，接收条件可能持续成立，结束后可再次收到请求。。时间向下，序号与正文对应，灰虚线为参与者生命线。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="815" height="526" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="17" y="30" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">一次接收中，谁改变了哪一份状态</text>
+<rect x="15" y="48" width="347" height="56" rx="6" fill="#183954" stroke="none" stroke-width="1.6"/>
+<text x="31" y="82" text-anchor="start" font-size="17" font-weight="700" fill="white">顺序 ↓    动作和结果</text>
+<rect x="372" y="48" width="138" height="56" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="441.5" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#ac5016">接收外设</text>
+<text x="441.5" y="94" text-anchor="middle" font-size="16" fill="#142f48">缓冲与条件</text>
+<rect x="515" y="48" width="138" height="56" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="584.5" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#195c9f">中断控制器</text>
+<text x="584.5" y="94" text-anchor="middle" font-size="16" fill="#142f48">中断状态</text>
+<rect x="658" y="48" width="138" height="56" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="727.5" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#087569">处理器</text>
+<text x="727.5" y="94" text-anchor="middle" font-size="16" fill="#142f48">入口与驱动</text>
+<rect x="15" y="155" width="785" height="39" rx="0" fill="#f4f8fc" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="233" width="785" height="39" rx="0" fill="#f4f8fc" stroke="none" stroke-width="1.6"/>
+<rect x="15" y="311" width="785" height="39" rx="0" fill="#f4f8fc" stroke="none" stroke-width="1.6"/>
+<path d="M441.5 104V389" fill="none" stroke="#a2b5c5" stroke-width="1.4" stroke-dasharray="4 5"/>
+<path d="M584.5 104V389" fill="none" stroke="#a2b5c5" stroke-width="1.4" stroke-dasharray="4 5"/>
+<path d="M727.5 104V389" fill="none" stroke="#a2b5c5" stroke-width="1.4" stroke-dasharray="4 5"/>
+<circle cx="36" cy="136" r="14" fill="#195c9f"/>
+<text x="36" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="white">1</text>
+<text x="62" y="142" text-anchor="start" font-size="16" fill="#142f48">保存字符，建立有数据条件</text>
+<circle cx="441.5" cy="128" r="3.5" fill="#195c9f"/>
+<path d="M441.5 128h30v16H441.5" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<circle cx="36" cy="175" r="14" fill="#6940a6"/>
+<text x="36" y="181" text-anchor="middle" font-size="16" font-weight="700" fill="white">2</text>
+<text x="62" y="181" text-anchor="start" font-size="16" fill="#142f48">请求服务</text>
+<circle cx="441.5" cy="175" r="3.5" fill="#6940a6"/>
+<path d="M441.5 175H584.5" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="36" cy="214" r="14" fill="#6940a6"/>
+<text x="36" y="220" text-anchor="middle" font-size="16" font-weight="700" fill="white">3</text>
+<text x="62" y="220" text-anchor="start" font-size="16" fill="#142f48">选中请求，通知处理器</text>
+<circle cx="584.5" cy="214" r="3.5" fill="#6940a6"/>
+<path d="M584.5 214H727.5" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="36" cy="253" r="14" fill="#ac5016"/>
+<text x="36" y="259" text-anchor="middle" font-size="16" font-weight="700" fill="white">4</text>
+<text x="62" y="259" text-anchor="start" font-size="16" fill="#142f48">进入处理路径，确认本次来源</text>
+<circle cx="727.5" cy="253" r="3.5" fill="#ac5016"/>
+<path d="M727.5 253H584.5" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<circle cx="36" cy="292" r="14" fill="#ac5016"/>
+<text x="36" y="298" text-anchor="middle" font-size="16" font-weight="700" fill="white">5</text>
+<text x="62" y="298" text-anchor="start" font-size="16" fill="#142f48">读取字符，按设备规则解除条件</text>
+<circle cx="727.5" cy="292" r="3.5" fill="#ac5016"/>
+<path d="M727.5 292H441.5" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<circle cx="36" cy="331" r="14" fill="#ac5016"/>
+<text x="36" y="337" text-anchor="middle" font-size="16" font-weight="700" fill="white">6</text>
+<text x="62" y="337" text-anchor="start" font-size="16" fill="#142f48">完成本次控制器交接</text>
+<circle cx="727.5" cy="331" r="3.5" fill="#ac5016"/>
+<path d="M727.5 331H584.5" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<circle cx="36" cy="370" r="14" fill="#087569"/>
+<text x="36" y="376" text-anchor="middle" font-size="16" font-weight="700" fill="white">7</text>
+<text x="62" y="376" text-anchor="start" font-size="16" fill="#142f48">恢复被打断的执行流</text>
+<circle cx="727.5" cy="362" r="3.5" fill="#087569"/>
+<path d="M727.5 362h30v16H727.5" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="18" y="417" text-anchor="start" font-size="16" font-weight="700" fill="#142f48">本例按职责合并步骤。跳过第 5 步，接收条件可能持续成立，结束后可再次收到请求。</text>
+<path d="M21 447h33" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="63" y="453" text-anchor="start" font-size="16" font-weight="700" fill="#195c9f">本地动作或交接</text>
+<path d="M216.25 447h33" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="258.25" y="453" text-anchor="start" font-size="16" font-weight="700" fill="#6940a6">请求或通知</text>
+<path d="M411.5 447h33" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<text x="453.5" y="453" text-anchor="start" font-size="16" font-weight="700" fill="#ac5016">访问或确认</text>
+<path d="M606.75 447h33" fill="none" stroke="#087569" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_g)"/>
+<text x="648.75" y="453" text-anchor="start" font-size="16" font-weight="700" fill="#087569">返回或恢复</text>
+<path d="M18 480H797" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="510" text-anchor="start" font-size="16" fill="#546b80">依据 IHI 0069H.b §4.1 图 4-1，设备取数按接收模型推演。  灰虚线是生命线，行距不代表耗时。</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="412" viewBox="0 0 842 412" role="img" aria-labelledby="title desc">
+<title id="title">通知和字符从不同的路径到达处理器</title>
+<desc id="desc">外部字符保存在 UART 缓冲区，控制器保存请求状态，处理器接收通知后主动读取设备。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="842" height="412" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="19" y="32" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">一次接收   /   字符留在外设，先送到处理器的是通知</text>
+<rect x="17" y="106" width="108" height="73" rx="7" fill="#eff4f8" stroke="#546b80" stroke-width="1.6"/>
+<text x="71" y="136.5" text-anchor="middle" font-size="17" font-weight="700" fill="#546b80">外部</text>
+<text x="71" y="160.5" text-anchor="middle" font-size="16" fill="#142f48">发送端</text>
+<path d="M125 143H169" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="148" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#195c9f">A</text>
+<rect x="170" y="59" width="177" height="198" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="258" y="89" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">接收外设 UART</text>
+<rect x="184" y="109" width="148" height="54" rx="7" fill="#fff" stroke="#ac5016" stroke-width="1.6"/>
+<rect x="194" y="120" width="32" height="32" rx="0" fill="#ffe1b2" stroke="#ac5016" stroke-width="1"/>
+<rect x="226" y="120" width="32" height="32" rx="0" fill="#fff" stroke="#ac5016" stroke-width="1"/>
+<rect x="258" y="120" width="32" height="32" rx="0" fill="#fff" stroke="#ac5016" stroke-width="1"/>
+<rect x="290" y="120" width="32" height="32" rx="0" fill="#fff" stroke="#ac5016" stroke-width="1"/>
+<text x="210" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#ac5016">A</text>
+<text x="259" y="190" text-anchor="middle" font-size="16" fill="#142f48">接收缓冲区</text>
+<text x="259" y="229" text-anchor="middle" font-size="16" font-weight="700" fill="#ac5016">有数据条件成立</text>
+<rect x="424" y="98" width="151" height="124" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="499.5" y="130" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">中断控制器</text>
+<text x="499.5" y="154" text-anchor="middle" font-size="16" fill="#142f48">记录待办请求</text>
+<text x="499.5" y="178" text-anchor="middle" font-size="16" fill="#142f48">按规则选择</text>
+<text x="499.5" y="202" text-anchor="middle" font-size="16" fill="#142f48">允许时交付</text>
+<rect x="652" y="66" width="173" height="190" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="738.5" y="119" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">处理器</text>
+<text x="738.5" y="143" text-anchor="middle" font-size="16" fill="#142f48">保存返回位置</text>
+<text x="738.5" y="167" text-anchor="middle" font-size="16" fill="#142f48">进入处理入口</text>
+<text x="738.5" y="191" text-anchor="middle" font-size="16" fill="#142f48">确认来源编号</text>
+<text x="738.5" y="215" text-anchor="middle" font-size="16" fill="#142f48">运行设备代码</text>
+<path d="M347 191H386V154H423" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="385" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#6940a6">请求</text>
+<path d="M575 154H651" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="614" y="139" text-anchor="middle" font-size="16" font-weight="700" fill="#6940a6">通知</text>
+<path d="M699 256V287H297V258" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<rect x="342.5" y="275" width="307" height="22" rx="2" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="496" y="292" text-anchor="middle" font-size="16" fill="#ac5016">处理代码发起读取，按设备规则解除条件</text>
+<path d="M232 257V332H762V257" fill="none" stroke="#195c9f" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_b)"/>
+<rect x="358" y="320" width="242" height="22" rx="2" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="479" y="337" text-anchor="middle" font-size="16" fill="#195c9f">返回字符 A，绕过中断控制器</text>
+<path d="M18 366H824" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="396" text-anchor="start" font-size="16" fill="#546b80">据 Arm 198123 v3.2 第 1 章、图 3-1 推演。蓝线为字符，紫线为通知，橙线为访问。</text>
+</svg>
