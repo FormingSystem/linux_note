@@ -9,8 +9,9 @@ static int smaller(int a, int b)
     return a < b ? a : b;
 }
 
-static void run(int burst, int budget)
+static void run(int burst, int per_irq, int budget)
 {
+    assert(burst >= 0 && per_irq > 0 && budget > 0 && budget <= slots);
     int fifo = 0, queue = 0, accepted = 0, reads = 0;
     int queued = 0, done = 0, irqs = 0;
 
@@ -20,36 +21,44 @@ static void run(int burst, int budget)
         fifo += saved;
         accepted += saved;
 
-        /* 取数和尝试入队合用一格。软件队列已满就丢掉刚读的字节。 */
-        int take = smaller(fifo, budget);
-        if (take > 0)
+        /* 轮初拿到一份额度。中断返回后若仍能接收，先再次进入。 */
+        int left = budget;
+        while (fifo > 0 && left > 0) {
             ++irqs;
-        fifo -= take;
-        reads += take;
-        int put = smaller(take, queue_size - queue);
-        queue += put;
-        queued += put;
+            int take = smaller(fifo, smaller(per_irq, left));
+            fifo -= take;
+            reads += take;
+            left -= take;
 
-        /* 预算用尽后，本轮不再接收中断。消费一个字节用一格。 */
-        int used = smaller(queue, slots - take);
+            /* 软件队列已满时，读出后放不下的字节会丢失。 */
+            int put = smaller(take, queue_size - queue);
+            queue += put;
+            queued += put;
+        }
+
+        /* 同一轮内再次进入不会重置额度。余下的时间供应用取数。 */
+        int spent = budget - left;
+        int used = smaller(queue, slots - spent);
         queue -= used;
         done += used;
+        assert(spent + used <= slots);
 
         /* 从空队列开始，每轮都应当对得上。 */
         assert(accepted == reads + fifo);
         assert(queued == done + queue);
         assert(reads >= queued && i * burst >= accepted);
     }
-    printf("%d %d | %d %d %d | %d %d %d | %d %d %d\n",
-           burst, budget, irqs, accepted, rounds * burst - accepted,
+    printf("%d %d %d | %d %d %d | %d %d %d | %d %d %d\n",
+           burst, per_irq, budget, irqs, accepted, rounds * burst - accepted,
            reads, queued, reads - queued, done, fifo, queue);
 }
 
 int main(void)
 {
-    puts("每轮 预算 | 中断 硬收 硬丢 | 读出 入队 软丢 | 消费 硬余 软余");
-    run(4, 8);   /* 轻载，每轮恰能完成四个字节 */
-    run(10, 8);  /* 只提高到达量 */
-    run(10, 4);  /* 只改时间分配，给消费者留出四格 */
+    puts("到达 单次 整轮 | 中断 硬收 硬丢 | 读出 入队 软丢 | 消费 硬余 软余");
+    run(4, 8, 8);   /* 轻载，每轮恰能完成四个字节 */
+    run(10, 8, 8);  /* 只提高到达量 */
+    run(10, 4, 8);  /* 只缩短每次中断，允许连续进入 */
+    run(10, 4, 4);  /* 再限制整轮接收时间，给消费者留下四格 */
     return 0;
 }
