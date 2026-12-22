@@ -32,10 +32,10 @@
 <text x="207" y="306" text-anchor="middle" style="fill:#465f75;font-weight:400;font-size:16px">首</text>
 <text x="143" y="339" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">读数据寄存器弹出队首</text>
 <rect x="356" y="55" width="226" height="210" rx="10" fill="#e9f3ff" stroke="#155b9f" stroke-width="1.5"/>
-<text x="469" y="83" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:18px">S2  ·  GIC</text>
+<text x="469" y="83" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:18px">S2～S3  ·  GIC</text>
 <text x="469" y="111" text-anchor="middle" style="fill:#15304b;font-weight:700;font-size:16px">SPI 来源状态</text>
 <rect x="373" y="128" width="192" height="40" rx="5" fill="#ffffff" stroke="#155b9f" stroke-width="1.5"/>
-<text x="469" y="154" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Pending / Active</text>
+<text x="469" y="154" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">Active and Pending</text>
 <text x="469" y="192" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">接收侧检查递送条件</text>
 <text x="469" y="222" text-anchor="middle" style="fill:#155b9f;font-weight:700;font-size:16px">CPU Interface</text>
 <text x="469" y="248" text-anchor="middle" style="fill:#15304b;font-weight:400;font-size:16px">确认后返回 INTID</text>

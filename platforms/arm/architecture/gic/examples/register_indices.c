@@ -26,8 +26,10 @@ int main(int argc, char **argv)
     printf("使能: GICD_ISENABLER%u, bit %u\n", intid / 32, intid % 32);
     printf("触发: GICD_ICFGR%u, bits %u:%u\n",
            intid / 16, 2 * (intid % 16) + 1, 2 * (intid % 16));
-    printf("优先级: 字节 %u; GICD_IPRIORITYR%u, bits %u:%u\n",
-           intid, intid / 4, 8 * (intid % 4) + 7, 8 * (intid % 4));
+    printf("优先级: 数组字节下标 %u, 相对 Dist_base 偏移 0x%04X, "
+           "GICD_IPRIORITYR%u, bits %u:%u\n",
+           intid, 0x0400U + intid, intid / 4,
+           8 * (intid % 4) + 7, 8 * (intid % 4));
     printf("目标: GICD_IROUTER%u\n", intid);
     return EXIT_SUCCESS;
 }

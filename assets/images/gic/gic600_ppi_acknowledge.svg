@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="876" height="856" viewBox="0 0 876 856" role="img" aria-labelledby="title desc">
 <title id="title">PE0 确认 PPI 27 时，核侧向 PPI 块返回 Activate</title>
-<desc id="desc">按同一次 Group 1 IRQ 的功能顺序，自上而下追踪本地请求、选择、Set、异常、读取 ICC_IAR1_EL1、Activate 及其确认。指令返回和上行通知不规定逐拍先后。</desc>
+<desc id="desc">PE0 的 PPI 27 在禁止转发期间挂起。PE1 对 PE0 窗口的置使能写入生效后，仍有效的请求参与选择。下行 Set 交付候选，PE0 进入向量并读取 ICC_IAR1_EL1，核侧通过 Activate 回报激活并收到确认。指令返回和上行通知不规定逐拍先后。</desc>
 <defs>
 <marker id="aa84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a84c09"/></marker>
 <marker id="a145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#145a9b"/></marker>
@@ -32,7 +32,7 @@
 <text x="799" y="100" text-anchor="middle" fill="#143149">PE0</text>
 <path d="M799 114L799 721" stroke="#acbbcb" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-dasharray="4 5"/>
 <text x="20" y="752" text-anchor="start" fill="#143149">橙色为输入或访问，蓝色为候选处理，紫色为异常，绿色虚线为返回与确认。灰虚线为各列生命线。</text>
-<text x="20" y="779" text-anchor="start" fill="#516679">步骤 8、9 均由步骤 7 触发，图中分行不规定两者的逐拍顺序。假定接收许可满足，直至确认仍获选。</text>
+<text x="20" y="779" text-anchor="start" fill="#516679">步骤 2、3 之间，PE1 软件写 PE0 的置使能位。步骤 8、9 均由读 IAR 触发，不规定逐拍顺序。</text>
 <path d="M20 813L856 813" stroke="#bacbd8" stroke-width="1" fill="none" stroke-linejoin="round"/>
 <text x="20" y="840" text-anchor="start" fill="#516679">据 GIC-600 r1p6 TRM 图 2-2、表 2-7  ·  GIC Stream B 图 3  ·  IHI0069 H.b A.4.1～A.4.2、A.4.14</text>
 <rect x="12" y="149" width="32" height="28" rx="5" fill="#fff3e2" stroke="none" stroke-width="1.5"/>
@@ -43,11 +43,11 @@
 <rect x="12" y="193" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="213" text-anchor="middle" fill="#145a9b" font-weight="700">2</text>
 <rect x="131" y="189.5" width="300" height="35" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
-<text x="281" y="213" text-anchor="middle" fill="#145a9b" font-weight="700">按需同步或捕获，更新 PE0 挂起状态</text>
+<text x="281" y="213" text-anchor="middle" fill="#145a9b" font-weight="700">PE0 的 PPI 27 挂起，转发仍禁止</text>
 <rect x="12" y="243" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="263" text-anchor="middle" fill="#145a9b" font-weight="700">3</text>
 <rect x="125.5" y="239.5" width="311" height="35" rx="4" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.35"/>
-<text x="281" y="263" text-anchor="middle" fill="#145a9b" font-weight="700">本地与路由候选比较，PPI 27 获选</text>
+<text x="281" y="263" text-anchor="middle" fill="#145a9b" font-weight="700">使能生效，候选比较选中 PPI 27</text>
 <rect x="12" y="322" width="32" height="28" rx="5" fill="#eaf4ff" stroke="none" stroke-width="1.5"/>
 <text x="28" y="342" text-anchor="middle" fill="#145a9b" font-weight="700">4</text>
 <text x="382.5" y="303" text-anchor="middle" fill="#145a9b" font-weight="700">下行 Set  ·  INTID 27</text>

@@ -13,6 +13,7 @@ struct source {
     size_t used;
     bool edge_pending;
     bool active;
+    /* 本例只有一个 PE 和一个来源，暂将 PE 的活动优先级占用记在这里。 */
     bool priority_busy;
 };
 
@@ -123,7 +124,13 @@ int main(void)
     was_acknowledged = acknowledge(&unfinished);
     require(was_acknowledged, "停用旧交接后应能确认 B");
     drain(&unfinished, drained_data);
-    eoi(&unfinished, false);
+    require(strcmp(drained_data, "B") == 0, "第二轮应读到 B");
+    eoi(&unfinished, true);  /* 仍为分离模式，B 也需要独立停用。 */
+    require(unfinished.active && !unfinished.priority_busy,
+            "分离模式的 EOI 只释放优先级");
+    deactivate(&unfinished);
+    require(!unfinished.active && !unfinished.priority_busy,
+            "第二次确认也必须完整收尾");
 
     receive(&merged, 'A');
     receive(&merged, 'B');
