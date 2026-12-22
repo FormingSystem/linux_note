@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="842" height="1316" viewBox="0 0 842 1316" role="img" aria-labelledby="title desc">
-<title id="title">GICv3 物理中断的二十章阅读路线</title>
-<desc id="desc">沿左侧主线从一个字符开始，经过中断控制器、核侧与消息路径，对照 NVIC 和 GIC 处理同一个 UART 请求的过程，再检验接收过载时应用能否继续运行。第二章可借 RK3588 的集成证据核对第四章的实际连接。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="842" height="1436" viewBox="0 0 842 1436" role="img" aria-labelledby="title desc">
+<title id="title">GICv3 物理中断的二十二章阅读路线</title>
+<desc id="desc">沿左侧主线从一个字符开始，经过中断控制器、核侧与消息路径，对照 NVIC 和 GIC 处理同一个 UART 请求的过程，再检验接收过载时应用能否继续运行。最后两章用专家面试题还原异常入口和跨核交接。第二章可借 RK3588 的集成证据核对第四章的实际连接。</desc>
 <defs>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
 <marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
@@ -10,7 +10,7 @@
 <marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
 <marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
 </defs>
-<rect x="0" y="0" width="842" height="1316" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<rect x="0" y="0" width="842" height="1436" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
 <text x="20" y="31" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">沿章节向下读   /   每解决一个问题，就能追问下一步</text>
 <text x="817" y="31" text-anchor="end" font-size="16" fill="#ac5016">虚线为芯片核对支路</text>
 <rect x="16" y="48" width="810" height="236" rx="8" fill="#eef5fc" stroke="none" stroke-width="1.6"/>
@@ -33,7 +33,7 @@
 <circle cx="192" cy="256" r="17" fill="#195c9f"/>
 <text x="192" y="262" text-anchor="middle" font-size="16" font-weight="700" fill="white">04</text>
 <text x="225" y="262" text-anchor="start" font-size="17" font-weight="700" fill="#195c9f">GIC-600 物理块与端口</text>
-<text x="475" y="262" text-anchor="start" font-size="16" fill="#142f48">怎样找到配置的实际地址？</text>
+<text x="475" y="262" text-anchor="start" font-size="16" fill="#142f48">怎样查到配置地址？</text>
 <rect x="16" y="288" width="810" height="296" rx="8" fill="#eaf8f4" stroke="none" stroke-width="1.6"/>
 <text x="88" y="429" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">一次中断</text>
 <text x="88" y="455" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">怎样完成</text>
@@ -136,6 +136,20 @@
 <text x="225" y="1222" text-anchor="start" font-size="17" font-weight="700" fill="#087569">接收过载实验</text>
 <path d="M461 1216h35" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
 <text x="513" y="1222" text-anchor="start" font-size="16" fill="#142f48">谁有时间消费队列中的数据？</text>
+<rect x="16" y="1248" width="810" height="116" rx="8" fill="#f6f1ff" stroke="none" stroke-width="1.6"/>
+<text x="88" y="1312" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">专家面试</text>
+<path d="M192 1232v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="192" cy="1276" r="17" fill="#6940a6"/>
+<text x="192" y="1282" text-anchor="middle" font-size="16" font-weight="700" fill="white">21</text>
+<text x="225" y="1282" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">还原中断现场</text>
+<path d="M461 1276h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="1282" text-anchor="start" font-size="16" fill="#142f48">一份入口记录能证明什么？</text>
+<path d="M192 1292v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<circle cx="192" cy="1336" r="17" fill="#6940a6"/>
+<text x="192" y="1342" text-anchor="middle" font-size="16" font-weight="700" fill="white">22</text>
+<text x="225" y="1342" text-anchor="start" font-size="17" font-weight="700" fill="#6940a6">跨核交接与消息中断</text>
+<path d="M461 1336h35" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="513" y="1342" text-anchor="start" font-size="16" fill="#142f48">新目标就绪，旧工作去哪了？</text>
 <rect x="688" y="102" width="124" height="166" rx="7" fill="#fff9ee" stroke="#ac5016" stroke-width="1.4" stroke-dasharray="5 4"/>
 <text x="750" y="128" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">RK3588</text>
 <text x="750" y="154" text-anchor="middle" font-size="16" fill="#142f48">§11.1 表前正文</text>
@@ -148,5 +162,5 @@
 <path d="M192 572v27" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
 <path d="M192 812v27" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
 <path d="M192 992v27" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
-<text x="20" y="1284" text-anchor="start" font-size="16" fill="#546b80">RK3588 §11.1 表前正文给出产品修订。GIC-600 §1.3 确认架构版本。表 11-1 与图 11-1 核对集成。</text>
+<text x="20" y="1404" text-anchor="start" font-size="16" fill="#546b80">RK3588 §11.1 表前正文给出产品修订。GIC-600 §1.3 确认架构版本。表 11-1 与图 11-1 核对集成。</text>
 </svg>

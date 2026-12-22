@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="395" viewBox="0 0 800 395" role="img" aria-labelledby="title desc">
+<title id="title">ITS 命令队列绕回后，读偏移在哪里才越过 SYNC</title>
+<desc id="desc">按内存偏移从左至右排列。先读最右边末槽的 MAPTI，绕到左侧的 SYNC，最后读偏移前移到 0x020。发布后的写偏移一直为 0x020。</desc>
+<defs>
+  <style>
+    text{font:17px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#142f48}
+    .head{font-weight:700;font-size:19px}
+    .mono{font:600 17px Consolas,monospace}
+    .muted{fill:#506780;font-size:16px}
+    .blue{fill:#185e9c}.amber{fill:#944005}.green{fill:#066558}
+    path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <marker id="b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#185e9c" style="fill:#185e9c" d="M0 0 10 5 0 10 2 5Z"/></marker>
+  <marker id="g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path style="fill:#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect width="800" height="395" fill="#fff"/>
+<text class="head" x="18" y="29">命令按偏移存放，硬件从末槽开始取</text>
+<text class="muted" x="780" y="29" text-anchor="end">4 KiB · 128 槽 · 每槽 32 字节</text>
+<text class="blue" x="400" y="64" text-anchor="middle">① 越过 MAPTI，读偏移从 0xFE0 绕回 0x000</text>
+<path d="M675 112 V79 H117 V112" stroke="#185e9c" stroke-width="2.4" marker-end="url(#b)"/>
+<rect x="18" y="117" width="198" height="83" rx="6" fill="#fff5e5" stroke="#b55514" stroke-width="1.5"/>
+<rect x="222" y="117" width="186" height="83" rx="6" fill="#e7f6f2" stroke="#087569" stroke-width="1.5"/>
+<rect x="414" y="117" width="146" height="83" rx="6" fill="#f1f4f8" stroke="#8798ae" stroke-dasharray="5 4"/>
+<rect x="566" y="117" width="216" height="83" rx="6" fill="#eef5fc" stroke="#185e9c" stroke-width="1.5"/>
+<g text-anchor="middle">
+  <text class="mono amber" x="117" y="146">0x000 … 0x01F</text>
+  <text class="head amber" x="117" y="181">SYNC (RD1)</text>
+  <text class="mono green" x="315" y="146">0x020 … 0x03F</text>
+  <text class="green" x="315" y="181">下一可写槽</text>
+  <text class="muted" x="487" y="146">中间 125 槽</text>
+  <text class="muted" x="487" y="181">省略</text>
+  <text class="mono blue" x="674" y="146">0xFE0 … 0xFFF</text>
+  <text class="mono blue" x="674" y="181">MAPTI(5,7,9001,2)</text>
+</g>
+<path d="M117 205 V232 H315 V205" stroke="#087569" stroke-width="2.4" marker-end="url(#g)"/>
+<text class="green" x="340" y="238">② 越过 SYNC，读偏移才到 0x020</text>
+<path d="M18 260 H782" stroke="#cdd7e2"/>
+<text x="20" y="292" class="amber">采样时</text>
+<text x="110" y="292" class="mono amber">r = 0x000</text>
+<text x="238" y="292">读偏移指着 SYNC，尚无完成证据。</text>
+<text x="20" y="329" class="green">完成时</text>
+<text x="110" y="329" class="mono green">r = 0x020</text>
+<text x="238" y="329">读写偏移相等，本批两条命令都已越过。</text>
+<text class="muted" x="20" y="374">假设命令合法、执行无错、没有后续提交。发布后写偏移 w 保持在 0x020。</text>
+</svg>
