@@ -83,7 +83,7 @@ domains:
 
 ### 1.4.1\_先锁定\_RK3588\_实际使用的控制器
 
-当前目标是 **RK3588 上的 GIC-600 r1p6，所实现的架构为 GICv3.0**。不是先遍历所有 Arm 架构，也不要求先读完 GICv2，再把 GICv3/v4 混合比较。已落地的十八篇物理中断教材见 [GIC 专题大纲](../../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)：按前置依赖连续阅读，每节旁边提供官方目录对照。后续虚拟化、源码与板上验证由[建设路线](../../../atlas/roadmaps/gic_learning_plan.md#1.6_建设落点与当前交付边界)维护。
+[GIC 物理中断专题](../../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)以 **RK3588 上的 GIC-600 r1p6 和 GICv3.0** 为主线。十九章共二十篇正文，第三章分上下篇。[第十九章](../../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)另用 [Cortex-M3 Devices Generic User Guide，DUI 0552A](https://documentation-service.arm.com/static/5ea823e69931941038df1af5) 的 §2.3 与 §4.2 核对 NVIC、向量表和异常返回。后续虚拟化、源码与板上验证见[建设路线](../../../atlas/roadmaps/gic_learning_plan.md#1.6_建设落点与当前交付边界)。
 
 | 名称 | 它是什么 | 能回答什么，不能回答什么 |
 | --- | --- | --- |

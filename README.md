@@ -98,7 +98,7 @@ https://github.com/FormingSystem/linux_note.git
 
 
 
-面向 RK3588 的硬件中断控制器学习，从 [GICv3 物理中断专题大纲](platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)进入：十八篇连续教材从外设事件逐步讲到状态、配置、消息翻译与软件交接，最后以 UART 完成综合复盘，另有 RK3588 集成记录。正文先建立 SPI、SGI、PPI 共用的优先级规则与按实例保存的配置，再映射产品物理载体；[候选传递与拥挤仲裁](platforms/arm/architecture/gic/P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)单独区分真实接口、资源等待和设计推演，随后接上异常、初始化与核间工作交接。各章配有纸面推演、主机算例或目标板观察步骤，关键概念附中英文术语与官方章节对照；寄存器采用[手册原位布局与访问表、中文字段对照、读表推导](platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.4_软件怎样访问GIC_地址访问与系统寄存器)的阅读顺序。GICv3 虚拟化、GICv4、逐函数源码与板上实验后续展开。与 Linux IRQ 管理的分工见[交叉阅读入口](atlas/roadmaps/gic_learning_plan.md#1.7_与现有中断章节的交叉阅读)。
+串口中断计数加了 1，为什么程序仍然读不到这个字节？[GICv3 物理中断专题](platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)沿一条串口请求讲清外设、控制器、处理器和驱动各自做了什么。十九章共二十篇正文。第三章分上下篇，先看硬件怎样保存每核的状态，再[读寄存器原图，判断一次访问的后果](platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.3_从手册查出两次读取的不同后果)。可以沿[候选传递与拥挤仲裁](platforms/arm/architecture/gic/P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)追到接收核，最后用[同一个串口请求比较 NVIC 和 GIC](platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)。另有 RK3588 集成记录、主机算例和目标板观察步骤。Linux 的软件对象与接口见[交叉阅读入口](atlas/roadmaps/gic_learning_plan.md#1.7_与现有中断章节的交叉阅读)。
 
 ## 1.5\_内容说明
 

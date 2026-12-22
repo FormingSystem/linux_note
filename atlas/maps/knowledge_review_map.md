@@ -701,11 +701,12 @@ mindmap-plugin: basic
             - 🔴 [专题大纲](../../platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)
             - 🔴 [P01 从外设事件到中断请求](../../platforms/arm/architecture/gic/P01_从外设事件到中断请求.md#1.1_数据已经到了_程序为什么还不知道)
             - 🔴 [P02 从控制器规则到芯片与软件身份](../../platforms/arm/architecture/gic/P02_从控制器规则到芯片与软件身份.md#2.1_已经知道职责_为什么还要分清名称)
-            - 🔴 [P03 多核角色与架构编程接口](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.1_增加第二个处理器后_什么必须拆开)
+            - 🔴 [P03 上篇 多核角色与架构编程接口](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.1_增加第二个处理器后_什么必须拆开)
                 - 🔴 [逻辑组件、输入输出与分类型请求路径](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3_三种接口怎样分工)
                 - 🔴 [SPI、SGI、PPI 的共同优先级与实例配置](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3.3_SPI_SGI_PPI怎样按共同优先级汇合)
                 - 🔴 [SGI 生成目标与接收侧状态归属](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.3.4_SGI的发送侧和接收侧都要画出来)
-                - 🔴 [寄存器原位布局、原访问表与中文字段对照](../../platforms/arm/architecture/gic/P03_多核角色与架构编程接口.md#3.4_软件怎样访问GIC_地址访问与系统寄存器)
+            - 🔴 [P03 下篇 软件怎样配置和确认中断](../../platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.1_同一个偏移怎样选中不同的处理器)
+                - 🔴 [寄存器原位布局、原访问表与中文字段对照](../../platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.3_从手册查出两次读取的不同后果)
             - 🔴 [P04 GIC600的物理实现_从逻辑映射到输入输出](../../platforms/arm/architecture/gic/P04_GIC600的物理实现_从逻辑映射到输入输出.md#4.1_从GICv3到GIC600_逻辑角色怎样落到物理块)
                 - 🔴 [规范角色、实际状态与 PPI 物理块的逐项映射](../../platforms/arm/architecture/gic/P04_GIC600的物理实现_从逻辑映射到输入输出.md#4.1.1_规范角色与产品物理块怎样逐项对应)
             - 🔴 [P05 寄存器位图与编号索引](../../platforms/arm/architecture/gic/P05_寄存器位图与编号索引.md#5.1_一个编号怎样找到对应状态位)
@@ -726,6 +727,7 @@ mindmap-plugin: basic
             - 🔴 [P16 ITS翻译表_命令队列与完成](../../platforms/arm/architecture/gic/P16_ITS翻译表_命令队列与完成.md#16.1_三个查找层次怎样闭合一次翻译)
             - 🔴 [P17 软件交接_部署与分层排障](../../platforms/arm/architecture/gic/P17_软件交接_部署与分层排障.md#17.1_硬件模型闭合后_软件该接管哪一段)
             - 🔴 [P18 UART中断的端到端流程复盘](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)
+            - 🔴 [P19 同一个串口请求在NVIC与GIC上怎样处理](../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)
         - NXP
             - i.MX6ULL
                 - 移植与构建
