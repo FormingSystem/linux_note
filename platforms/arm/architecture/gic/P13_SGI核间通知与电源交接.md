@@ -40,26 +40,9 @@ domains:
 
 下面只放大目标侧的确认和结束方向；第八章已经展开的发送侧路径在第一条箭头中合并。箭头描述逻辑状态推进，不规定产品内部事务编码。这里先分清责任，第六章已经区分优先级释放与停用的不同模式。
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant pe0 as PE0 发送软件
-    participant rd1 as Redistributor 1
-    participant ci1 as CPU Interface 1
-    participant pe1 as PE1 处理软件
-    pe0->>rd1: 经发送侧及 Distributor 路由<br/>向 PE1 生成 SGI 5
-    rd1->>rd1: PE1 的 SGI 5 进入 Pending
-    rd1->>ci1: 提供本地候选中断
-    ci1-->>pe1: 接收条件满足，发出异常请求
-    pe1->>ci1: 确认中断，取得 INTID 5
-    ci1->>rd1: 推进目标中断状态<br/>本例 Pending 转为 Active
-    pe1->>pe1: 检查待办工作并执行处理
-    pe1->>ci1: 执行本模式要求的中断结束操作
-    ci1->>rd1: 停用 PE1 的 SGI 5<br/>本例无新请求，回到非活动状态
-    Note over pe0,pe1: 步骤 5 和 8 都不自动向 PE0 软件返回工作完成回执
-```
+![SGI 5 路由到 PE1 后，由目标确认、处理、停用，PE0 不会自动收到工作回执](../../../../assets/images/gic/gicv3_sgi_target_sequence.svg)
 
-步骤 2、6、9 始终推进 **PE1 的同一个 SGI 5 实例**；没有先把状态记在 PE0，再搬给 PE1 的过程。步骤 5 的“确认”是接收方从控制器取得中断，步骤 8 的“结束”是接收方履行控制器协议，均不等于向 PE0 返回一次函数调用的结果。若步骤 7 只是安排后续工作，真正工作甚至可能在这轮中断结束之后才完成。
+灰虚线标出四方的生命线，紫色为通知，蓝色为状态更新和交付，橙色为软件访问，绿色为停用后恢复。步骤 2、6、9 始终推进 **PE1 的同一个 SGI 5 实例**；没有先把状态记在 PE0，再搬给 PE1 的过程。步骤 5 的“确认”是接收方从控制器取得中断，步骤 8 的“结束”是接收方履行控制器协议，均不等于向 PE0 返回一次函数调用的结果。若步骤 7 只是安排后续工作，真正工作甚至可能在这轮中断结束之后才完成。
 
 #### (1)\_工作结果需要自己的完成记录
 
@@ -88,25 +71,7 @@ PE0 是否等待 PE1，取决于 **软件工作之间的依赖**。若只是提�
 
 下图仍使用同一组三个 PE。绿色接收分支包含其 RD、CPU Interface 与 PE，箭头表示通知的目标；前一图已经展开这些分支内部的路径。
 
-```mermaid
-flowchart LR
-    subgraph target_list["目标列表：ICC_SGI1R_EL1.IRM=0"]
-        direction TB
-        list_pe0["PE0 发送 SGI 5<br/>本例 TargetList 仅选 PE1"] -->|"经发送侧接口提出请求"| list_d["Distributor 按列表路由"]
-        list_d -->|"生成 PE1 的 SGI 5"| list_pe1["PE1 接收分支<br/>自己确认与完成"]
-        list_pe2["PE2：本例不在列表中"]
-    end
-    subgraph broadcast["广播：ICC_SGI1R_EL1.IRM=1"]
-        direction TB
-        broadcast_pe0["PE0 发送 SGI 5<br/>发送者自身被排除"] -->|"经发送侧接口提出请求"| broadcast_d["Distributor 路由给其他参与 PE"]
-        broadcast_d -->|"生成 PE1 的 SGI 5"| broadcast_pe1["PE1 接收分支<br/>自己确认与完成"]
-        broadcast_d -->|"生成 PE2 的 SGI 5"| broadcast_pe2["PE2 接收分支<br/>自己确认与完成"]
-    end
-    classDef receiver fill:#dcfce7,stroke:#15803d,color:#14532d;
-    classDef excluded fill:#f1f5f9,stroke:#64748b,color:#334155;
-    class list_pe1,broadcast_pe1,broadcast_pe2 receiver;
-    class list_pe2 excluded;
-```
+![PE0 发 SGI 5，IRM 为 0 时本例只选 PE1，IRM 为 1 时 PE1 与 PE2 分别接收](../../../../assets/images/gic/gicv3_sgi_targets.svg)
 
 SGI 多目标发送在各目标处形成各自的本地中断状态，并分别使用该目标的 SGI 配置。例如 PE1 的 SGI 5 配为 0x80、PE2 的 SGI 5 配为 0x40，同一次多目标发送不会把它们改成一个共同配置值；每个实例在自己的 PE 接收路径中参与比较。这也不构成“PE2 一定比 PE1 更早完成”的跨核执行顺序保证。PE1 已确认，不表示 PE2 也已确认；PE1 已完成，也不替 PE2 完成。由此回看 SPI 的 1-of-N，差别就在 **从候选中选择一个接收者** 与 **让选中的多个接收者各自取得通知**，不能只凭两个字段都叫 IRM 判断相同。
 
@@ -186,33 +151,13 @@ TargetList 只有 16 位；扩展亲和性范围时，还涉及 **范围选择�
 
 下面两图切换到软件协议视角，把上面已经展开的 SGI 硬件路径折叠为一个通知对象，专门追踪“工作在哪里、谁发布、谁消费”。它们不是另一种绕过 Distributor 的硬件连线。
 
-```mermaid
-flowchart LR
-    sender["PE0 发布者"] -->|"写入工作记录并完成发布"| queue["共享内存待办队列<br/>由软件同步协议保护"]
-    sender -->|"发布后生成 SGI"| gic["GIC 通知服务<br/>折叠此前硬件路径，维护 PE1 的 SGI 状态"]
-    gic -->|"满足条件时递送"| receiver["PE1 接收者"]
-    receiver -->|"持锁领取并移除共享记录"| queue
-    queue -->|"复制到接收者本地批次"| receiver
-```
+![共享队列保存工作甲，SGI 只通知，PE1 持锁领取后在锁外消费](../../../../assets/images/gic/gicv3_sgi_work_queue.svg)
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant sender as PE0 发布者
-    participant queue as 共享内存待办队列
-    participant gic as GIC 通知服务（折叠硬件路径）
-    participant receiver as PE1 接收者
+沿蓝线看 ①～② 的容量检查和记录写入，队列满时沿灰虚线退出。成功发布后再走 ③ 的紫线。PE1 在 ④ 确认中断，⑤ 取得的是记录的副本，⑥ 处理完还要沿绿色虚线回查。下面把一次成功交接按时间展开。
 
-    sender->>queue: 写入工作记录并按共享队列协议完成发布
-    sender->>gic: 生成发往 PE1 的 SGI
-    gic->>gic: SGI 进入挂起状态
-    gic-->>receiver: 满足递送条件后递送中断
-    receiver->>queue: 按共享队列协议取得已发布工作
-    queue-->>receiver: 返回可见的工作记录
-    receiver->>receiver: 消费 / 执行工作
-```
+![单次发布与领取的七步时序，记录先于 SGI 发布，PE1 取得同一把锁后读取](../../../../assets/images/gic/gicv3_sgi_queue_publish.svg)
 
-步骤 1～2 发布工作并通知，步骤 5～7 才由 PE1 领取和执行。队列是数据通信，SGI 是通知通信。两条路径要配套：如果先发送 SGI，后发布队列内容，PE1 可能先进入处理入口却看不到工作。只写队列而没有对应通知或接收侧轮询协议，则工作可能一直留在那里。
+灰虚线标出各方，蓝色为记录写入或状态更新，紫色为通知，橙色为访问，绿色为返回。步骤 1～2 发布工作并通知，步骤 5～7 才由 PE1 领取和执行。队列是数据通信，SGI 是通知通信。两条路径要配套：如果先发送 SGI，后发布队列内容，PE1 可能先进入处理入口却看不到工作。只写队列而没有对应通知或接收侧轮询协议，则工作可能一直留在那里。
 
 锁解决了记录的一致读写，还要把发布与通知的先后落实到目标系统：成功发布、释放锁后，发送者通过满足所需内存顺序的接口生成 SGI。原始“写一个 SGI 系统寄存器”不能自动替所有先前普通内存写入建立所需的软件同步契约；仅在源码中把两行前后排列，也不等于完成这份可见性保证。具体实现应使用目标系统已经封装好的核间调用接口；本节没有给出可在任意机器上照抄的屏障指令组合。
 
@@ -230,28 +175,9 @@ sequenceDiagram
 
 下面固定队列支持多发送者安全发布，且空间足够、没有并发消费者；两个通知都在首次确认以前到达。接收者通过 **中断确认寄存器（Interrupt Acknowledge Register，IAR）** 领取来源。不满足这些前提时，先分析队列竞争与容量，不能从 GIC 状态推断工作一定安全。
 
-```mermaid
-sequenceDiagram
-    autonumber
-    participant sender_a as PE0 发布者
-    participant sender_b as PE2 发布者
-    participant queue as PE1 的共享待办队列
-    participant gic as GIC 通知与交接服务
-    participant receiver as PE1 接收者
-    sender_a->>queue: 发布工作甲，队列从空变为 [甲]
-    sender_a->>gic: 生成 SGI 5，Pending 从 0 变为 1
-    sender_b->>queue: 发布工作乙，队列从 [甲] 变为 [甲,乙]
-    sender_b->>gic: 生成同号 SGI 5，Pending 保持 1
-    gic-->>receiver: 满足条件后递送异常通知
-    receiver->>gic: 通过本 PE 的 CPU Interface 读 IAR
-    gic-->>receiver: 返回 INTID 5，完成确认<br/>Pending 清除并建立 Active
-    receiver->>queue: 按队列协议取得甲与乙，队列变为空
-    queue-->>receiver: 工作甲与乙进入本地批次
-    receiver->>receiver: 分别执行甲与乙，再检查退出条件
-    receiver->>gic: 按当前模式完成优先级下降与停用
-```
+![两项记录分别入队时同号 SGI 只保持一份挂起，PE1 一次领取两项工作](../../../../assets/images/gic/gicv3_sgi_two_publishers.svg)
 
-步骤 3 已经把第二项工作放入队列；步骤 4 只负责通知，不应该再把同一工作追加一遍。用两列独立状态观察就不会把它们混成一个计数器：
+灰虚线是各方的生命线。沿蓝线看两次入队，沿紫线看两次生成和一次递送，橙线表示访问，绿线返回编号或工作记录。步骤 3 已经把第二项工作放入队列；步骤 4 只负责通知，不应该再把同一工作追加一遍。用两列独立状态观察就不会把它们混成一个计数器：
 
 | 时刻 | 共享内存中的未领取工作 | PE1 的 SGI 5：Pending / Active |
 | --- | --- | --- |
@@ -313,9 +239,9 @@ sequenceDiagram
 
 ## 13.6\_接收者刚检查到空\_新工作会不会遗失
 
-**回到概念层——软件队列与 SGI 状态的交错推演。** 继续第 13.1.3 节的软件模型，假定接收者保持可接收、可执行；本节不执行前述断电流程。
+**回到概念层——软件队列与 SGI 状态的交错推演。** 继续第 13.3 节的软件队列模型，假定接收者保持可接收、可执行；本节不执行前述断电流程。
 
-把第 13.2 节的场景推进到退出前。PE1 已确认 SGI 5 并消费旧工作，检查队列为空；恰在它准备停用之前，PE0 发布工作丙，并按“每次发布都通知”的协议生成同号 SGI。请同时记录队列、Pending 与 Active，而不是只数入口次数。
+把第 13.4 节的场景推进到退出前。PE1 已确认 SGI 5 并消费旧工作，检查队列为空；恰在它准备停用之前，PE0 发布工作丙，并按“每次发布都通知”的协议生成同号 SGI。请同时记录队列、Pending 与 Active，而不是只数入口次数。
 
 在工作发布与通知顺序成立、硬件正常接收且没有其他消费者的前提下，新通知到达时旧 SGI 仍 Active，因此可以形成 Active and Pending。旧实例停用后留下 Pending；后续确认时读取队列，就能取得丙。若 PE1 在退出前再次查队列并提前消费丙，后续入口可能看见空队列，但不能据此把它当作“伪造了一项工作”。
 

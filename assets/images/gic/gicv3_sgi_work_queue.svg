@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="562" viewBox="0 0 860 562" role="img" aria-labelledby="title desc">
+<title id="title">工作记录放在哪里，谁负责把它取走</title>
+<desc id="desc">PE0 检查容量并在锁内发布工作，发布失败时不生成本次通知。PE1 确认 SGI 后在锁内领取并清空队列，锁外消费后再次检查。</desc>
+<defs>
+<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
+<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+</defs>
+<rect x="0" y="0" width="860" height="562" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
+<text x="18" y="31" text-anchor="start" font-size="18" font-weight="700" fill="#142f48">一项工作，两条路径   /   锁保护记录和数量，SGI 只通知目标</text>
+<rect x="14" y="53" width="218" height="323" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="26" y="66" width="5" height="19" rx="2" fill="#ac5016" stroke="none" stroke-width="1.6"/>
+<text x="40" y="82" text-anchor="start" font-size="18" font-weight="700" fill="#ac5016">PE0  发布者</text>
+<rect x="28" y="105" width="190" height="79" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
+<text x="123" y="138.5" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">① 取得 lock</text>
+<text x="123" y="162.5" text-anchor="middle" font-size="16" fill="#142f48">检查剩余容量</text>
+<rect x="28" y="265" width="190" height="91" rx="7" fill="#eff4f8" stroke="#546b80" stroke-width="1.6"/>
+<text x="123" y="292.5" text-anchor="middle" font-size="17" font-weight="700" fill="#546b80">队列已满</text>
+<text x="123" y="316.5" text-anchor="middle" font-size="16" fill="#142f48">释放锁，报告失败</text>
+<text x="123" y="340.5" text-anchor="middle" font-size="16" fill="#142f48">本次不发通知</text>
+<path d="M123 184V264" fill="none" stroke="#546b80" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_s)"/>
+<text x="143" y="229" text-anchor="start" font-size="16" fill="#546b80">已满</text>
+<rect x="309" y="53" width="232" height="199" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="321" y="66" width="5" height="19" rx="2" fill="#195c9f" stroke="none" stroke-width="1.6"/>
+<text x="335" y="82" text-anchor="start" font-size="18" font-weight="700" fill="#195c9f">共享内存</text>
+<text x="425" y="113" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">work_queue</text>
+<rect x="323" y="126" width="204" height="35" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="425" y="150" text-anchor="middle" font-size="16" fill="#195c9f">lock   ·   同一把锁</text>
+<rect x="323" y="169" width="204" height="32" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
+<text x="425" y="191" text-anchor="middle" font-size="16" fill="#195c9f">records[0] = 工作甲</text>
+<text x="425" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#195c9f">count    0 → 1 → 0</text>
+<path d="M218 143H308" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="266" y="130" text-anchor="middle" font-size="16" font-weight="700" fill="#195c9f">有空间</text>
+<text x="268" y="173" text-anchor="middle" font-size="16" fill="#195c9f">② 写入</text>
+<text x="268" y="196" text-anchor="middle" font-size="16" fill="#195c9f">并解锁</text>
+<rect x="311" y="336" width="228" height="101" rx="7" fill="#f3eeff" stroke="#6940a6" stroke-width="1.6"/>
+<text x="425" y="368.5" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">GIC 通知路径</text>
+<text x="425" y="392.5" text-anchor="middle" font-size="16" fill="#142f48">PE1 的 SGI 5</text>
+<text x="425" y="416.5" text-anchor="middle" font-size="16" fill="#142f48">Pending → Active</text>
+<path d="M199 184V220H245V386H310" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="257" y="307" text-anchor="start" font-size="16" font-weight="700" fill="#6940a6">③ 发布完成后发 SGI</text>
+<rect x="627" y="53" width="219" height="385" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
+<rect x="639" y="66" width="5" height="19" rx="2" fill="#087569" stroke="none" stroke-width="1.6"/>
+<text x="653" y="82" text-anchor="start" font-size="18" font-weight="700" fill="#087569">PE1  接收者</text>
+<rect x="641" y="113" width="190" height="111" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="736" y="138.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">⑤ 持锁领取</text>
+<text x="736" y="162.5" text-anchor="middle" font-size="16" fill="#142f48">复制到本地批次</text>
+<text x="736" y="186.5" text-anchor="middle" font-size="16" fill="#142f48">清空共享队列</text>
+<text x="736" y="210.5" text-anchor="middle" font-size="16" fill="#142f48">释放 lock</text>
+<path d="M641 133H542" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<text x="590" y="122" text-anchor="middle" font-size="16" fill="#ac5016">取得锁</text>
+<path d="M541 190H640" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
+<text x="590" y="178" text-anchor="middle" font-size="16" fill="#195c9f">记录甲</text>
+<rect x="641" y="268" width="190" height="63" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
+<text x="736" y="293.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">⑥ 锁外处理</text>
+<text x="736" y="317.5" text-anchor="middle" font-size="16" fill="#142f48">执行工作甲</text>
+<path d="M736 224V267" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<path d="M831 299H852V151H832" fill="none" stroke="#087569" stroke-width="2.1" stroke-dasharray="5 4" marker-end="url(#arr_g)"/>
+<rect x="641" y="362" width="190" height="58" rx="7" fill="#f3eeff" stroke="#6940a6" stroke-width="1.6"/>
+<text x="736" y="385" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">④ 接收并确认</text>
+<text x="736" y="409" text-anchor="middle" font-size="16" fill="#142f48">进入领取路径</text>
+<path d="M539 376H640" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
+<text x="590" y="365" text-anchor="middle" font-size="16" fill="#6940a6">递送</text>
+<path d="M641 402H607V426H541" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
+<text x="581" y="415" text-anchor="middle" font-size="16" fill="#ac5016">确认</text>
+<path d="M668 362V346H616V211H640" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
+<text x="18" y="470" text-anchor="start" font-size="16" fill="#546b80">蓝线为记录，紫线为通知，橙线为访问或确认，绿色为处理与回查。队列满时走灰色虚线。</text>
+<text x="18" y="495" text-anchor="start" font-size="16" fill="#142f48">⑥ 后再检查队列。无新工作时按模式结束中断，清空共享队列只代表完成领取。</text>
+<path d="M18 516H842" fill="none" stroke="#c8d7e4" stroke-width="1"/>
+<text x="20" y="546" text-anchor="start" font-size="16" fill="#546b80">本章软件教学模型。SGI 硬件依据 IHI 0069H.b §§3.1、4.4，图中合并了生成侧与分发器。</text>
+</svg>
