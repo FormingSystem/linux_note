@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="860" height="525" viewBox="0 0 860 525" role="img" aria-labelledby="title desc">
-<title id="title">为什么 SPI 65 赢了共享比较，却由 PE1 先处理 PPI 27</title>
+<title id="title">为什么 SPI 65 赢了共享比较，最终获选的却是 PPI 27</title>
 <desc id="desc">同一优先级尺度，四个合格请求都面向 PE1。SPI 65 比 SPI 66 更紧急，进入接收侧比较后低于 PPI 27。此过程为教学推演。</desc>
 <defs>
 <style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>

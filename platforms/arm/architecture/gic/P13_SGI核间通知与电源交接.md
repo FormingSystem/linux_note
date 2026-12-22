@@ -24,7 +24,15 @@ PE0 发出的这条通知有多紧急？要去看 **PE1 的 SGI 5 配置**。初
 
 PE0 的 CPU Interface 把生成请求交给关联的 Redistributor，经 Distributor 路由到 PE1 对应的 Redistributor。Distributor 参与 SGI 的优先级处理和分发，优先级配置仍按目标 PE 分开。到达 PE1 一侧的 SGI 5 按这里的配置参与选择，获选后送往 PE1 的 CPU Interface。GIC-600 怎样借助 PPI 物理块和核侧接口传递这些消息，可对照[第八章的候选传递](P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)。
 
-这里有个容易误会的应答。发送侧 CPU Interface 收到 **Generate SGI Acknowledge**，说明关联的 Redistributor 已收到生成命令，并保证其效果将变得可见。此刻目标的挂起位可能还没有置位。假如 PE0 在等计算结果，它连 PE1 有没有开始执行都还不知道。
+把第三章的两颗核放回图中。让其他来源保持安静，PE1 的 SGI 5 从空闲开始，直到确认时都只有这一项候选。两颗核的高三层亲和性均为 0，最低层分别为 0、1。这次只选 PE1，目标列表写 `0x0002`，图中的灰虚线留给改选 PE0 的那一轮。核侧采用 GIC Stream，接收侧用合并结束模式。
+
+![SGI 模块图：PE0 的生成请求经 GIC Stream、Redistributor 0、Distributor 与 Redistributor 1 到达 PE1](../../../../assets/images/gic/gicv3_sgi_generation_path.svg)
+
+从左上角向右读①～⑤，再沿下排向左读⑥～⑨。紫虚线画出逻辑分发关系。两个 Redistributor 即使共用物理块，也各自保留接收状态。绿色回线标出目标确认和停用所引起的状态变化。
+
+> 路径与接口依据：[规范 IHI0069 H.b](https://developer.arm.com/documentation/ihi0069/hb)，3.1（3-42～3-44）、4.4（4-60）、A.4.9～A.4.10（图 A-10、A-11）；[GIC Stream Protocol Interface](https://documentation-service.arm.com/static/5f2aceb660a93e65927bbf01)（ARM ECM 0495013 B）4.5 与 Figure 10；GIC-600 r1p6 TRM 2.2.1～2.2.2（2-29～2-30）。规范给出逻辑分发关系，CPU Interface 到 Redistributor 的通信机制由实现定义。紫虚线不指定内部报文编码。
+
+仔细比较③和⑧。发送侧 CPU Interface 收到 **Generate SGI Acknowledge**，说明关联的 Redistributor 已收到生成命令，并保证其效果将变得可见。图中的编号方便找箭头，③与远端交付的先后没有固定保证。收到③时，目标的挂起位可能还没有置位。假如 PE0 在等计算结果，它连 PE1 有没有开始执行都还不知道。
 
 ### 13.1.2\_目标确认与发送者工作回执
 

@@ -1,87 +1,96 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1530" height="512" viewBox="0 0 1530 512" role="img" aria-labelledby="title desc">
-<title id="title">SGI 5 从生成到接收，谁在向谁确认</title>
-<desc id="desc">以启用亲和路由的非安全 Group 1 为例。①②是 PE0 发出命令，③仅确认生成命令。④⑤经 Distributor 分发，⑥⑦向目标交付，⑧⑨由 PE1 确认和结束。灰线为自发备选。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="896" height="902" viewBox="0 0 896 902" role="img" aria-labelledby="title desc">
+<title id="title">PE0 向 PE1 发送 SGI 5，发端如何得知生成命令已收到，目标如何确认与结束</title>
+<desc id="desc">从左上沿箭头向右，经过右侧 Distributor，再向左读目标侧。PE0 软件先发布工作，写 ICC_SGI1R_EL1 通知 PE1。③ 是发端硬件之间的生成应答，⑧ 是 PE1 软件读取 IAR 的确认，⑨ 在合并模式下释放本次运行优先级占用并停用。灰虚线演示单独改选 PE0 时的目标。</desc>
 <defs>
-<style>text{font-family:"Microsoft YaHei","Noto Sans CJK SC",sans-serif}path{stroke-linejoin:round;stroke-linecap:round}</style>
-<marker id="arr_b" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#195c9f" d="M0 0 10 5 0 10 2 5Z"/></marker>
-<marker id="arr_g" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#087569" d="M0 0 10 5 0 10 2 5Z"/></marker>
-<marker id="arr_o" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#ac5016" d="M0 0 10 5 0 10 2 5Z"/></marker>
-<marker id="arr_v" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#6940a6" d="M0 0 10 5 0 10 2 5Z"/></marker>
-<marker id="arr_s" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#546b80" d="M0 0 10 5 0 10 2 5Z"/></marker>
-<marker id="arr_n" orient="auto" markerWidth="10" markerHeight="10" refX="9" refY="5" markerUnits="userSpaceOnUse"><path fill="#142f48" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arrow_145a9b" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#145a9b" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arrow_a84c09" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#a84c09" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arrow_6744a7" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#6744a7" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arrow_007569" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#007569" d="M0 0 10 5 0 10 2 5Z"/></marker>
+<marker id="arrow_52687c" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path fill="#52687c" d="M0 0 10 5 0 10 2 5Z"/></marker>
 </defs>
-<rect x="0" y="0" width="1530" height="512" rx="0" fill="#fff" stroke="none" stroke-width="1.6"/>
-<rect x="12" y="12" width="588" height="343" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
-<rect x="24" y="25" width="5" height="19" rx="2" fill="#6940a6" stroke="none" stroke-width="1.6"/>
-<text x="38" y="41" text-anchor="start" font-size="18" font-weight="700" fill="#6940a6">发送端   /   PE0 指定 INTID 5 和目标，不传递优先级</text>
-<rect x="914" y="12" width="604" height="343" rx="10" fill="#fafcfe" stroke="#c6d6e3" stroke-width="1.3"/>
-<rect x="926" y="25" width="5" height="19" rx="2" fill="#087569" stroke="none" stroke-width="1.6"/>
-<text x="940" y="41" text-anchor="start" font-size="18" font-weight="700" fill="#087569">目标端   /   PE1 使用自己的 SGI 5 配置</text>
-<rect x="26" y="124" width="109" height="115" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
-<text x="80.5" y="163.5" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE0</text>
-<text x="80.5" y="187.5" text-anchor="middle" font-size="16" fill="#142f48">发布工作</text>
-<text x="80.5" y="211.5" text-anchor="middle" font-size="16" fill="#142f48">写寄存器</text>
-<rect x="206" y="124" width="118" height="115" rx="7" fill="#f3eeff" stroke="#6940a6" stroke-width="1.6"/>
-<text x="265" y="163.5" text-anchor="middle" font-size="17" font-weight="700" fill="#6940a6">CPU 接口 0</text>
-<text x="265" y="187.5" text-anchor="middle" font-size="16" fill="#142f48">系统寄存器</text>
-<text x="265" y="211.5" text-anchor="middle" font-size="16" fill="#142f48">生成端</text>
-<rect x="444" y="124" width="142" height="115" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
-<text x="515" y="163.5" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">Redistributor</text>
-<text x="515" y="187.5" text-anchor="middle" font-size="16" fill="#142f48">0 · 生成侧</text>
-<text x="515" y="211.5" text-anchor="middle" font-size="16" fill="#142f48">提交路由</text>
-<path d="M135 153H205" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
-<text x="170" y="144" text-anchor="middle" font-size="16" fill="#6940a6">① 写</text>
-<path d="M324 153H443" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
-<text x="384" y="144" text-anchor="middle" font-size="16" fill="#6940a6">② 生成 SGI</text>
-<path d="M444 211H325" fill="none" stroke="#6940a6" stroke-width="2.1" marker-end="url(#arr_v)"/>
-<text x="384" y="202" text-anchor="middle" font-size="16" fill="#6940a6">③ 命令确认</text>
-<text x="29" y="80" text-anchor="start" font-size="16" font-weight="700" fill="#6940a6">① ICC_SGI1R_EL1 · IRM=0，RS=0，TargetList=0x0002</text>
-<text x="29" y="105" text-anchor="start" font-size="16" fill="#546b80">本例 Aff3～Aff1 均为 0，PE1 的 Aff0 为 1。</text>
-<text x="29" y="277" text-anchor="start" font-size="16" font-weight="700" fill="#6940a6">② Generate SGI   /   ③ Generate SGI Acknowledge</text>
-<text x="29" y="303" text-anchor="start" font-size="16" fill="#142f48">③ 确认收到生成命令并保证其效果将可见。</text>
-<text x="29" y="329" text-anchor="start" font-size="16" fill="#142f48">此时无从断定 PE1 已挂起、已进异常或已完成工作。</text>
-<rect x="680" y="110" width="157" height="142" rx="7" fill="#eaf4ff" stroke="#195c9f" stroke-width="1.6"/>
-<text x="758.5" y="151" text-anchor="middle" font-size="17" font-weight="700" fill="#195c9f">Distributor</text>
-<text x="758.5" y="175" text-anchor="middle" font-size="16" fill="#142f48">解析目标列表</text>
-<text x="758.5" y="199" text-anchor="middle" font-size="16" fill="#142f48">分发 SGI 5</text>
-<text x="758.5" y="223" text-anchor="middle" font-size="16" fill="#142f48">选中 PE1</text>
-<path d="M586 153H679" fill="none" stroke="#6940a6" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_v)"/>
-<text x="633" y="141" text-anchor="middle" font-size="16" font-weight="700" fill="#6940a6">④ 提交</text>
-<path d="M837 153H930" fill="none" stroke="#6940a6" stroke-width="2.1" stroke-dasharray="6 4" marker-end="url(#arr_v)"/>
-<text x="884" y="141" text-anchor="middle" font-size="16" font-weight="700" fill="#6940a6">⑤ 路由</text>
-<rect x="931" y="112" width="162" height="140" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
-<text x="1012" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">Redistributor 1</text>
-<text x="1012" y="176" text-anchor="middle" font-size="16" fill="#142f48">PE1 的 SGI 5</text>
-<text x="1012" y="200" text-anchor="middle" font-size="16" fill="#142f48">挂起、使能、组</text>
-<text x="1012" y="224" text-anchor="middle" font-size="16" fill="#142f48">及优先级</text>
-<rect x="1188" y="112" width="126" height="140" rx="7" fill="#e4f7f3" stroke="#087569" stroke-width="1.6"/>
-<text x="1251" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#087569">CPU 接口 1</text>
-<text x="1251" y="176" text-anchor="middle" font-size="16" fill="#142f48">组与门槛</text>
-<text x="1251" y="200" text-anchor="middle" font-size="16" fill="#142f48">运行优先级</text>
-<text x="1251" y="224" text-anchor="middle" font-size="16" fill="#142f48">接收与确认</text>
-<rect x="1399" y="112" width="101" height="140" rx="7" fill="#fff2df" stroke="#ac5016" stroke-width="1.6"/>
-<text x="1449.5" y="152" text-anchor="middle" font-size="17" font-weight="700" fill="#ac5016">PE1</text>
-<text x="1449.5" y="176" text-anchor="middle" font-size="16" fill="#142f48">进异常</text>
-<text x="1449.5" y="200" text-anchor="middle" font-size="16" fill="#142f48">检查队列</text>
-<text x="1449.5" y="224" text-anchor="middle" font-size="16" fill="#142f48">执行工作</text>
-<path d="M1093 153H1187" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
-<text x="1140" y="141" text-anchor="middle" font-size="16" fill="#195c9f">⑥ 候选</text>
-<path d="M1314 153H1398" fill="none" stroke="#195c9f" stroke-width="2.1" marker-end="url(#arr_b)"/>
-<text x="1356" y="141" text-anchor="middle" font-size="16" fill="#195c9f">⑦ IRQ</text>
-<path d="M1399 198H1315" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
-<text x="1356" y="188" text-anchor="middle" font-size="16" fill="#ac5016">⑧ 确认</text>
-<path d="M1399 236H1315" fill="none" stroke="#ac5016" stroke-width="2.1" marker-end="url(#arr_o)"/>
-<text x="1356" y="226" text-anchor="middle" font-size="16" fill="#ac5016">⑨ 结束</text>
-<path d="M1188 211H1094" fill="none" stroke="#087569" stroke-width="2.1" marker-end="url(#arr_g)"/>
-<text x="1141" y="201" text-anchor="middle" font-size="16" fill="#087569">状态推进</text>
-<text x="928" y="79" text-anchor="start" font-size="16" fill="#546b80">本例走非安全 Group 1 的 IRQ 路径，采用 EOImode=0。</text>
-<text x="928" y="281" text-anchor="start" font-size="16" fill="#087569">⑧ 读 ICC_IAR1_EL1 返回 5，目标状态从 Pending 转为 Active。</text>
-<text x="928" y="308" text-anchor="start" font-size="16" fill="#087569">⑨ 写 ICC_EOIR1_EL1 降低优先级并停用。无新请求时回到 Inactive。</text>
-<text x="928" y="334" text-anchor="start" font-size="16" fill="#142f48">需要工作回执时，PE1 另按软件协议写完成记录。</text>
-<path d="M759 252V381H516V240" fill="none" stroke="#546b80" stroke-width="2.1" stroke-dasharray="4 6" marker-end="url(#arr_s)"/>
-<text x="791" y="387" text-anchor="start" font-size="16" fill="#546b80">仅在改选 PE0 时返回 Redistributor 0，使用 PE0 的 SGI 5 状态。</text>
-<text x="21" y="420" text-anchor="start" font-size="16" fill="#142f48">紫线为生成与分发，虚线④⑤表示逻辑路由，灰虚线表示改选目标。蓝线为交付，橙线为软件操作，绿线为目标侧状态交接。</text>
-<text x="21" y="448" text-anchor="start" font-size="16" fill="#142f48">编号标识接口动作，不规定③相对远端交付的时刻。核侧采用 GIC Stream，Distributor 与 Redistributor 间的内部报文未展开。</text>
-<path d="M18 466H1512" fill="none" stroke="#c8d7e4" stroke-width="1"/>
-<text x="20" y="496" text-anchor="start" font-size="16" fill="#546b80">依据 Arm IHI 0069H.b §§3.1、4.4、12.2.22、A.4.9～A.4.10，GIC-600 r1p6 §2.2。两份 Redistributor 是逻辑角色，可位于同一个 PPI 块。</text>
+<rect width="896" height="902" fill="#fff"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" fill="#143149">
+<text x="20" y="34" text-anchor="start" fill="#143149" font-size="21" font-weight="700">SGI 5  ·  PE0 发送通知，PE1 确认中断</text>
+<text x="876" y="33" text-anchor="end" fill="#52687c" font-size="16">亲和路由已开启  /  非安全 Group 1  /  EOImode = 0</text>
+<path d="M20 51H876" fill="none" stroke="#c5d4e0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="20" y="82" text-anchor="start" fill="#6744a7" font-size="18" font-weight="700">发送端  →  软件选择通知编号和目标，优先级由接收端配置决定</text>
+<text x="20" y="112" text-anchor="start" fill="#143149" font-size="17" font-weight="700">ICC_SGI1R_EL1  ·  INTID = 5，IRM = 0，TargetList = 0x0002，Aff3～Aff1 = 0，RS = 0</text>
+<text x="20" y="139" text-anchor="start" fill="#52687c" font-size="16">PE0 的 Aff0 为 0，PE1 的 Aff0 为 1。若 ICC_CTLR_EL1.RSS = 0，RS 为保留零位（RES0）。</text>
+<rect x="20" y="161" width="194" height="113" rx="8" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<text x="117" y="192" text-anchor="middle" fill="#a84c09" font-size="18" font-weight="700">PE0 软件</text>
+<text x="117" y="222" text-anchor="middle" fill="#143149" font-size="17">先在共享内存</text>
+<text x="117" y="248" text-anchor="middle" fill="#143149" font-size="17">发布待处理的工作</text>
+<rect x="317" y="161" width="178" height="113" rx="8" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="406" y="192" text-anchor="middle" fill="#6744a7" font-size="18" font-weight="700">CPU 接口 0</text>
+<text x="406" y="222" text-anchor="middle" fill="#143149" font-size="17">核内硬件</text>
+<text x="406" y="248" text-anchor="middle" fill="#143149" font-size="17">发出生成命令</text>
+<rect x="681" y="161" width="195" height="113" rx="8" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="778.5" y="192" text-anchor="middle" fill="#007569" font-size="18" font-weight="700">Redistributor 0</text>
+<text x="778.5" y="222" text-anchor="middle" fill="#143149" font-size="17">接收生成请求</text>
+<text x="778.5" y="248" text-anchor="middle" fill="#143149" font-size="17">提交目标和编号</text>
+<path d="M214 219H317" fill="none" stroke="#a84c09" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_a84c09)"/>
+<text x="265.5" y="206" text-anchor="middle" fill="#a84c09" font-size="16" font-weight="700">① 写寄存器</text>
+<path d="M495 204H681" fill="none" stroke="#6744a7" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_6744a7)"/>
+<text x="588" y="190" text-anchor="middle" fill="#6744a7" font-size="17" font-weight="700">② Generate SGI</text>
+<path d="M681 251H495" fill="none" stroke="#6744a7" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_6744a7)"/>
+<text x="588" y="239" text-anchor="middle" fill="#6744a7" font-size="17" font-weight="700">③ 命令应答</text>
+<path d="M727 274V346" fill="none" stroke="#6744a7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_6744a7)"/>
+<text x="683" y="316" text-anchor="middle" fill="#6744a7" font-size="17" font-weight="700">④ 提交</text>
+<path d="M833 346V274" fill="none" stroke="#52687c" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_52687c)"/>
+<text x="844" y="307" text-anchor="start" fill="#52687c" font-size="16">改选</text>
+<text x="844" y="329" text-anchor="start" fill="#52687c" font-size="16">PE0</text>
+<rect x="664" y="346" width="212" height="81" rx="8" fill="#eaf4ff" stroke="#145a9b" stroke-width="1.5"/>
+<text x="770" y="377" text-anchor="middle" fill="#145a9b" font-size="19" font-weight="700">Distributor</text>
+<text x="770" y="407" text-anchor="middle" fill="#143149" font-size="17">按目标列表分发 SGI 5</text>
+<path d="M727 427V490" fill="none" stroke="#6744a7" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5" marker-end="url(#arrow_6744a7)"/>
+<text x="773" y="464" text-anchor="middle" fill="#6744a7" font-size="17" font-weight="700">⑤ 路由</text>
+<rect x="20" y="298" width="584" height="124" rx="7" fill="#f7f5ff" stroke="#d4caee" stroke-width="1.5"/>
+<text x="36" y="325" text-anchor="start" fill="#6744a7" font-size="18" font-weight="700">③  Generate SGI Acknowledge</text>
+<text x="36" y="352" text-anchor="start" fill="#143149" font-size="17">Redistributor 0 确认已收到命令，保证其效果将可见。</text>
+<text x="36" y="378" text-anchor="start" fill="#143149" font-size="16">这时 PE1 的 SGI 5 未必已挂起，更不能据此认定 PE1 已处理完工作。</text>
+<text x="36" y="404" text-anchor="start" fill="#143149" font-size="16">③ 与远端交付谁先发生，不能从图中的编号推断。</text>
+<text x="20" y="459" text-anchor="start" fill="#007569" font-size="18" font-weight="700">接收端  ←  PE1 的 SGI 5 参与选择，获选且接收条件满足</text>
+<rect x="20" y="490" width="194" height="158" rx="8" fill="#fff3e2" stroke="#a84c09" stroke-width="1.5"/>
+<rect x="20" y="490" width="194" height="58" rx="8" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="117" y="515" text-anchor="middle" fill="#6744a7" font-size="17" font-weight="700">PE1 异常硬件</text>
+<text x="117" y="538" text-anchor="middle" fill="#143149" font-size="16">保存返回状态，转向量</text>
+<text x="117" y="578" text-anchor="middle" fill="#a84c09" font-size="17" font-weight="700">PE1 入口软件</text>
+<text x="117" y="606" text-anchor="middle" fill="#143149" font-size="16">确认中断，检查队列</text>
+<text x="117" y="632" text-anchor="middle" fill="#143149" font-size="16">处理或安排后续工作</text>
+<rect x="317" y="490" width="178" height="158" rx="8" fill="#f4efff" stroke="#6744a7" stroke-width="1.5"/>
+<text x="406" y="522" text-anchor="middle" fill="#6744a7" font-size="18" font-weight="700">CPU 接口 1</text>
+<text x="406" y="552" text-anchor="middle" fill="#143149" font-size="17">核内硬件</text>
+<text x="406" y="579" text-anchor="middle" fill="#143149" font-size="17">检查组使能、</text>
+<text x="406" y="606" text-anchor="middle" fill="#143149" font-size="17">优先级门槛和</text>
+<text x="406" y="633" text-anchor="middle" fill="#143149" font-size="17">运行优先级</text>
+<rect x="681" y="490" width="195" height="158" rx="8" fill="#e5f8f3" stroke="#007569" stroke-width="1.5"/>
+<text x="778.5" y="522" text-anchor="middle" fill="#007569" font-size="18" font-weight="700">Redistributor 1</text>
+<text x="778.5" y="552" text-anchor="middle" fill="#007569" font-size="17" font-weight="700">PE1 的 SGI 5</text>
+<text x="778.5" y="579" text-anchor="middle" fill="#143149" font-size="17">收到请求，置挂起</text>
+<text x="778.5" y="606" text-anchor="middle" fill="#143149" font-size="17">使用本地组别、</text>
+<text x="778.5" y="633" text-anchor="middle" fill="#143149" font-size="17">使能和优先级</text>
+<path d="M681 533H495" fill="none" stroke="#145a9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_145a9b)"/>
+<text x="588" y="519" text-anchor="middle" fill="#145a9b" font-size="17" font-weight="700">⑥ 交付候选</text>
+<text x="588" y="564" text-anchor="middle" fill="#52687c" font-size="16">GIC Stream</text>
+<path d="M495 608H681" fill="none" stroke="#007569" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_007569)"/>
+<text x="588" y="596" text-anchor="middle" fill="#007569" font-size="17" font-weight="700">激活与停用</text>
+<path d="M317 529H214" fill="none" stroke="#145a9b" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_145a9b)"/>
+<text x="265.5" y="517" text-anchor="middle" fill="#145a9b" font-size="17" font-weight="700">⑦ IRQ</text>
+<path d="M214 584H317" fill="none" stroke="#a84c09" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_a84c09)"/>
+<text x="265.5" y="572" text-anchor="middle" fill="#a84c09" font-size="16" font-weight="700">⑧ 读 IAR1</text>
+<path d="M214 630H317" fill="none" stroke="#a84c09" stroke-width="2" stroke-linejoin="round" marker-end="url(#arrow_a84c09)"/>
+<text x="265.5" y="618" text-anchor="middle" fill="#a84c09" font-size="16" font-weight="700">⑨ 写 EOIR1</text>
+<rect x="20" y="669" width="856" height="86" rx="6" fill="#f8fbfd" stroke="#c5d4e0" stroke-width="1.5"/>
+<path d="M20 712H876" fill="none" stroke="#c5d4e0" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M282 669V755" fill="none" stroke="#c5d4e0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="32" y="696" text-anchor="start" fill="#a84c09" font-size="17" font-weight="700">⑧  读 ICC_IAR1_EL1</text>
+<text x="296" y="696" text-anchor="start" fill="#143149" font-size="17">硬件返回 5，来源由 Pending 转为 Active，运行优先级更新。</text>
+<text x="32" y="739" text-anchor="start" fill="#a84c09" font-size="17" font-weight="700">⑨  写 ICC_EOIR1_EL1</text>
+<text x="296" y="739" text-anchor="start" fill="#143149" font-size="17">释放运行优先级占用并停用。无新请求时回到 Inactive。</text>
+<text x="20" y="782" text-anchor="start" fill="#143149" font-size="16">⑨ 不改写 SGI 的配置优先级。若 PE0 需要工作结果，PE1 的软件还要另行发布完成记录。</text>
+<text x="20" y="810" text-anchor="start" fill="#52687c" font-size="16">紫色虚线表示逻辑路由。灰虚线只在改选 PE0 时使用，此时处理的是 PE0 自己的 SGI 5。</text>
+<text x="20" y="835" text-anchor="start" fill="#52687c" font-size="16">紫实线为生成和应答，蓝线为交付，橙线为软件访问，绿线为状态交接。两个逻辑接收端可共用 PPI 块。</text>
+<path d="M20 854H876" fill="none" stroke="#c5d4e0" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="20" y="883" text-anchor="start" fill="#52687c" font-size="16">依据 IHI0069 H.b §§3.1、4.1、4.4、12.2.22、A.4.9～A.4.10  ·  GIC Stream B 图 10  ·  GIC-600 r1p6 §2.2</text>
+</g>
 </svg>
