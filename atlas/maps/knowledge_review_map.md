@@ -728,6 +728,7 @@ mindmap-plugin: basic
             - 🔴 [P17 软件交接_部署与分层排障](../../platforms/arm/architecture/gic/P17_软件交接_部署与分层排障.md#17.1_硬件模型闭合后_软件该接管哪一段)
             - 🔴 [P18 UART中断的端到端流程复盘](../../platforms/arm/architecture/gic/P18_UART中断的端到端流程复盘.md#18.1_阶段导航)
             - 🔴 [P19 同一个串口请求在NVIC与GIC上怎样处理](../../platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)
+            - 🔴 [P20 中断一直在响应，应用为什么收不到数据](../../platforms/arm/architecture/gic/P20_中断一直在响应_应用为什么收不到数据.md#20.1_八次进中断_应用拿到了几个字节)
         - NXP
             - i.MX6ULL
                 - 移植与构建

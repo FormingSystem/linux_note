@@ -98,7 +98,7 @@ https://github.com/FormingSystem/linux_note.git
 
 
 
-串口中断计数加了 1，为什么程序仍然读不到这个字节？[GICv3 物理中断专题](platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)沿一条串口请求讲清外设、控制器、处理器和驱动各自做了什么。十九章共二十篇正文。第三章分上下篇，先看硬件怎样保存每核的状态，再[读寄存器原图，判断一次访问的后果](platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.3_从手册查出两次读取的不同后果)。可以沿[候选传递与拥挤仲裁](platforms/arm/architecture/gic/P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)追到接收核，最后用[同一个串口请求比较 NVIC 和 GIC](platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)。另有 RK3588 集成记录、主机算例和目标板观察步骤。Linux 的软件对象与接口见[交叉阅读入口](atlas/roadmaps/gic_learning_plan.md#1.7_与现有中断章节的交叉阅读)。
+串口中断计数加了 1，为什么程序仍然读不到这个字节？[GICv3 物理中断专题](platforms/arm/architecture/gic/大纲.md#1.2_因果阅读地图)沿一条串口请求讲清外设、控制器、处理器和驱动各自做了什么。二十章共二十一篇正文。第三章分上下篇，先看硬件怎样保存每核的状态，再[读寄存器原图，判断一次访问的后果](platforms/arm/architecture/gic/P03_软件怎样配置和确认中断.md#3.3_从手册查出两次读取的不同后果)。可以沿[候选传递与拥挤仲裁](platforms/arm/architecture/gic/P08_中断候选的传递与拥挤仲裁.md#8.1_同一个优先级规则为什么仍有多段传递)追到接收核，用[同一个串口请求比较 NVIC 和 GIC](platforms/arm/architecture/gic/P19_同一个串口请求在NVIC与GIC上怎样处理.md#19.1_同一个字符怎样找到处理函数)，最后做[接收过载实验](platforms/arm/architecture/gic/P20_中断一直在响应_应用为什么收不到数据.md#20.1_八次进中断_应用拿到了几个字节)，看中断正常结束时数据会丢在哪里。另有 RK3588 集成记录、主机算例和目标板观察步骤。Linux 的软件对象与接口见[交叉阅读入口](atlas/roadmaps/gic_learning_plan.md#1.7_与现有中断章节的交叉阅读)。
 
 ## 1.5\_内容说明
 
